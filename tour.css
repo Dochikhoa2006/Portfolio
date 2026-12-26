@@ -180,3 +180,29 @@ html:has(#project-case[open]) {overflow:hidden}
  #projects .project-pager button {flex:1 0 min-content;min-width:calc(50% - 4px);max-width:100%}
  #home #projects .project-pager span {overflow-wrap:break-word}
 }
+
+/* Reveal and pointer movement are separate so keyboard focus never moves a card. */
+html {scroll-behavior:auto}
+#home .position {transform:none}
+html[data-fast] #home .reveal,
+#home .reveal:focus-within {transition:none;translate:none;opacity:1}
+#home :is(.case-actions>*,.case-bar button,.project-pager button,.open-role,.example) {
+ transform:none;transition:transform .15s ease-out,background-color .15s,border-color .15s,
+  opacity .28s ease-out,translate .28s ease-out;
+}
+#home .project:hover .out {transform:none}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ #home :is(.case-actions>*,.case-bar button,.project-pager button,.open-role,.example):hover:not(:focus-visible,:active,[aria-disabled=true]) {transform:translateY(-2px)}
+}
+#home :is(.case-actions>*,.case-bar button,.project-pager button,.open-role,.example):active {
+ transition-duration:80ms;transform:none;filter:brightness(.9)
+}
+#home :is(.case-actions>*,.case-bar button,.project-pager button,.open-role,.example):focus-visible {
+ transition:none;transform:none;outline:3px solid #fff;outline-offset:3px
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-dream="tour"] #stage {background:#060b12 url(media/dream/arrival.jpg) center/cover no-repeat}
+ html[data-dream="tour"] #aperture {visibility:hidden}
+ #home .reveal.wait {opacity:1;translate:none}
+ #home :is(#about h1,#about .strip svg,.reveal) {animation:none}
+}

@@ -95,3 +95,14 @@ function openDestination(){
  mountArt()
  root.setAttribute('data-jump','')
 }
+
+// Tab and Shift+Tab can land on a partly visible control behind the fixed header.
+document.addEventListener('focusin',event=>{
+ const node=event.target
+ if(!node.closest('main')||!node.matches(':focus-visible')||node.tabIndex<0)return
+ const r=node.getBoundingClientRect()
+ const top=bar+10,bottom=innerHeight-10
+ if(r.top>=top&&r.bottom<=bottom)return
+ const shift=r.top<top||r.height>bottom-top?r.top-top:r.bottom-bottom
+ window.scrollBy({top:shift,behavior:'instant'})
+})

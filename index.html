@@ -723,7 +723,6 @@ dialog .primary{margin-top:14px}
 #explore{font-size:clamp(19px,1.7vw,27px);font-weight:700;letter-spacing:-.025em}
 #about .strip svg{color:#ffdda0;width:26px;height:26px;filter:drop-shadow(0 1px 3px #010618)}
 @media (prefers-reduced-motion:no-preference){
- #about .strip svg{animation:scrollCue 1.85s ease-in-out 3}
  @keyframes scrollCue{0%,25%,75%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 }
 @media(max-height:460px){
@@ -815,7 +814,6 @@ header .reach-link svg{width:19px;height:19px}
  .example p{margin:8px 0 11px}
  .proof{font-size:13px;padding-top:9px}
 }
-@media(prefers-reduced-motion:no-preference){.example.reveal:nth-child(3n+2){transition-delay:55ms}.example.reveal:nth-child(3n+3){transition-delay:110ms}}
 @media(prefers-reduced-motion:reduce){.proof svg{transition:none}}
 #projects .project:target{border-color:#ffdeb1;box-shadow:0 0 0 2px #ffe1b7,0 10px 20px #0005}
 #projects .project{scroll-margin-top:20px}
@@ -915,7 +913,7 @@ header .reach-link svg{width:19px;height:19px}
  #home #about>.wrap{min-height:calc(var(--screen) - 130px);padding:clamp(16px,3svh,40px) 0}
  #home #about .strip{position:static;background:none;margin:0;padding:10px 0 25px;pointer-events:none;visibility:visible;opacity:1}
  #home #about .strip svg{animation:none}
- html[data-dream="tour"] #home #about .strip svg{animation:scrollCue 1.7s .55s ease-in-out 2}
+ html[data-guided] #home #about .strip svg{animation:scrollCue 1.5s .5s ease-in-out 2}
  #home #capabilities>.wrap{min-height:0;padding-block:clamp(34px,6svh,68px)}
  #home :is(#work,#lead,#projects,#skills)>.wrap{padding-block:clamp(30px,5svh,68px)}
  #home #skills{min-height:0}
@@ -976,7 +974,7 @@ header .reach-link svg{width:19px;height:19px}
  #film-still{transform:translateZ(0)}
  html[data-dream="tour"] #aperture{transform:scale(var(--fill));transition:transform 1.45s cubic-bezier(.32,0,.2,1)}
  html[data-dream="outro"] #aperture{transition:transform 1s cubic-bezier(.35,0,.26,1)}
- html[data-dream="tour"] :is(header,#about .wrap,#about .strip){animation:arrival .64s ease-out both}
+ html[data-guided] #about h1{animation:arrival .26s ease-out both}
  #home main>.cue:first-child{height:clamp(40px,7svh,82px)}
  @keyframes arrival{from{opacity:0}to{opacity:1}}
  #replay{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:18;
@@ -1741,7 +1739,7 @@ function readFrames(url,large){
  }catch{nativeOnly()}
 }
 function startBuffer(){
- if(usedWorker||offline||source==='master'||!movie.videoWidth||document.hidden||
+ if(still.matches||usedWorker||offline||source==='master'||!movie.videoWidth||document.hidden||
     (phase!=='intro'&&phase!=='tour')||!window.Worker||!window.VideoDecoder||!window.VideoFrame)return
  const net=navigator.connection||{}
  if(saveData()||net.effectiveType==='3g'||source==='360'||navigator.deviceMemory<=2)return
@@ -1756,7 +1754,7 @@ function startBuffer(){
  const id=serial
  if(boost){
   playable(formats[3]).then(ok=>{
-   if(id===serial&&usedWorker&&(phase==='intro'||phase==='tour'))
+   if(id===serial&&usedWorker&&!still.matches&&(phase==='intro'||phase==='tour'))
     readFrames(ok?'media/flow/1080.mp4':movie.currentSrc,false)
   })
  }else readFrames(movie.currentSrc,source==='ultra')
@@ -1826,7 +1824,9 @@ function update(){
  content.style.setProperty('--passed',y+'px')
  let i=0
  while(i<blocks.length-1&&y>=coords[i+1])i++
- const target=guide?Math.max(WATER,currentFrame()):frameAt(y,i)
+ // Reduced motion uses one still. Prepare the real pool frame behind it for the dive.
+ const target=still.matches?(y>=poolEdge?POOL:WATER):
+   guide?Math.max(WATER,currentFrame()):frameAt(y,i)
  if(i!==active){
   active=i
   highlightChapter(i)
@@ -1834,7 +1834,17 @@ function update(){
  if(guide)pendingFrame=target
  else present(target)
 }
+let scrollSampleY=0,scrollSampleTime=0,fastTimer
 function requestUpdate(){
+ const now=performance.now()
+ const distance=Math.abs(scrollY-scrollSampleY)
+ if(distance>90||distance>2*Math.max(12,now-scrollSampleTime)){
+  root.setAttribute('data-fast','')
+  clearTimeout(fastTimer)
+  fastTimer=setTimeout(()=>root.removeAttribute('data-fast'),160)
+ }
+ scrollSampleY=scrollY
+ scrollSampleTime=now
  if(guide){
   if(Math.abs(scrollY)>1)takeControl()
   return
@@ -2022,6 +2032,7 @@ function resetOpening(){
  movie.muted=movie.defaultMuted=true
  movie.playbackRate=1
  hideControl()
+ root.removeAttribute('data-jump')
  lock('intro')
  window.scrollTo({top:0,behavior:'instant'})
  content.style.setProperty('--passed','0px')
@@ -2355,7 +2366,8 @@ browse.onclick=()=>{
  $('#stage').classList.add('static')
  movie.removeAttribute('src')
  movie.load()
- openTour()
+ if(phase==='tour'){hideControl();update()}
+ else openTour()
 }
 async function load(variant,asBlob=false){
  const id=++serial
@@ -2484,7 +2496,16 @@ for(const el of [...blocks,$('header'),$('footer')])resize.observe(el)
 addEventListener('resize',()=>{takeControl();measure()},{passive:true})
 addEventListener('scroll',requestUpdate,{passive:true})
 addEventListener('pageshow',measure)
-still.addEventListener('change',()=>{takeControl();measure()})
+still.addEventListener('change',()=>{
+ takeControl()
+ if(still.matches){
+  releaseTrack()
+  usedWorker=false
+  visible?.disconnect()
+  all('.wait').forEach(node=>node.classList.remove('wait'))
+ }else startBuffer()
+ measure()
+})
 document.fonts?.ready.then(measure)
 measure()
 installNavigation()
