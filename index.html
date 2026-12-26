@@ -1699,12 +1699,17 @@ function buildTrack(){
 function positionAt(seg,t){return seg.y+t*(seg.a+t*(seg.b+t*seg.c))}
 function frameAt(y,i){
  if(y>=extent-1)return POOL
- if(i===0&&landing){
-  if(Math.abs(y-landing.y)<.75)return landing.frame
-  if(y>landing.y)return Math.max(landing.frame,frameOnTrack(y,i))
-  return Math.min(landing.frame,frameOnTrack(y,i))
- }
- return frameOnTrack(y,i)
+ const f=frameOnTrack(y,i)
+ if(!landing)return f
+ // Preserve the frame the browser actually paused on. If a slow paint
+ // made it late, absorb the offset gradually before the next room.
+ const {y:at,frame}=landing
+ if(Math.abs(y-at)<.75)return frame
+ const expected=frameOnTrack(at,0)
+ if(y<at)return Math.round(WATER+(frame-WATER)*clamp((f-WATER)/Math.max(1,expected-WATER)))
+ const join=sceneStart.find(n=>n>=Math.max(expected,frame)+12)??POOL
+ if(f>=join)return f
+ return Math.round(frame+(join-frame)*clamp((f-expected)/Math.max(1,join-expected)))
 }
 function frameOnTrack(y,i){
  if(y<=0)return WATER
@@ -1723,7 +1728,8 @@ function frameOnTrack(y,i){
 const HINT_MS=3600
 function stopGuide(){
  if(!guide)return
- const {motion}=guide
+ const {motion,timer}=guide
+ clearTimeout(timer)
  guide=null
  cancelAnimationFrame(guideRAF)
  guideRAF=0
@@ -1742,7 +1748,7 @@ function takeControl(){
  stopGuide()
  if(!external){
   if(y)window.scrollTo({top:y,behavior:'instant'})
-  landing={y:scrollY,frame:Math.max(WATER,Math.min(currentFrame(),sceneStart[1]-1))}
+  landing={y:scrollY,frame:Math.min(POOL,currentFrame())}
  }
  update()
 }
@@ -1760,10 +1766,28 @@ function startHint(){
  // Continue the opening across the water without seeking. The decoder
  // rests at the matching frame while the invitation glides into place.
  function holdFrame(){
-  if(guide?.motion!==motion)return
-  if(currentFrame()>=endFrame){movie.pause();return}
+  if(guide?.motion!==motion||movie.paused)return
+  if(currentFrame()>=endFrame){
+   movie.pause()
+   clearTimeout(guide.timer)
+   cancelAnimationFrame(guideRAF)
+   return
+  }
   guideRAF=requestAnimationFrame(holdFrame)
  }
+ // A display frame may be late while the first widgets paint. A separate
+ // deadline tracks the media clock even when no animation frame fires.
+ function deadline(){
+  if(guide?.motion!==motion||movie.paused)return
+  const remaining=((endFrame+.12)/FPS-movie.currentTime)*1000
+  if(remaining<=1){
+   movie.pause()
+   cancelAnimationFrame(guideRAF)
+   return
+  }
+  guide.timer=setTimeout(deadline,Math.max(8,remaining))
+ }
+ deadline()
  holdFrame()
  return true
 }
@@ -1793,9 +1817,14 @@ function openTour(){
  if(automatic){
   try{running=startHint()}catch{stopGuide()}
  }
- if(!running)movie.pause()
+ if(!running){
+  movie.pause()
+  if(!offline)landing={y:0,frame:Math.min(POOL,currentFrame())}
+ }
  update()
- requestAnimationFrame(mountArt)
+ // Avoid decoding below-the-fold artwork on the first frame of the tour.
+ if(running)setTimeout(mountArt,550)
+ else requestAnimationFrame(mountArt)
 }
 // A replay uses the loaded decoder and the same opening state as a first
 // visit. The first frame has already been sought before the button appears.
