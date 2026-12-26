@@ -970,9 +970,11 @@ header .reach-link svg{width:19px;height:19px}
 @media screen{
  /* Keep one aspect ratio and a stable centre as the scrollbar appears. */
  #stage{width:100vw;overflow:hidden;--fill:1}
- #stage video{object-fit:contain;transform-origin:center;transform:scale(1)}
- html[data-dream="tour"] #stage video{transform:scale(var(--fill));transition:transform 1.45s cubic-bezier(.32,0,.2,1)}
- html[data-dream="outro"] #stage video{transition:transform 1s cubic-bezier(.35,0,.26,1)}
+ #aperture{position:absolute;inset:0;transform-origin:center;transform:scale(1)}
+ #stage video,#film-still{object-fit:contain;width:100%;height:100%;position:absolute;inset:0}
+ #film-still[hidden]{display:none}
+ html[data-dream="tour"] #aperture{transform:scale(var(--fill));transition:transform 1.45s cubic-bezier(.32,0,.2,1)}
+ html[data-dream="outro"] #aperture{transition:transform 1s cubic-bezier(.35,0,.26,1)}
  html[data-dream="tour"] :is(header,#about .wrap,#about .strip){animation:arrival .64s ease-out both}
  #home main>.cue:first-child{height:clamp(40px,7svh,82px)}
  @keyframes arrival{from{opacity:0}to{opacity:1}}
@@ -993,12 +995,12 @@ header .reach-link svg{width:19px;height:19px}
  #replay:active svg{transform:scale(.97)}
 }
 @media screen and (max-aspect-ratio:1/1){
- html[data-dream="tour"] #stage video{transition-duration:2.15s}
- html[data-dream="outro"] #stage video{transition-duration:1.35s}
+ html[data-dream="tour"] #aperture{transition-duration:2.15s}
+ html[data-dream="outro"] #aperture{transition-duration:1.35s}
 }
 @media(prefers-reduced-motion:reduce){
  #home main>.cue:first-child{height:0}
- html[data-dream="tour"] #stage video{transform:none}
+ html[data-dream="tour"] #aperture{transform:none}
  html[data-dream="tour"] :is(header,#about .wrap,#about .strip),#replay{animation:none}
 }
 @media screen and (max-width:760px){
@@ -1053,6 +1055,9 @@ header .reach-link svg{width:19px;height:19px}
  #connect .social .out{display:block;flex:none}
  #connect .social:is(:hover,:focus-visible) .out{transform:translate(1px,-1px)}
  #home footer .wrap{display:grid;grid-template-columns:minmax(0,1fr);place-items:center}
+ #home .reveal{transition:opacity .28s ease-out,translate .28s ease-out}
+ #home .reveal.wait{translate:0 8px}
+ #home .reveal:is(:focus-within,:target){opacity:1;translate:none;transition:none}
  /* Keep the two actions in one steady, fixed-width pill as the seconds change. */
  #home footer .return{
   display:inline-flex;align-items:stretch;gap:0;justify-self:center;isolation:isolate;
@@ -1062,12 +1067,11 @@ header .reach-link svg{width:19px;height:19px}
  }
  #dive,#dive-timer{
   display:inline-flex;justify-content:center;align-items:center;gap:14px;
-  min-height:62px;margin:0;padding:12px 22px;min-width:0;
+  min-height:62px;margin:0;padding:12px 26px;min-width:0;
   font:700 clamp(18px,1.4vw,22px)/1.24 DM,Arial,sans-serif;letter-spacing:-.015em;
   color:inherit;background:transparent;box-shadow:none;border:0;
   border-radius:44px 0 0 44px;cursor:pointer;text-shadow:none
  }
- #dive .film-play{width:1.15em;height:1.15em;flex:none;color:#ffda9d}
  #dive-timer{
   flex:none;position:relative;gap:7px;padding-inline:17px 20px;border-radius:0 44px 44px 0;
   color:#ffda9d;font:600 clamp(14px,1.1vw,17px)/1.1 DM,Arial,sans-serif;
@@ -1109,8 +1113,7 @@ header .reach-link svg{width:19px;height:19px}
  #connect .social-row{gap:6px}
  #connect .social{padding:7px;gap:3px;font-size:13px}
  #connect .social .out{width:13px;height:13px}
- #dive{padding-inline:16px;gap:9px;font-size:16px}
- #dive .film-play{width:17px;height:17px}
+ #dive{padding-inline:19px;font-size:16px}
 }
 @media screen and (max-width:375px){
  #home header .preferences{gap:7px}
@@ -1119,7 +1122,7 @@ header .reach-link svg{width:19px;height:19px}
  #home #about .contact .out{width:15px}
  #connect .social{padding-inline:4px;font-size:12px;gap:2px}
  #connect .social .out{width:12px}
- #dive{padding-inline:11px;gap:6px;font-size:15px}
+ #dive{padding-inline:15px;font-size:15px}
  #dive-timer{padding-inline:10px 13px;gap:5px}
 }
 @media screen and (prefers-reduced-motion:no-preference){
@@ -1132,7 +1135,7 @@ header .reach-link svg{width:19px;height:19px}
  html:lang(fr) #connect .social-row{grid-template-columns:1fr .96fr 1.19fr}
 }
 @media screen and (max-width:359px){
- #dive{padding-inline:9px;font-size:14px}
+ #dive{padding-inline:14px;font-size:14px}
  #connect .mail-address svg{display:block;width:16px}
  #connect .mail-address{font-size:13px;gap:6px;padding-inline:8px}
 }
@@ -1157,7 +1160,7 @@ header .reach-link svg{width:19px;height:19px}
 
 </style><body id="home"><header><div class="wrap"><a class="brand" href="#home"><svg viewBox="0 0 38 36" fill="currentColor"><path d="M1 3h8v30H1zM11 17 22 3h10L20 17l13 16H22L11 19Z"/><circle cx="33" cy="17" r="4"/></svg>Kelvin Do</a><nav><a href="#about" class="on">About</a><a href="#work">Work</a><a href="#lead">Leadership</a><a href="#projects">Projects</a><a href="#skills">Skills</a></nav><div class="preferences"><a class="reach-link" href="#connect" aria-label="Contact"></a><div class="language" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-label="English" title="English" aria-pressed="true">EN</button><button type="button" data-lang="fr" lang="fr" aria-label="Français" title="Français" aria-pressed="false">FR</button></div></div><button class="pill" id="setup">Sample data <svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" fill="white" stroke-width="1.5"><path d="M1 5h14M1 11h14"/><circle cx="5" cy="5" r="2"/><circle cx="11" cy="11" r="2"/></svg></button></div></header>
 
-<div id="stage"><video id="film" muted playsinline preload="auto" poster="media/flow/table.webp" disableremoteplayback aria-hidden="true" disablepictureinpicture></video>
+<div id="stage"><div id="aperture"><video id="film" muted playsinline preload="auto" poster="media/flow/table.webp" disableremoteplayback aria-hidden="true" disablepictureinpicture></video><canvas hidden id="film-still" aria-hidden="true"></canvas></div>
 </div>
 <main><div class="cue" data-for="about" aria-hidden="true"></div><section id="about"><div class="wrap"></div><div class="strip"><span id="watch"></span><span id="explore"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></div></section><section id="capabilities" aria-labelledby="can-title"><div class="wrap"></div></section><div class="cue" data-for="work" aria-hidden="true"></div><section id="work"><div class="wrap"></div></section><div class="cue" data-for="lead" aria-hidden="true"></div><section id="lead"><div class="wrap"></div></section><div class="cue" data-for="projects" aria-hidden="true"></div><section id="projects"><div class="wrap"></div></section><div class="cue" data-for="skills" aria-hidden="true"></div><section id="skills"><div class="wrap"></div></section>
 <section id="connect" aria-labelledby="reach-title"><div class="wrap"></div></section><footer><div class="wrap"></div></footer></main><dialog><button id="exit" aria-label="Close">×</button><p id="notice"></p></dialog>
@@ -1469,7 +1472,6 @@ function render(){
  })
  $('footer .wrap').innerHTML=`<div class="return">
   <button id="dive" disabled type="button" aria-describedby="dive-note">
-   <svg class="film-play" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M5 4.4a1.6 1.6 0 0 1 2.42-1.36l12.8 7.6a1.58 1.58 0 0 1 0 2.72l-12.8 7.6A1.6 1.6 0 0 1 5 19.6Z"/></svg>
    <span>${fr?'Voir la fin secrète':'Watch the secret ending'}</span>
   </button>
   <button id="dive-timer" type="button" disabled>
@@ -1555,6 +1557,7 @@ function notice(text,action='',callback=null,allowRead=false){
 function hideControl(){control.hidden=true;clearTimeout(waitTimer)}
 function lock(next){
  cancelDiveClock()
+ if(next==='outro'||next==='replay')releaseTrack()
  lastSeek=-1
  phase=next
  root.dataset.dream=next
@@ -1652,7 +1655,181 @@ function syncDive(){
  $('#dive-note').textContent=fr?`Lecture automatique dans ${n} s. Échap pour suspendre.`:`Plays automatically in ${n} seconds. Press Escape to pause.`
  clockTick()
 }
+// Keep a moving window of decoded originals for manual scrolling. Native
+// video still handles the intro, final dive, replay and decoder fallback.
+const surface=$('#film-still')
+let painter,worker,frameGroups,decoding=-1,decodeTimer,settleTimer,workerTimer
+let pageFrame=WATER,painted=-1,direction=1,compact=false,usedWorker=false
+let slowDecodes=0,queuedAt=0,waitingSince=0
+let drawRAF=0,playhead=WATER,paintTime=0,settled=true
+const cache=new Map()
+function releaseFrames(){
+ for(const list of cache.values())for(const f of list)f.close()
+ cache.clear()
+}
+function releaseTrack(){
+ clearTimeout(workerTimer)
+ clearTimeout(decodeTimer)
+ clearTimeout(settleTimer)
+ cancelAnimationFrame(drawRAF)
+ drawRAF=0
+ worker?.terminate()
+ worker=null
+ frameGroups=null
+ releaseFrames()
+ slowDecodes=waitingSince=0
+ decoding=painted=-1
+ settled=true
+ surface.hidden=true
+ surface.width=surface.height=1
+}
+function nativeOnly(){
+ releaseTrack()
+ if(phase==='tour'&&!guide)seek()
+}
+function pump(){
+ if(!frameGroups||decoding>=0||document.hidden)return
+ const mid=frameGroups.findIndex(g=>g.from<=pageFrame&&g.to>pageFrame)
+ if(mid<0)return
+ // Keep fewer surfaces on phones and UHD screens.
+ const ahead=mid+direction
+ const slots=compact?[mid,ahead]:[mid,ahead,mid-direction]
+ for(const [id,frames] of cache)if(!slots.includes(id)){
+  for(const f of frames)f.close()
+  cache.delete(id)
+ }
+ const next=[mid,ahead].find(i=>frameGroups[i]&&!cache.has(i))
+ if(next==null)return
+ decoding=next
+ queuedAt=performance.now()
+ decodeTimer=setTimeout(nativeOnly,700)
+ worker.postMessage({id:next})
+}
+function paint(n){
+ const index=frameGroups.findIndex(g=>g.from<=n&&g.to>n)
+ const f=cache.get(index)?.[n-frameGroups[index].from]
+ if(!f){
+  // When a jump outruns the prefetch window, give the native decoder
+  // the destination immediately. Never freeze behind an old canvas.
+  waitingSince||=performance.now()
+  if(Math.abs(n-painted)>10||performance.now()-waitingSince>70){
+   settled=true
+   seek()
+  }
+  return
+ }
+ waitingSince=0
+ if(n===painted)return
+ try{
+  painter??=surface.getContext('2d',{alpha:false,desynchronized:false})
+  if(surface.width!==f.displayWidth||surface.height!==f.displayHeight){
+   surface.width=f.displayWidth
+   surface.height=f.displayHeight
+  }
+  painter.drawImage(f,0,0)
+  surface.hidden=false
+  painted=n
+ }catch{nativeOnly()}
+}
+function schedulePaint(){
+ if(!drawRAF)drawRAF=requestAnimationFrame(paintTick)
+}
+function paintTick(now){
+ drawRAF=0
+ if(!frameGroups||phase!=='tour'||guide||document.hidden)return
+ const delta=pendingFrame-playhead
+ // Filter coarse wheel ticks without modifying page scroll. A direct
+ // jump goes straight to the destination, discarding stale requests.
+ if(painted<0||Math.abs(delta)>16||Math.abs(delta)<1.25||still.matches||pendingFrame===POOL)playhead=pendingFrame
+ else{
+  const dt=Math.max(1,Math.min(32,now-paintTime))
+  playhead+=delta*(1-Math.exp(-dt/24))
+ }
+ paintTime=now
+ pageFrame=Math.round(playhead)
+ pump()
+ paint(pageFrame)
+ if(frameGroups&&(pageFrame!==pendingFrame||(!settled&&waitingSince)))schedulePaint()
+}
+function readFrames(url,large){
+ try{
+  worker=new Worker('film-frames.js?v=1')
+  compact=large||navigator.deviceMemory<=4
+  workerTimer=setTimeout(nativeOnly,12500)
+  worker.onerror=nativeOnly
+  worker.onmessage=({data,target})=>{
+   if(target!==worker){data.output?.forEach(f=>f.close());return}
+   if(data.fallback){nativeOnly();return}
+   if(data.groups){
+    clearTimeout(workerTimer)
+    frameGroups=data.groups
+    pageFrame=playhead=phase==='tour'?pendingFrame:WATER
+   }else{
+    clearTimeout(decodeTimer)
+    decoding=-1
+    const latency=performance.now()-queuedAt
+    slowDecodes=latency>230?slowDecodes+1:Math.max(0,slowDecodes-1)
+    if(slowDecodes>=3){data.output.forEach(f=>f.close());nativeOnly();return}
+    if(document.hidden){data.output.forEach(f=>f.close());return}
+    cache.set(data.id,data.output)
+   }
+   if(phase==='tour'&&!guide&&data.output){
+    const {from,to}=frameGroups[data.id]
+    // Present the closest newly available frame only if it still lies
+    // between the last displayed frame and the latest scroll target.
+    const nearest=Math.max(from,Math.min(pageFrame,to-1))
+    if(nearest===pageFrame||(painted>=0&&(nearest-painted)*(pageFrame-nearest)>0&&Math.abs(pageFrame-nearest)<9))paint(nearest)
+   }
+   pump()
+   if(phase==='tour'&&!guide)schedulePaint()
+  }
+  worker.postMessage({url})
+ }catch{nativeOnly()}
+}
+function startBuffer(){
+ if(usedWorker||offline||source==='master'||!movie.videoWidth||document.hidden||
+    (phase!=='intro'&&phase!=='tour')||!window.Worker||!window.VideoDecoder||!window.VideoFrame)return
+ const net=navigator.connection||{}
+ if(saveData()||net.effectiveType==='3g'||source==='360'||navigator.deviceMemory<=2)return
+ let until=0
+ for(let i=0;i<movie.buffered.length;i++)if(movie.buffered.start(i)<.1)until=movie.buffered.end(i)
+ // Never race the first shot for bandwidth. Real buffer progress can
+ // correct a pessimistic network estimate before reaching the water.
+ if(until<POOL/FPS+.1||movie.currentTime<1)return
+ usedWorker=true
+ const enoughTime=movie.currentTime<5&&net.type!=='cellular'
+ const boost=movie.videoHeight<1080&&displayEdge()>1280&&enoughTime&&navigator.hardwareConcurrency>2
+ const id=serial
+ if(boost){
+  playable(formats[3]).then(ok=>{
+   if(id===serial&&usedWorker&&(phase==='intro'||phase==='tour'))
+    readFrames(ok?'media/flow/1080.mp4':movie.currentSrc,false)
+  })
+ }else readFrames(movie.currentSrc,source==='ultra')
+}
+movie.addEventListener('progress',startBuffer)
+movie.addEventListener('timeupdate',startBuffer)
+function present(n){
+ if(n!==pendingFrame){
+  direction=n>pendingFrame?1:-1
+  pendingFrame=n
+  if(frameGroups&&!document.hidden){
+   settled=false
+   clearTimeout(settleTimer)
+   if(n===POOL||Math.abs(n-pageFrame)>16)settled=true
+   else settleTimer=setTimeout(()=>{
+    settled=true
+    seek()
+   },135)
+   schedulePaint()
+  }
+ }
+ // Always verify the native frame before starting the pool countdown.
+ if(settled||!frameGroups)seek()
+ if(movie.seeking||offline||(!settled&&(diveEnd||divePaused)))syncDive()
+}
 function seek(){
+ if(frameGroups&&!settled)return
  if(guide||phase!=='tour'||offline||movie.readyState<1||movie.seeking||movie.error)return
  if(!atFrame(pendingFrame)){
   if(priming&&manual&&!blobURL)return
@@ -1664,6 +1841,12 @@ function seek(){
   }
   lastSeek=pendingFrame
   movie.currentTime=(pendingFrame+.08)/FPS
+ }else if(!surface.hidden&&painted!==pendingFrame&&movie.readyState>=2){
+  // A settled native frame wins over any stale decoded preview.
+  surface.hidden=true
+  painted=-1
+  pageFrame=playhead=pendingFrame
+  waitingSince=0
  }
  syncDive()
 }
@@ -1689,16 +1872,14 @@ function update(){
  content.style.setProperty('--passed',y+'px')
  let i=0
  while(i<blocks.length-1&&y>=coords[i+1])i++
- pendingFrame=guide?Math.max(WATER,currentFrame()):frameAt(y,i)
+ const target=guide?Math.max(WATER,currentFrame()):frameAt(y,i)
  if(i!==active){
   active=i
   const navIndex=[0,0,1,2,3,4,5][i]
   all('nav a,.reach-link').forEach((a,k)=>{a.classList.toggle('on',navIndex===k);if(navIndex===k)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
  }
- if(!guide){
-  seek()
-  if(movie.seeking||offline)syncDive()
- }
+ if(guide)pendingFrame=target
+ else present(target)
 }
 function requestUpdate(){
  if(guide){
@@ -1853,13 +2034,15 @@ for(const ev of ['wheel','pointerdown','mousedown','touchstart','keydown','click
 }
 function openTour(){
  if(phase!=='intro'&&!offline)return
+ startBuffer()
  stopWatch()
  hideControl()
  window.scrollTo({top:0,behavior:'instant'})
  const automatic=!offline&&!still.matches&&!document.hidden&&!movie.paused&&typeof blocks[0].animate==='function'
  lock('tour')
  prepareArtwork()
- pendingFrame=WATER
+ pendingFrame=pageFrame=playhead=WATER
+ direction=1
  measure(true)
  let running=false
  if(automatic){
@@ -1878,6 +2061,7 @@ function openTour(){
 // visit. The first frame has already been sought before the button appears.
 function resetOpening(){
  stopWatch()
+ usedWorker=false
  clearTimeout(waitTimer);clearTimeout(slowTimer)
  resume=false;blocked=false;landing=null;sampleFrames=null
  startAt=0;pendingFrame=WATER;active=-1
@@ -1986,7 +2170,13 @@ let resume=false
 document.addEventListener('visibilitychange',()=>{
  if(phase==='replay')return
  if(phase==='tour'){
-  if(document.hidden)takeControl()
+  if(document.hidden){
+   takeControl()
+   releaseFrames()
+  }else if(frameGroups){
+   pump()
+   schedulePaint()
+  }
   syncDive()
   return
  }
@@ -2044,9 +2234,18 @@ const formats=[
  {key:'ultra',width:3840,height:2160,codec:'avc1.640033',peak:13.2},
  {key:'master',width:7680,height:4320,codec:'hvc1.2.4.H183.90',peak:261}
 ]
+function saveData(){
+ const net=navigator.connection||{}
+ return net.saveData||matchMedia('(prefers-reduced-data: reduce)').matches||/2g/.test(net.effectiveType||'')
+}
+function displayEdge(){
+ const ratio=devicePixelRatio||1
+ // The villa fills a 16:9 rectangle even when a phone crops the sides.
+ return (still.matches?Math.min(innerWidth,innerHeight*16/9):Math.max(innerWidth,innerHeight*16/9))*ratio
+}
 async function bandwidth(){
  const net=navigator.connection||{}
- if(net.saveData||matchMedia('(prefers-reduced-data: reduce)').matches||/2g/.test(net.effectiveType||''))return .35
+ if(saveData())return .35
  // Ignore cache hits, DNS and handshake time. Small transfers can burst
  // faster than a connection can sustain, so honor slow network hints too.
  function sample(){
@@ -2063,7 +2262,10 @@ async function bandwidth(){
  if(!rate){await limit(55);rate=sample()}
  const hint=Number(net.downlink)||0
  let budget=rate||hint||5
- if(hint&&hint<10)budget=Math.min(budget,hint)
+ // A tiny page response alone is a weak proxy for sustained video.
+ // Use buffer growth to verify a Full HD start on normal connections.
+ if(hint&&hint<10)budget=Math.min(budget,Math.max(hint,5))
+ if(net.effectiveType!=='3g'&&net.type!=='cellular'&&(!hint||hint>=2.4||rate>=5))budget=Math.max(5,budget)
  if(net.effectiveType==='3g')budget=Math.min(budget,1.8)
  if(net.type==='cellular')budget=Math.min(budget,10)
  return budget
@@ -2084,7 +2286,7 @@ async function playable(f){
 function candidates(mbps){
  const ratio=devicePixelRatio||1
  const w=innerWidth*ratio,h=innerHeight*ratio
- const edge=still.matches?Math.min(w,h*16/9):Math.max(w,h)
+ const edge=displayEdge()
  const small=navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2
  const constrained=navigator.deviceMemory<=4||navigator.hardwareConcurrency<=4
  return formats.filter(f=>{
@@ -2094,7 +2296,7 @@ function candidates(mbps){
   if(f.height===720)return edge>854
   if(f.height===1080)return edge>1280&&!small
   if(constrained||!navigator.serviceWorker)return false
-  if(f.height===2160)return edge>=2400&&w*h>=3500000&&mbps>=24
+  if(f.height===2160)return edge>=2400&&w*h>=3000000&&mbps>=24
   return w>=7000&&h>=3900&&mbps>=350
  })
 }
@@ -2176,7 +2378,7 @@ function begin(id){
 function lower(urgent=false){
  const level=ladder.indexOf(source)
  if(level<=0)return false
- const next=urgent?Math.max(0,level-2):level-1
+ const next=urgent&&level>=4?level-2:level-1
  load(ladder[next])
  return true
 }
@@ -2195,6 +2397,7 @@ movie.addEventListener('error',()=>{
 })
 browse.onclick=()=>{
  offline=true
+ releaseTrack()
  ++serial
  clearTimeout(slowTimer)
  $('#stage').classList.add('static')
@@ -2204,6 +2407,7 @@ browse.onclick=()=>{
 }
 async function load(variant,asBlob=false){
  const id=++serial
+ releaseTrack();usedWorker=false
  sampleFrames=null;lastSeek=-1
  clearTimeout(slowTimer);clearTimeout(waitTimer);stopWatch()
  priming=true;blocked=false;manual=asBlob;source=variant
