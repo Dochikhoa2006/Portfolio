@@ -63,6 +63,23 @@ function projectNavigation(initial){
    '<output aria-live="polite" aria-atomic="true"></output>'+
    '<button type="button" aria-controls="project-gallery">'+path('M4 12h16m-7-7 7 7-7 7')+'<span></span></button>'
  list.after(pager)
+ const directory=document.createElement('details')
+ directory.className='project-directory'
+ const title=fr?'Les 7 projets':'All 7 projects'
+ directory.innerHTML='<summary>'+title+'</summary><ol>'+names.map((name,i)=>
+  '<li><button type="button" aria-haspopup="dialog" aria-controls="project-case" data-slug="'+cards[i].id+'">'+E(name)+'</button></li>'
+ ).join('')+'</ol>'
+ pager.after(directory)
+ directory.addEventListener('click',event=>{
+  const item=event.target.closest('button[data-slug]')
+  if(!item)return
+  select(item.dataset.slug)
+  directory.open=false
+  // Use the real card action as the return point, even if the list is now closed.
+  const opener=cards[index].querySelector('.result')
+  opener.focus({preventScroll:true})
+  openCase(opener)
+ })
  const [prev,next]=pager.querySelectorAll('button'),counter=pager.querySelector('output')
  let index=Math.max(0,cards.findIndex(c=>c.id===initial)),timer
  const center=e=>{const r=e.getBoundingClientRect();return r.left+r.width/2}
@@ -82,6 +99,10 @@ function projectNavigation(initial){
    card.inert=mobile.matches&&i!==index
   })
   if(!mobile.matches)return
+  directory.querySelectorAll('button').forEach((button,i)=>{
+   if(i===index)button.setAttribute('aria-current','true')
+   else button.removeAttribute('aria-current')
+  })
   label(prev,index-1,fr?'Précédent':'Previous')
   label(next,index+1,fr?'Suivant':'Next')
   // Change the live region only once, after the native scroll has settled.
