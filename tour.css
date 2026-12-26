@@ -114,3 +114,69 @@ html:has(#project-case[open]) {overflow:hidden}
 .case-body dl {margin:20px 0 25px;line-height:1.5}
 .case-body dt {margin:16px 0 3px;font-weight:700;color:#ffe0ae}
 .case-body dd {margin:0;color:#eef4fa}
+
+.spoken {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#projects .project .desc,#projects .project .tools {min-width:0;overflow-wrap:anywhere}
+#connect .mail-address,#connect .mail-address span {min-width:0;overflow-wrap:anywhere}
+#home #connect .social {white-space:normal;overflow-wrap:anywhere}
+#home #connect .social svg {flex-shrink:0}
+#home header .language {height:auto;min-height:var(--size)}
+#home header .language button {width:auto;min-width:45px;min-height:calc(var(--size) - 8px);padding-inline:5px}
+#project-case .case-bar {flex-wrap:wrap;z-index:1}
+#project-case .case-bar button {margin-left:auto}
+@media(max-width:1000px){#home header .language button {min-width:39px}}
+@media(max-width:760px){#home header .language button {min-width:43px}}
+@media(max-width:365px){#home header .language button {min-width:37px}}
+@media(max-width:640px){
+ #home #projects .projects {--gutter:max(6vw,calc((100vw - 390px)/2));--gap:12px}
+ #home #projects .projects .project {--inset:clamp(14px,4.3vw,20px)}
+ #projects .discipline {margin-block:15px 7px}
+ #projects .project .desc {margin-block:10px 14px;font-size:15px}
+ #projects .project .tools {margin-bottom:16px}
+ .case-actions {gap:9px}
+ .case-actions>* {flex-grow:1;padding:9px 11px;font-size:14px;gap:6px}
+ #projects .project-pager {
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  gap:8px;margin:2px auto 0;width:min(90%,410px);align-items:stretch;
+ }
+ #projects .project-pager button {
+  display:flex;align-items:center;text-align:left;gap:7px;border-radius:14px;padding:9px 10px;
+  font-size:13px;line-height:1.25;min-height:52px;height:auto;width:auto;overflow-wrap:anywhere;
+  color:#fff;background:#0b192aea;border-color:#d3e6ff5c;
+ }
+ #projects .project-pager button:last-child {flex-direction:row-reverse;text-align:right}
+ #projects .project-pager button[aria-disabled=true] {opacity:.68;cursor:default}
+ #projects .project-pager button[aria-disabled=false]:hover {border-color:var(--warm);background:#1b3149}
+ #projects .project-pager svg {width:17px;flex:none;color:var(--warm)}
+ #projects .project-pager output {align-self:center;font-weight:700;min-width:40px}
+}
+
+/* Let enlarged text take another line without changing the normal contact artwork. */
+#capabilities .new-heading {max-width:100%}
+#home :is(#capabilities,#connect) h2 i {white-space:normal}
+#home :is(.example,.example h3,.proof,.invitation,.project-pager span) {min-width:0;overflow-wrap:anywhere}
+#home .position .dateinfo .period-label {max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#home header .brand {min-height:36px;white-space:normal;overflow-wrap:normal;line-height:1.2}
+#home header nav a {white-space:normal;overflow-wrap:anywhere}
+#home header nav {min-width:0}
+#home header .reach-link {min-height:var(--size);height:auto;align-self:center}
+#home header .reach-link span {overflow-wrap:anywhere}
+#home #connect .social-row {display:flex;align-items:stretch}
+#home #connect .social {flex:1 0 auto;max-width:100%}
+@media(max-width:865px){
+ #home #about .contact {display:flex}
+ #home #about .contact .link {flex:1 0 max(calc(50% - 6px),8.6em);max-width:100%}
+}
+@media(max-height:420px) {
+ #project-case .case-bar {position:static}
+}
+@media(min-width:901px){
+ #home header>.wrap {grid-template-columns:minmax(min-content,1fr) auto minmax(max-content,1fr)}
+ #home header nav {max-width:100%}
+}
+@media(max-width:440px){
+ #projects .project-pager {display:flex;flex-wrap:wrap;gap:8px}
+ #projects .project-pager output {order:-1;flex:1 0 100%}
+ #projects .project-pager button {flex:1 0 min-content;min-width:calc(50% - 4px);max-width:100%}
+ #home #projects .project-pager span {overflow-wrap:break-word}
+}

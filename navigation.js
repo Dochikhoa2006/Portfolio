@@ -53,11 +53,7 @@ function placeDestination(node,place,focus=true){
  section.classList.add('destination')
  section.querySelectorAll('.wait').forEach(e=>e.classList.remove('wait'))
  const card=place?document.getElementById(place.card):node.closest('.project')
- if(card){
-  const list=$('#project-gallery')
-  const r=card.getBoundingClientRect(),box=list.getBoundingClientRect()
-  list.scrollTo({left:list.scrollLeft+r.left-box.left+(r.width-box.width)/2,behavior:"instant"})
- }
+ if(card)gallery.select(card.id)
  const top=place?restoredY(place):node===blocks[0]?0:node.getBoundingClientRect().top+scrollY-bar-(node===section?0:14)
  window.scrollTo({top,behavior:'instant'})
  update()

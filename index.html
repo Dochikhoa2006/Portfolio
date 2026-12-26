@@ -1477,52 +1477,7 @@ $('#setup').onclick=()=>info(g.sampleNote)
 $('#exit').onclick=()=>$('dialog').close()
 document.addEventListener('click',e=>{if(e.target.closest('[data-empty]')){e.preventDefault();info(g.missing)}})
 render()
-let galleryObserver
-function projectNavigation(offset=0){
- const list=$('#projects .projects'),cards=[...list.querySelectorAll('.project')]
- if(cards.length<2)return
- list.id='project-gallery'
- const bar=document.createElement('div')
- bar.className='project-pager'
- bar.innerHTML='<button type="button" aria-label="Previous project" aria-controls="project-gallery">'+path('M20 12H4m7-7-7 7 7 7')+'</button><output aria-live="polite" aria-label="Project number"></output><button type="button" aria-label="Next project" aria-controls="project-gallery">'+path('M4 12h16m-7-7 7 7-7 7')+'</button>'
- if(fr){
-  const labels=['Projet précédent','Numéro du projet','Projet suivant']
-  Array.from(bar.children).forEach((node,i)=>node.setAttribute('aria-label',labels[i]))
- }
- list.after(bar)
- if(offset)list.scrollLeft=offset
- const [prev,next]=bar.querySelectorAll('button'),counter=bar.querySelector('output')
- const mid=r=>r.left+r.width/2
- function nearest(){
-  const center=mid(list.getBoundingClientRect())
-  let best=0,delta=Infinity
-  for(let i=0;i<cards.length;i++){const dx=Math.abs(mid(cards[i].getBoundingClientRect())-center);if(dx<delta){delta=dx;best=i}}
-  return best
- }
- function paint(){
-  if(list.scrollWidth<=list.clientWidth+1)return
-  const k=nearest(),label=(k+1)+' / '+cards.length
-  if(counter.textContent!==label)counter.textContent=label
-  prev.disabled=k===0;next.disabled=k===cards.length-1
- }
- function move(i){
-  const card=cards[i]
-  if(!card||list.scrollWidth<=list.clientWidth+1)return
-  const dx=mid(card.getBoundingClientRect())-mid(list.getBoundingClientRect())
-  if(Math.abs(dx)<1)return
-  list.scrollBy({left:dx,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
- }
- prev.onclick=()=>move(nearest()-1);next.onclick=()=>move(nearest()+1)
- list.addEventListener('scroll',paint,{passive:true})
- list.addEventListener('focusin',e=>move(cards.indexOf(e.target.closest('.project'))))
- list.addEventListener('keydown',e=>{
-  if(list.scrollWidth<=list.clientWidth+1||!['ArrowLeft','ArrowRight'].includes(e.key))return
-  e.preventDefault();cards[nearest()+(e.key==='ArrowLeft'?-1:1)]?.focus({preventScroll:true})
- })
- if(window.ResizeObserver){galleryObserver=new ResizeObserver(paint);galleryObserver.observe(list)}
- paint()
-}
-projectNavigation()
+let gallery=projectNavigation()
 
 // Zero-based presentation frames. The film plays at its original 24 fps on either side of the tour.
 const movie=$('#film'),root=document.documentElement,content=$('main')
@@ -2070,8 +2025,7 @@ function resetOpening(){
  lock('intro')
  window.scrollTo({top:0,behavior:'instant'})
  content.style.setProperty('--passed','0px')
- const gallery=$('#project-gallery')
- if(gallery)gallery.scrollTo({left:0,behavior:'instant'})
+ gallery.select(cfg.projects.items[0].slug)
  const dive=$('#dive')
  if(dive)dive.disabled=true
 }
@@ -2543,14 +2497,14 @@ $('.language').addEventListener('click',event=>{
  landing=null;measure()
  const scene=active
  const fraction=clamp((scrollY-coords[scene])/Math.max(1,coords[scene+1]-coords[scene]))
- const offset=$('#project-gallery')?.scrollLeft||0
- galleryObserver?.disconnect()
+ const selected=gallery.selected
+ gallery.destroy()
  resetDive()
  selectLanguage(value)
  render()
  prepareArtwork();mountArt()
  resetDive()
- projectNavigation(offset)
+ gallery=projectNavigation(selected)
  observeReveals(true)
  measure(true)
  active=-1

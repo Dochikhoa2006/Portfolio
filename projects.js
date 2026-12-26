@@ -34,8 +34,15 @@ function openCase(opener){
  modal.querySelector('button').onclick=()=>modal.close()
  modal.onclose=()=>{
   const trigger=opener.isConnected?opener:document.getElementById(id)?.querySelector('.result')
-  trigger?.focus({preventScroll:true})
+  if(!trigger)return
+  gallery.select(id)
+  trigger.focus({preventScroll:true})
+  const r=trigger.getBoundingClientRect()
+  if(r.top<bar+6||r.bottom>innerHeight-6){
+   trigger.scrollIntoView({block:'center',inline:'center',behavior:'instant'})
+  }
  }
+ gallery.select(id)
  modal.showModal()
  modal.scrollTop=0
 }
@@ -43,3 +50,97 @@ document.addEventListener('click',event=>{
  const button=event.target.closest('.project .result')
  if(button)openCase(button)
 })
+
+// Keep identity separate from geometry. The same card can move between a row and a snap point.
+function projectNavigation(initial){
+ const list=$('#projects .projects'),cards=[...list.children]
+ const mobile=matchMedia('(max-width:640px)')
+ const names=cards.map(card=>card.querySelector('h3').textContent)
+ const pager=document.createElement('div')
+ list.id='project-gallery'
+ pager.className='project-pager'
+ pager.innerHTML='<button type="button" aria-controls="project-gallery">'+path('M20 12H4m7-7-7 7 7 7')+'<span></span></button>'+
+   '<output aria-live="polite" aria-atomic="true"></output>'+
+   '<button type="button" aria-controls="project-gallery">'+path('M4 12h16m-7-7 7 7-7 7')+'<span></span></button>'
+ list.after(pager)
+ const [prev,next]=pager.querySelectorAll('button'),counter=pager.querySelector('output')
+ let index=Math.max(0,cards.findIndex(c=>c.id===initial)),timer
+ const center=e=>{const r=e.getBoundingClientRect();return r.left+r.width/2}
+ function nearest(){
+  const x=center(list)
+  return cards.reduce((best,c,i)=>Math.abs(center(c)-x)<Math.abs(center(cards[best])-x)?i:best,0)
+ }
+ function label(button,i,direction){
+  const to=names[i]
+  button.setAttribute('aria-disabled',String(!to))
+  button.setAttribute('aria-label',to?direction+' · '+to:direction)
+  button.querySelector('span').textContent=to||direction
+ }
+ function sync(){
+  cards.forEach((card,i)=>{
+   card.toggleAttribute('data-selected',i===index)
+   card.inert=mobile.matches&&i!==index
+  })
+  if(!mobile.matches)return
+  label(prev,index-1,fr?'Précédent':'Previous')
+  label(next,index+1,fr?'Suivant':'Next')
+  // Change the live region only once, after the native scroll has settled.
+  if(counter.dataset.current!==cards[index].id){
+   counter.dataset.current=cards[index].id
+   counter.innerHTML=(index+1)+' / '+cards.length+'<span class="spoken"> · '+E(names[index])+'</span>'
+  }
+ }
+ function align(){
+  if(!mobile.matches)return
+  const delta=center(cards[index])-center(list)
+  if(Math.abs(delta)>1)list.scrollTo({left:list.scrollLeft+delta,behavior:'instant'})
+ }
+ function select(slug){
+  const i=cards.findIndex(c=>c.id===slug)
+  if(i<0)return
+  clearTimeout(timer)
+  index=i
+  align()
+  sync()
+ }
+ function step(dir){
+  if(!mobile.matches||!cards[index+dir])return
+  const focus=document.activeElement
+  const action=focus.closest('.repository')?'.repository':'.result'
+  const inCard=list.contains(focus)
+  select(cards[index+dir].id)
+  if(inCard)cards[index].querySelector(action).focus({preventScroll:true})
+ }
+ prev.onclick=()=>step(-1)
+ next.onclick=()=>step(1)
+ function keys(e){
+  if(!mobile.matches||e.altKey||e.ctrlKey||e.metaKey||!['ArrowLeft','ArrowRight'].includes(e.key))return
+  e.preventDefault()
+  step(e.key==='ArrowLeft'?-1:1)
+ }
+ list.onkeydown=pager.onkeydown=keys
+ list.addEventListener('scroll',()=>{
+  clearTimeout(timer)
+  if(mobile.matches)timer=setTimeout(()=>{
+   if(mobile.matches&&index!==nearest())select(cards[nearest()].id)
+  },140)
+ },{passive:true})
+ list.onfocusin=e=>{
+  const card=e.target.closest('.project')
+  if(card&&card!==cards[index])select(card.id)
+ }
+ let width=list.clientWidth
+ function resizeGallery(){
+  width=list.clientWidth
+  select(cards[index].id)
+ }
+ const observer=new ResizeObserver(()=>{if(width!==list.clientWidth)resizeGallery()})
+ observer.observe(list)
+ mobile.addEventListener('change',resizeGallery)
+ select(cards[index].id)
+ return {select,get selected(){return cards[index].id},destroy(){
+  clearTimeout(timer)
+  observer.disconnect()
+  mobile.removeEventListener('change',resizeGallery)
+ }}
+}
