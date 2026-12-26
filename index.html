@@ -973,6 +973,7 @@ header .reach-link svg{width:19px;height:19px}
  #aperture{position:absolute;inset:0;transform-origin:center;transform:scale(1)}
  #stage video,#film-still{object-fit:contain;width:100%;height:100%;position:absolute;inset:0}
  #film-still[hidden]{display:none}
+ #film-still{transform:translateZ(0)}
  html[data-dream="tour"] #aperture{transform:scale(var(--fill));transition:transform 1.45s cubic-bezier(.32,0,.2,1)}
  html[data-dream="outro"] #aperture{transition:transform 1s cubic-bezier(.35,0,.26,1)}
  html[data-dream="tour"] :is(header,#about .wrap,#about .strip){animation:arrival .64s ease-out both}
@@ -1692,13 +1693,17 @@ function pump(){
  const mid=frameGroups.findIndex(g=>g.from<=pageFrame&&g.to>pageFrame)
  if(mid<0)return
  // Keep fewer surfaces on phones and UHD screens.
- const ahead=mid+direction
- const slots=compact?[mid,ahead]:[mid,ahead,mid-direction]
+ // At either boundary the only possible next move is back into the tour.
+ // Otherwise stay two groups ahead unless memory or resolution limits it.
+ const step=frameGroups[mid+direction]?direction:-direction
+ const ahead=mid+step
+ const order=compact?[mid,ahead]:[mid,ahead,mid+2*step]
+ const slots=compact?order:[...order,mid-step]
  for(const [id,frames] of cache)if(!slots.includes(id)){
   for(const f of frames)f.close()
   cache.delete(id)
  }
- const next=[mid,ahead].find(i=>frameGroups[i]&&!cache.has(i))
+ const next=order.find(i=>frameGroups[i]&&!cache.has(i))
  if(next==null)return
  decoding=next
  queuedAt=performance.now()
@@ -1712,7 +1717,9 @@ function paint(n){
   // When a jump outruns the prefetch window, give the native decoder
   // the destination immediately. Never freeze behind an old canvas.
   waitingSince||=performance.now()
-  if(Math.abs(n-painted)>10||performance.now()-waitingSince>70){
+  const incoming=frameGroups[decoding]
+  const catchingUp=incoming&&n>=incoming.from-6&&n<incoming.to+6
+  if((!catchingUp&&Math.abs(n-painted)>12)||performance.now()-waitingSince>165){
    settled=true
    seek()
   }
@@ -1721,7 +1728,7 @@ function paint(n){
  waitingSince=0
  if(n===painted)return
  try{
-  painter??=surface.getContext('2d',{alpha:false,desynchronized:false})
+  painter??=surface.getContext('2d',{alpha:false})
   if(surface.width!==f.displayWidth||surface.height!==f.displayHeight){
    surface.width=f.displayWidth
    surface.height=f.displayHeight
@@ -1754,7 +1761,7 @@ function paintTick(now){
 function readFrames(url,large){
  try{
   worker=new Worker('film-frames.js?v=1')
-  compact=large||navigator.deviceMemory<=4
+  compact=large||navigator.deviceMemory<=4||!navigator.deviceMemory||innerWidth<760
   workerTimer=setTimeout(nativeOnly,12500)
   worker.onerror=nativeOnly
   worker.onmessage=({data,target})=>{
@@ -1768,7 +1775,7 @@ function readFrames(url,large){
     clearTimeout(decodeTimer)
     decoding=-1
     const latency=performance.now()-queuedAt
-    slowDecodes=latency>230?slowDecodes+1:Math.max(0,slowDecodes-1)
+    slowDecodes=latency>350?slowDecodes+1:Math.max(0,slowDecodes-1)
     if(slowDecodes>=3){data.output.forEach(f=>f.close());nativeOnly();return}
     if(document.hidden){data.output.forEach(f=>f.close());return}
     cache.set(data.id,data.output)
@@ -1781,7 +1788,7 @@ function readFrames(url,large){
     if(nearest===pageFrame||(painted>=0&&(nearest-painted)*(pageFrame-nearest)>0&&Math.abs(pageFrame-nearest)<9))paint(nearest)
    }
    pump()
-   if(phase==='tour'&&!guide)schedulePaint()
+   if(phase==='tour'&&!guide&&(pageFrame!==pendingFrame||painted!==pendingFrame))schedulePaint()
   }
   worker.postMessage({url})
  }catch{nativeOnly()}
@@ -1816,11 +1823,11 @@ function present(n){
   if(frameGroups&&!document.hidden){
    settled=false
    clearTimeout(settleTimer)
-   if(n===POOL||Math.abs(n-pageFrame)>16)settled=true
+   if(n===POOL||Math.abs(n-pageFrame)>22)settled=true
    else settleTimer=setTimeout(()=>{
     settled=true
     seek()
-   },135)
+   },200)
    schedulePaint()
   }
  }
