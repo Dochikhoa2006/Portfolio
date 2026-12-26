@@ -1,0 +1,45 @@
+# Villa portfolio review
+
+Branch `review/villa-access-and-evidence` starts at `5e4a518`. No merge or deployment. Page references are the printed footer numbers on the nine supplied pages.
+
+## Study and baseline
+
+- **Done · 01–03, 06–07, 10, 12–14.** Reviewed the text and images, the 20 link annotations (16 destinations), all seven pinned evidence files and the five WAI references. Inspected the 199-file tree, verified its Git tree ID and checked media inventories, chunk manifests and MP4 metadata.
+- **Done · 02, 10, 12.** Compared `82199fc` with HEAD. Three commits changed index.html and added film-frames.js. HEAD eases to the hold, adds the countdown and nearby-frame worker, revises quality selection, and already has 280 ms / 8 px entrances and a 260 ms replay. Preserve these newer behaviors within scope.
+- **Done · 02, 10, 14.** Local Chromium walkthroughs in both languages through the dive and replay. Heights below are CSS pixels in document order, excluding header, gaps and footer. Fonts, scrollbar and browser layout can change the absolute positions relative to the PDF.
+
+| Baseline | About | Capabilities | Work | Leadership | Projects | Skills | Contact |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1363 EN | 847 | 694 | 1148 | 1229 | 2034 | 1249 | 718 |
+| 1363 FR | 847 | 694 | 1245 | 1349 | 2034 | 1249 | 718 |
+| 390 EN | 738 | 1294 | 1646 | 1904 | 819 | 1745 | 636 |
+| 390 FR | 736 | 1308 | 1677 | 1957 | 844 | 1753 | 636 |
+
+## Implementation order
+
+Each ticket has one commit. Tests run before the next ticket begins.
+
+### P0 · 01 — Stable destinations (03, 13)
+**Done.** index.html cleared incoming hashes on load and lock, showed five labels and assigned Capabilities to About. content.js led with graduation. Update these files for the proposed bilingual introduction, seven chapters, visible wide Contact and stable project identifiers. Keep the bell curve and the original four links. Pass when direct visits, reload and Back work in both languages for Work, Projects and individual cards, including legacy example and role fragments. Verify active state at every stop. Passed the EN/FR 390 and 1363 px link matrix, reloads, Back and all seven active chapters.
+
+### P0 · 02 — Pool continuity (10, 13)
+**Pending.** update() chooses the interval from measured coordinates. buildTrack() constructs cubic distance curves. frameAt() maps scroll position to a discrete target. At 82199fc an early override jumped from frame 486 to 497 at 7250/7251 in the supplied model and 7285/7286 locally. HEAD already targets the actual hold boundary. Add tests/pool.cjs for the existing production functions. Pass when all 431 positions and 641 span variants are continuous in both directions, fast reversals and interrupted seeks converge, and only settled native frame 497 enables the ending.
+
+### P0 · 03 — Project evidence and cases (06, 07, 13)
+**Pending.** Project titles were in cover art and accessible labels. Whole-card GitHub anchors, index-based translations and repeated claims in Capabilities made it easy to misattribute results. Update content.js and index.html. Add bilingual HTML titles, scoped results, a wide client case and chatbot-first grid, sibling case and GitHub controls, a native dialog with problem, decision, evidence and pinned source, and focus return. Pass when all seven sources match the displayed claim, actions are independent, old links still lead to the correct case and closing restores the opener. No changes to employment cards.
+
+### P1 · 04 — Phone layout (06, 12, 13)
+**Pending.** The narrow gallery used pixel offsets, generic arrows and a numeric live output. Update index.html for slug restoration, named pager, centered native snap and overflow-safe controls. Pass at 320 px and 200% text, short and tall viewports, rotation during a case, language changes, swipe, keyboard and one announcement after settling. Preserve contact artwork, destinations and control order.
+
+### P1 · 05 — Reading and motion (03, 12, 13)
+**Pending.** The 640 ms arrival affected the whole header and introduction, reduced motion still scrubbed the film and the fixed header could hide focus. Update index.html for a name-only 260 ms fade, interruptible 3.6 s cue, immediate jumps, short entrances, 150 ms / 2 px hover, 80 ms press, fixed keyboard focus and a still reduced-motion camera. Pass when destinations are immediately actionable, focus stays in view in both directions, and ordinary scrolling and the unbroken dive remain usable.
+
+### P1 · 06 — Plain list (06, 13)
+**Pending.** No direct list was available. Add a plain “All 7 projects” list and French equivalent in index.html. Pass when a phone user can select any case without swiping or scrolling back to the card, including after rotation and language changes.
+
+## Verification and scope
+
+- **Pending · 14.** Compare Leadership content, order, art and framing at matching viewport/frame. Walk both languages. Check 320, 375, 390, 430, 640, 760, 1024 and desktop, keyboard, 200% text, reduced motion, poor network, missing media, busy decoder, background return and automatic quality.
+- **Skipped · 01–03, 07, 13–14.** Per scope, keep the bell curve in place. No fictional search demo, work redesign, skill shortcuts, Contact rewrite, explicit quality selector or analytics.
+- **Skipped · 12–13.** P1 · 07, P2 · 08 and the secret ending and replay redesign rows are excluded. Keep the current controls and flow.
+- **Blocked · 14.** Physical iOS, Android and tablet checks and observed first-time visitor tasks require actual hardware and participants. Automated task checks are separate from visitor outcomes.

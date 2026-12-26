@@ -1,10 +1,10 @@
 <!doctype html><html lang="en" data-dream="intro"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>I'm Kelvin.</title><meta name="theme-color" content="#070b14">
 <link rel="preload" as="image" href="media/flow/table.webp">
-<link rel="preload" as="script" href="content.js?v=kelvin-may28">
+<link rel="preload" as="script" href="content.js?v=villa-chapters">
 <script>
 if ('scrollRestoration' in history) history.scrollRestoration='manual'
-if(location.hash)history.replaceState(null,'',location.pathname+location.search)
+
 </script>
 <style>
 </style><style media="not all" id="faces">@font-face{font-family:DM;font-weight:400;font-style:normal;src:url("content/face0.woff2") format("woff2");font-display:swap}
@@ -1159,7 +1159,7 @@ header .reach-link svg{width:19px;height:19px}
  #home header{position:fixed;inset:0 0 auto}
 }
 
-</style><body id="home"><header><div class="wrap"><a class="brand" href="#home"><svg viewBox="0 0 38 36" fill="currentColor"><path d="M1 3h8v30H1zM11 17 22 3h10L20 17l13 16H22L11 19Z"/><circle cx="33" cy="17" r="4"/></svg>Kelvin Do</a><nav><a href="#about" class="on">About</a><a href="#work">Work</a><a href="#lead">Leadership</a><a href="#projects">Projects</a><a href="#skills">Skills</a></nav><div class="preferences"><a class="reach-link" href="#connect" aria-label="Contact"></a><div class="language" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-label="English" title="English" aria-pressed="true">EN</button><button type="button" data-lang="fr" lang="fr" aria-label="Français" title="Français" aria-pressed="false">FR</button></div></div><button class="pill" id="setup">Sample data <svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" fill="white" stroke-width="1.5"><path d="M1 5h14M1 11h14"/><circle cx="5" cy="5" r="2"/><circle cx="11" cy="11" r="2"/></svg></button></div></header>
+</style><link rel="stylesheet" href="tour.css"><body id="home"><header><div class="wrap"><a class="brand" href="#home"><svg viewBox="0 0 38 36" fill="currentColor"><path d="M1 3h8v30H1zM11 17 22 3h10L20 17l13 16H22L11 19Z"/><circle cx="33" cy="17" r="4"/></svg>Kelvin Do</a><nav><a href="#about" class="on">About</a><a href="#work">Work</a><a href="#lead">Leadership</a><a href="#projects">Projects</a><a href="#skills">Skills</a></nav><div class="preferences"><a class="reach-link" href="#connect" aria-label="Contact"></a><div class="language" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-label="English" title="English" aria-pressed="true">EN</button><button type="button" data-lang="fr" lang="fr" aria-label="Français" title="Français" aria-pressed="false">FR</button></div></div><button class="pill" id="setup">Sample data <svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" fill="white" stroke-width="1.5"><path d="M1 5h14M1 11h14"/><circle cx="5" cy="5" r="2"/><circle cx="11" cy="11" r="2"/></svg></button></div></header>
 
 <div id="stage"><div id="aperture"><video id="film" muted playsinline preload="auto" poster="media/flow/table.webp" disableremoteplayback aria-hidden="true" disablepictureinpicture></video><canvas hidden id="film-still" aria-hidden="true"></canvas></div>
 </div>
@@ -1173,7 +1173,8 @@ header .reach-link svg{width:19px;height:19px}
  <button id="play-film" type="button" hidden></button>
  <button id="continue-text" type="button" hidden></button>
 </div>
-<script src="content.js?v=kelvin-may28"></script>
+<script src="content.js?v=villa-chapters"></script>
+<script src="navigation.js"></script>
 <script>
 const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s))
 const icon=(d,fill='none',stroke='currentColor')=>`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="${fill}" stroke="${stroke}" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">${d}</svg>`
@@ -1287,7 +1288,7 @@ function frenchVersion(base){
  const groups=['Langages','IA et apprentissage automatique','Développement côté serveur','Infonuagique et DevOps','Systèmes d’apprentissage automatique']
  return {...base,
   general:{...base.general,pageTitle:'Je suis Kelvin.',back:'Haut de page ↑',scroll:'Faites défiler pour explorer',film:'Visite du portfolio',missing:'Ce lien n’est pas encore disponible.'},
-  about:{...base.about,nav:'Profil',kicker:'À propos de moi',greeting:'Je suis',before:'J’obtiendrai mon diplôme de',emphasis:'l’Université Concordia',after:'en mai 2028.',goal:'Je cherche un stage en génie logiciel ou en IA pour créer des moteurs de recherche.'},
+  about:{...base.about,nav:'Profil',kicker:'À propos de moi',greeting:'Je suis',promise:'Je crée des moteurs de recherche et des assistants IA.',education:'Université Concordia',year:'Promotion 2028',goal:'Je cherche un stage en développement logiciel ou en IA.'},
   contact:{...base.contact,Gmail:{...base.contact.Gmail,label:'Courriel'},Phone:{...base.contact.Phone,label:'Téléphone'}},
   work:{...base.work,nav:'Stages',kicker:'Parcours',heading:'Expérience professionnelle',singular:'stage',plural:'stages',items:jobs(base.work.items,[
    ['Stagiaire en génie logiciel','Stage prévu pour l’hiver 2027'],
@@ -1320,7 +1321,7 @@ function initialLanguage(){
  try{return localStorage.getItem(langKey)==='fr'?'fr':'en'}catch{return 'en'}
 }
 let fr,cfg,g,d,mon
-const keys=['about','work','lead','projects','skills'],E=v=>escapeText(String(v??''))
+const E=v=>escapeText(String(v??''))
 function selectLanguage(value){
  fr=value==='fr'
  cfg=languages[value];g=cfg.general;d=cfg.details
@@ -1413,14 +1414,13 @@ function renderNewSections(){
   copy:'Copy email address',done:'Email copied',failed:'Select the address to copy it.',mail:'Email Kelvin',jump:'View project',tel:'Phone'
  }
  const fpt=cfg.work.items.findIndex(item=>item.name==='FPT Software')
- const ids=[fpt<0?'work':'work-role-'+fpt,'example-0','example-2','example-3','example-4','lead-role-1']
+ const ids=[fpt<0?'work':'work-role-'+fpt,'project-client-search','project-chatbot-alignment','project-quora','project-app-reviews','lead-role-1']
  const down=path('M5 5l14 14M6 19h13V6')
  $('#capabilities .wrap').innerHTML=`<div class="new-heading"><div class="kicker">${copy.kicker}</div><h2 id="can-title">${copy.title} <i>${copy.end}</i></h2></div><div class="examples">${copy.cards.map(([name,body,label],i)=>`<a class="example" href="#${ids[i]}"><h3>${lineArt(i)}${name}</h3><p>${body}</p><span class="proof">${label}${down}</span></a>`).join('')}</div>`
  const email=cfg.contact.Gmail.link
  const q=cfg.contact
  const socials=[[q.LinkedIn,linkedin,'LinkedIn','web'],[q.GitHub,github,'GitHub','web'],[q.Phone,phone,copy.tel,'tel']]
  $('#connect .wrap').innerHTML=`<div class="invitation"><div class="kicker">${copy.invite}</div><h2 id="reach-title">${copy.hello} <i>${copy.last}</i></h2><p><span>${E(copy.line)}</span><span>${E(copy.collab)}</span></p><div class="mail-group">${anchor(email,copy.mail+' · '+email,'mail-address',sendIcon+'<span>'+E(email)+'</span>','email')}<button class="copy-email" type="button" title="${copy.copy}" aria-label="${copy.copy}">${icon('<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H3V5a2 2 0 0 1 2-2h10v2"/>')}</button><span role="status" class="copy-status"></span></div><div class="social-row">${socials.map(([f,ic,name,kind])=>anchor(f.link,kind==='tel'?name+' '+f.link:name,'social',ic+name+arrow,kind)).join('')}</div></div>`
- $('.reach-link').innerHTML=messageIcon
  $('.reach-link').title=copy.invite
  $('.reach-link').setAttribute('aria-label',copy.invite)
  const status=$('.copy-status')
@@ -1439,7 +1439,7 @@ function renderNewSections(){
   if(!success){const range=document.createRange();range.selectNodeContents($('.mail-address span'));window.getSelection().removeAllRanges();window.getSelection().addRange(range)}
   clearTimeout(timeout);timeout=setTimeout(()=>status.textContent='',2400)
  }
- all('.project').forEach((node,i)=>node.id='example-'+i)
+ all('.project').forEach((node,i)=>node.id=cfg.projects.items[i].slug)
 }
 
 function render(){
@@ -1448,7 +1448,7 @@ function render(){
  if(artURL(g.brandImage))brand.innerHTML=media(g.brandImage,'')
  else brand.lastChild.remove()
  brand.append(document.createTextNode(g.brand))
- $('nav').innerHTML=keys.map(k=>'<a href="#'+k+'">'+E(cfg[k].nav)+'</a>').join('')
+ renderChapters()
  $('#setup').textContent=g.badge
  $('#setup').hidden=!g.badge
  const a=cfg.about
@@ -1458,7 +1458,7 @@ function render(){
  if(!f.link)return '<span class="link unavailable" title="'+E(g.missing)+'" aria-disabled="true">'+img+E(f.label)+'</span>'
  return anchor(f.link,key==='Phone'?f.label+' '+f.link:f.label,'link',img+E(f.label)+arrow,['web','web','email','tel'][i])
  }).join('')
- $('#about .wrap').innerHTML=`<div><div class="kicker">${E(a.kicker)}</div><h1>${E(a.greeting)} <i>${E(a.firstName)}</i></h1><p class="intro">${E(a.before)} <b>${E(a.emphasis)}</b> ${E(a.after)}</p><p class="intro">${E(a.goal)}</p><div class="contact">${buttons}</div></div>`+(artURL(a.artwork)?`<img decoding="async" class="portrait" width="600" height="422" data-cover="${E(a.artwork)}" alt="${E(a.artAlt)}">`:'')
+ $('#about .wrap').innerHTML=`<div><div class="kicker">${E(a.kicker)}</div><h1>${E(a.greeting)} <i>${E(a.firstName)}</i></h1><p class="intro promise">${E(a.promise)}</p><p class="intro details"><span>${E(a.education)}</span><span>${E(a.year)}</span><span>${E(a.goal)}</span></p><div class="contact">${buttons}</div></div>`+(artURL(a.artwork)?`<img decoding="async" class="portrait" width="600" height="422" data-cover="${E(a.artwork)}" alt="${E(a.artAlt)}">`:'')
  for(let k of ['work','lead'])$('#'+k+' .wrap').innerHTML=timeline(k)
  const projects=cfg.projects,skills=cfg.skills
  $('#projects .wrap').innerHTML=heading(projects)+'<div class="projects">'+projects.items.map((p,i)=>anchor(p.link,p.name+' · '+p.tools+' · GitHub','project',artwork(artURL(p.image)||(p.name===['Index','Pulse'][i]?mockSVG(i):fallback({name:p.name,i:6})),E(p.imageAlt||p.name))+`<div class="prose"><p class="desc">${E(p.description)}</p><ul class="tools">${(p.tools||'').split(',').map(t=>t.trim()).filter(Boolean).map(t=>'<li>'+E(t)+'</li>').join('')}</ul><div class="labels"><span class="btn">${github} ${E(projects.linkLabel)} ${arrow}</span></div></div>`)).join('')+'</div>'
@@ -1521,6 +1521,7 @@ function projectNavigation(offset=0){
   const card=cards[i]
   if(!card||list.scrollWidth<=list.clientWidth+1)return
   const dx=mid(card.getBoundingClientRect())-mid(list.getBoundingClientRect())
+  if(Math.abs(dx)<1)return
   list.scrollBy({left:dx,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
  }
  prev.onclick=()=>move(nearest()-1);next.onclick=()=>move(nearest()+1)
@@ -1537,7 +1538,7 @@ projectNavigation()
 
 // Zero-based presentation frames. The film plays at its original 24 fps on either side of the tour.
 const movie=$('#film'),root=document.documentElement,content=$('main')
-const FPS=24,WATER=198,POOL=497,blocks=['about','capabilities','work','lead','projects','skills','connect'].map(k=>$('#'+k))
+const FPS=24,WATER=198,POOL=497,blocks=chapters.map(k=>$('#'+k))
 const still=matchMedia('(prefers-reduced-motion:reduce)')
 const clamp=v=>Math.max(0,Math.min(1,v))
 const control=$('#dream-control'),note=$('#dream-status'),meter=$('#dream-control progress'),playButton=$('#play-film'),browse=$('#continue-text')
@@ -1559,6 +1560,10 @@ function hideControl(){control.hidden=true;clearTimeout(waitTimer)}
 function lock(next){
  cancelDiveClock()
  if(next==='outro'||next==='replay')releaseTrack()
+ if(next==='intro'||next==='outro'){
+  root.removeAttribute('data-jump')
+  if(next==='outro'&&location.hash)history.replaceState(null,'',location.pathname+location.search)
+ }
  lastSeek=-1
  phase=next
  root.dataset.dream=next
@@ -1567,7 +1572,6 @@ function lock(next){
  $('header').inert=locked
  if(locked){
   document.activeElement?.blur()
-  if(location.hash)history.replaceState(null,'',location.pathname+location.search)
  }
 }
 let lastSeek=-1
@@ -1882,8 +1886,7 @@ function update(){
  const target=guide?Math.max(WATER,currentFrame()):frameAt(y,i)
  if(i!==active){
   active=i
-  const navIndex=[0,0,1,2,3,4,5][i]
-  all('nav a,.reach-link').forEach((a,k)=>{a.classList.toggle('on',navIndex===k);if(navIndex===k)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
+  highlightChapter(i)
  }
  if(guide)pendingFrame=target
  else present(target)
@@ -2444,6 +2447,7 @@ async function load(variant,asBlob=false){
    if(startAt)movie.currentTime=startAt
   }
   movie.onloadeddata=()=>{
+   if(id===serial)root.removeAttribute('data-jump')
    if(id===serial&&priming&&movie.networkState===1&&movie.readyState===2)begin(id)
   }
   movie.oncanplay=()=>{
@@ -2460,7 +2464,14 @@ async function load(variant,asBlob=false){
  }catch{if(id===serial)failed()}
 }
 async function initSource(){
- resetOpening()
+ const entry=destination(location.hash)
+ if(entry){
+  openDestination()
+  // Keep the requested element aligned as the web fonts replace the fallback.
+  measure(true)
+  await Promise.race([document.fonts.ready,limit(450)])
+  placeDestination(entry)
+ }else resetOpening()
  let variant
  try{variant=await chooseQuality()}catch{variant='720'}
  load(variant)
@@ -2533,7 +2544,9 @@ addEventListener('scroll',requestUpdate,{passive:true})
 addEventListener('pageshow',measure)
 still.addEventListener('change',()=>{takeControl();measure()})
 document.fonts?.ready.then(measure)
-measure();initSource()
+measure()
+installNavigation()
+initSource()
 // Keep the visitor in the same film scene and on the same mobile project.
 $('.language').addEventListener('click',event=>{
  const button=event.target.closest('[data-lang]')

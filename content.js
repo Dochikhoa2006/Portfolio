@@ -14,14 +14,14 @@ window.PORTFOLIO = {
   "about": {
     "nav": "About",
     "kicker": "About me",
-    "greeting": "I'm",
+    "greeting": "I’m",
     "firstName": "Kelvin.",
-    "before": "I’ll graduate from",
-    "emphasis": "Concordia University",
-    "after": "in May 2028.",
-    "goal": "I love figuring out how search works, and I’m looking for a software or AI internship.",
+    "goal": "Seeking a software or AI internship",
     "artwork": "content/hero.webp",
-    "artAlt": "A gold probability bell curve with a network of sapphire and ivory nodes."
+    "artAlt": "A gold probability bell curve with a network of sapphire and ivory nodes.",
+    "promise": "I build search systems and AI assistants.",
+    "education": "Concordia University",
+    "year": "Class of 2028"
   },
   "contact": {
     "LinkedIn": {
@@ -163,7 +163,9 @@ window.PORTFOLIO = {
         "tools": "FastAPI, Weaviate, SGLang, Modal",
         "image": "content/projects0.webp",
         "imageAlt": "Multi-Tenant RAG Application",
-        "link": "https://github.com/Dochikhoa2006/Multi-tenant-RAG-Application"
+        "link": "https://github.com/Dochikhoa2006/Multi-tenant-RAG-Application",
+        "slug": "project-client-search",
+        "legacy": 0
       },
       {
         "name": "Hybrid Medical Graph-RAG Assistant",
@@ -171,7 +173,9 @@ window.PORTFOLIO = {
         "tools": "BM25, FAISS, Neo4j, Ollama",
         "image": "content/projects1.webp",
         "imageAlt": "SympScan Medical Graph-RAG System",
-        "link": "https://github.com/Dochikhoa2006/Hybrid-Medical-Graph-RAG-Assistant"
+        "link": "https://github.com/Dochikhoa2006/Hybrid-Medical-Graph-RAG-Assistant",
+        "slug": "project-sympscan",
+        "legacy": 1
       },
       {
         "name": "RLHF-Aligned Chatbot",
@@ -179,7 +183,9 @@ window.PORTFOLIO = {
         "tools": "GPT-2, RoBERTa reward model, PPO",
         "image": "content/projects2.webp",
         "imageAlt": "RLHF Language Model",
-        "link": "https://github.com/Dochikhoa2006/Reinforcement-Learning-Human-Feedback-Chatbot"
+        "link": "https://github.com/Dochikhoa2006/Reinforcement-Learning-Human-Feedback-Chatbot",
+        "slug": "project-chatbot-alignment",
+        "legacy": 2
       },
       {
         "name": "Hybrid Quora Duplicate-Question Detection",
@@ -187,7 +193,9 @@ window.PORTFOLIO = {
         "tools": "SBERT, LoRA, LightGBM",
         "image": "content/projects3.webp",
         "imageAlt": "Quora Question Matching",
-        "link": "https://github.com/Dochikhoa2006/Quora-Question-Pairs-Duplicate-Detection"
+        "link": "https://github.com/Dochikhoa2006/Quora-Question-Pairs-Duplicate-Detection",
+        "slug": "project-quora",
+        "legacy": 3
       },
       {
         "name": "Five-Class Amazon Appstore Sentiment Analysis",
@@ -195,7 +203,9 @@ window.PORTFOLIO = {
         "tools": "BiGRU, BiLSTM, FastText",
         "image": "content/projects4.webp",
         "imageAlt": "Neural Sentiment Analysis",
-        "link": "https://github.com/Dochikhoa2006/Sentiment-Analysis-Extended-RNNs"
+        "link": "https://github.com/Dochikhoa2006/Sentiment-Analysis-Extended-RNNs",
+        "slug": "project-app-reviews",
+        "legacy": 4
       },
       {
         "name": "Deep RL for 10×10 GridWorld Navigation",
@@ -203,7 +213,9 @@ window.PORTFOLIO = {
         "tools": "DQN, DDQN, Expected SARSA",
         "image": "content/projects5.webp",
         "imageAlt": "Deep Reinforcement Learning GridWorld",
-        "link": "https://github.com/Dochikhoa2006/GridWorld-Deep-Reinforcement-Learning"
+        "link": "https://github.com/Dochikhoa2006/GridWorld-Deep-Reinforcement-Learning",
+        "slug": "project-gridworld",
+        "legacy": 5
       },
       {
         "name": "Sleep Disorder Multi-Class Prediction",
@@ -211,7 +223,9 @@ window.PORTFOLIO = {
         "tools": "Softmax Regression, SVM, Gradient Boosting",
         "image": "content/projects6.webp",
         "imageAlt": "Sleep Disorder Multi-Class Prediction",
-        "link": "https://github.com/Dochikhoa2006/Sleeping-Disorder-Multi-Classification"
+        "link": "https://github.com/Dochikhoa2006/Sleeping-Disorder-Multi-Classification",
+        "slug": "project-sleep-model",
+        "legacy": 6
       }
     ]
   },

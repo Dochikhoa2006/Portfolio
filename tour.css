@@ -1,0 +1,53 @@
+/* A compact chapter index shares the existing fixed header. */
+#home header nav {gap:clamp(14px,1.55vw,26px)}
+#home header nav a {display:flex;align-items:center;gap:5px;min-height:38px}
+#home header nav small,.reach-link small {
+  color:#ffe2b8;font:700 10px/1 DM,Arial,sans-serif;letter-spacing:.04em;
+}
+#home header .reach-link {margin:0}
+#home header .reach-link span {display:none}
+#home header .reach-link:is(.on,:hover,:focus-visible) small {color:inherit}
+@media(min-width:1024px) {
+  #home header>.wrap {width:93%;max-width:1320px}
+  #home header .reach-link {display:flex;gap:7px;width:auto;padding:0 13px;border-radius:32px}
+  #home header .reach-link span {display:inline-flex;gap:5px;align-items:center;font-size:14px;font-weight:700;text-shadow:none}
+  #home header .reach-link svg {width:17px;height:17px}
+}
+@media(min-width:901px) and (max-width:1199px) {
+  #home header>.wrap {width:96%;column-gap:9px}
+  #home header nav {gap:12px;font-size:13px}
+  #home header nav a {flex-direction:column;gap:4px;padding-block:5px}
+}
+.chapter-picker {display:none}
+@media(max-width:900px) {
+  #home header>.wrap {grid-template-columns:minmax(0,1fr) auto;column-gap:8px;row-gap:3px;padding:8px 0 5px}
+  #home header .preferences {grid-column:2;grid-row:1}
+  #home header nav {grid-column:1/-1;grid-row:2;width:100%}
+  #home header nav a {display:none}
+  #home header .chapter-picker {
+    position:relative;display:flex;align-items:center;gap:15px;width:100%;min-height:36px;
+    font-size:13px;font-weight:700;color:#fff;letter-spacing:0;
+  }
+  .chapter-picker select {position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:16px}
+  .chapter-picker:focus-within {outline:2px solid var(--warm);outline-offset:2px;border-radius:4px}
+  .chapter-picker b {white-space:normal;overflow-wrap:anywhere}
+  .chapter-picker b::after {content:"";display:inline-block;margin:0 2px 3px 10px;border:solid var(--warm);border-width:0 2px 2px 0;transform:rotate(45deg);padding:3px}
+  .chapter-marks {display:flex;flex:1;gap:5px}
+  .chapter-marks i {flex:1;height:3px;border-radius:4px;background:#ffffff80;box-shadow:0 1px 4px #05080f}
+  .chapter-marks i.on {background:#ffda9d}
+}
+#home #about .promise {font-size:clamp(20px,2.1vw,30px);line-height:1.25;letter-spacing:-.025em;font-weight:700}
+#home #about .details {font-size:clamp(15px,1.28vw,18px);margin-top:12px}
+#home #about .details span {white-space:normal}
+#home #about .details span+span::before {content:" · ";color:var(--warm);font-weight:bold;white-space:pre}
+#home #about h1 {margin-bottom:20px}
+@media(max-width:760px) {
+  #home #about .details span:last-child {display:block}
+  #home #about .details span:last-child::before {content:none}
+  #home #about h1 {margin-bottom:14px}
+}
+#home .destination,#home .destination .reveal {opacity:1;translate:none;transition:none}
+main>section:focus {outline:none}
+html[data-jump] #aperture {transition:none}
+html[data-jump] #stage {background:#060b12 url(media/dream/arrival.jpg) center/cover no-repeat}
+html[data-jump] #film:not([src]) {visibility:hidden}
