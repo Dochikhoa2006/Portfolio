@@ -664,9 +664,8 @@ dialog .primary{margin-top:14px}
  #about .intro b{color:var(--warm)}
  #about h1 i{color:#fff3d6;text-shadow:0 1px 3px #000,0 0 8px #010511ed,0 4px 24px #000b}
  footer .wrap,.summary,.kicker,#skills .kicker,.project-pager output,#about .strip{ text-shadow:var(--small-text) }
- footer .meta,footer a{font-weight:700}
  .heading h2{color:#fff;letter-spacing:-.047em}
- .summary,.summary b,footer .meta,footer a{color:#fff}
+ .summary,.summary b{color:#fff}
  .summary span+span:before{color:var(--warm)}
  #about #art{filter:drop-shadow(0 7px 13px #02071780)}
  .position,.project,.contact .link,.project-pager button{
@@ -912,9 +911,7 @@ header .reach-link svg{width:19px;height:19px}
  #dive svg{width:28px;height:28px}
  #dive:disabled{opacity:.75;cursor:progress}
  #home footer .wrap{position:relative;justify-content:center;padding:16px 0 max(32px,env(safe-area-inset-bottom));min-height:142px}
- #home footer .meta{position:absolute;left:0}
  #home footer .return{display:grid;justify-items:center;text-align:center;gap:11px}
- #home footer small{font-size:15px;font-weight:600;color:#fff;text-shadow:var(--small-text)}
  #home footer .return[hidden]{display:none}
  #home .cue{height:clamp(12px,3.4svh,44px)}
  #home .cue:first-child{height:0}
@@ -934,11 +931,9 @@ header .reach-link svg{width:19px;height:19px}
  #home #about>.wrap{min-height:calc(var(--screen) - 116px);padding-block:18px}
  #home #about .strip{padding-bottom:16px}
  #home footer .wrap{flex-direction:column;padding-bottom:max(22px,env(safe-area-inset-bottom));gap:16px}
- #home footer .meta{position:static;order:2;font-size:13px}
  #work .positions,#lead .positions{grid-template-columns:minmax(0,1fr)}
  #home :is(#work,#lead) .position:last-child:nth-child(odd){width:100%}
  #home .cue:not(:first-child){height:10px}
- #home footer small{font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){#home #about .strip svg{animation:none!important}}
 @media screen {
@@ -953,15 +948,6 @@ header .reach-link svg{width:19px;height:19px}
  #home #about .strip{padding-block:4px 15px}
 }
 
-#quality-menu{position:absolute;right:0;top:calc(100% + 12px);width:min(288px,90vw);text-align:left;background:#0b1728f7;border:1px solid #ffe1b766;box-shadow:0 8px 32px #01071680;border-radius:17px;text-shadow:none;padding:14px 9px 12px;color:white}
-#quality-menu strong{display:block;font-size:16px;padding:0 10px 8px}
-#quality-menu a{display:flex;gap:6px;align-items:center;justify-content:space-between;padding:11px 10px;border-radius:10px;font-size:15px;line-height:1.4;font-weight:600}
-#quality-menu a span{color:#c0d0e4;font-size:13px;font-weight:500}
-#quality-menu a[aria-current]{background:#ffe1b71b;color:#ffe1b7}
-#quality-menu a:hover,#quality-menu a:focus-visible{background:#233c55}
-#quality-menu small{display:block;font-size:13px;line-height:1.42;color:#d1dfef;padding:10px 10px 0;border-top:1px solid #9eb6d633;margin-top:6px}
-#quality-menu a:focus-visible,#quality-button:focus-visible,#go-auto:focus-visible{outline:2px solid #ffdea8}
-#go-auto{padding:10px 18px;border:1px solid #ffe1b788;background:#061328eb;border-radius:20px;font-weight:700}
 #dream-control:not(.action){bottom:max(20px,env(safe-area-inset-bottom));gap:8px}
 #dream-control:not(.action) #dream-status{background:#061323b8;color:#fff;padding:6px 14px;font-size:13px;font-weight:600}
 #dream-control progress{height:3px;width:155px}
@@ -984,8 +970,6 @@ header .reach-link svg{width:19px;height:19px}
 }
 @media(prefers-reduced-motion:reduce){#dream-control:not(.action){animation:none}}
 @property --passed{syntax:"<length>";inherits:false;initial-value:0px}
-#quality-menu a[aria-disabled]{opacity:.64;cursor:default}
-#quality-menu a[aria-disabled]:hover{background:transparent}
 @media screen{
  /* Keep one aspect ratio and a stable centre as the scrollbar appears. */
  #stage{width:100vw;overflow:hidden;--fill:1}
@@ -1071,16 +1055,7 @@ header .reach-link svg{width:19px;height:19px}
  #connect .social{display:flex;justify-content:space-between;gap:6px;min-width:0;white-space:nowrap}
  #connect .social .out{display:block;flex:none}
  #connect .social:is(:hover,:focus-visible) .out{transform:translate(1px,-1px)}
- #home footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px}
- #closing{display:contents}
- #home footer .meta{position:static;justify-self:start;order:0}
- .film-options{position:relative;justify-self:end;z-index:3}
- #quality-button{display:flex;gap:6px;align-items:center;min-height:44px;padding:0 3px;color:white;font:600 14px/1.2 DM,Arial,sans-serif;text-shadow:var(--small-text)}
- #quality-button svg{width:17px;height:17px}
- #quality-button:is(:hover,:focus-visible,[aria-expanded=true]){color:#ffe1b7}
- #quality-button[aria-expanded=true] svg{transform:rotate(180deg)}
- #quality-menu{top:auto;bottom:calc(100% + 8px);max-height:calc(100svh - var(--bar) - 128px);overflow:auto;overscroll-behavior:contain}
- #quality-menu[hidden]{display:none}
+ #home footer .wrap{display:grid;grid-template-columns:minmax(0,1fr);place-items:center}
  /* Gold light catches the play button as the camera reaches the pool. */
  #home footer .return{position:relative;justify-self:center;max-width:100%;isolation:isolate}
  #dive{
@@ -1115,11 +1090,8 @@ header .reach-link svg{width:19px;height:19px}
  #home header .language button{width:43px}
  #home #about .intro{max-width:510px}
  #home #about .contact{gap:10px}
- #home footer .wrap{grid-template-columns:1fr 1fr;row-gap:13px;padding:20px 0 max(12px,env(safe-area-inset-bottom))}
- #home footer .return{grid-column:1/-1;grid-row:1}
- #home footer .meta,.film-options{grid-row:2}
- #quality-button{font-size:13px}
- #quality-menu{bottom:calc(100% + 10px);width:min(292px,86vw)}
+ #home footer .wrap{min-height:116px;padding:20px 0 max(24px,env(safe-area-inset-bottom))}
+ #home #connect>.wrap{min-height:calc(var(--screen) - 116px)}
  #dive{min-height:55px;padding:12px 20px;gap:10px;font-size:17px}
  .return .guide-light{width:28px}
  .guide-light.left{right:calc(100% + 11px)}
@@ -1176,8 +1148,8 @@ header .reach-link svg{width:19px;height:19px}
  #home #connect .invitation p span+span{margin-top:5px}
  #home #connect .kicker{margin-bottom:10px}
  #home #connect .social-row{margin-top:10px}
- #home footer .wrap{row-gap:6px;padding-block:14px 8px;min-height:126px}
- #home #connect>.wrap{min-height:calc(var(--screen) - 126px)}
+ #home footer .wrap{padding-block:14px max(20px,env(safe-area-inset-bottom));min-height:100px}
+ #home #connect>.wrap{min-height:calc(var(--screen) - 100px)}
 }
 @media screen and (max-height:605px) and (max-width:760px){
  #home #connect h2{font-size:min(8.65vw,37px)}
@@ -1193,16 +1165,14 @@ header .reach-link svg{width:19px;height:19px}
 <div id="stage"><video id="film" muted playsinline preload="auto" poster="media/flow/table.webp" disableremoteplayback aria-hidden="true" disablepictureinpicture></video>
 </div>
 <main><div class="cue" data-for="about" aria-hidden="true"></div><section id="about"><div class="wrap"></div><div class="strip"><span id="watch"></span><span id="explore"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></div></section><section id="capabilities" aria-labelledby="can-title"><div class="wrap"></div></section><div class="cue" data-for="work" aria-hidden="true"></div><section id="work"><div class="wrap"></div></section><div class="cue" data-for="lead" aria-hidden="true"></div><section id="lead"><div class="wrap"></div></section><div class="cue" data-for="projects" aria-hidden="true"></div><section id="projects"><div class="wrap"></div></section><div class="cue" data-for="skills" aria-hidden="true"></div><section id="skills"><div class="wrap"></div></section>
-<section id="connect" aria-labelledby="reach-title"><div class="wrap"></div></section><footer><div class="wrap"><div id="closing"></div><div class="film-options">
-<button type="button" id="quality-button" aria-expanded="false" aria-controls="quality-menu"><span>Video quality</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" aria-hidden="true"><path d="m5 12 5-5 5 5"/></svg></button>
-<div id="quality-menu" hidden></div></div></div></footer></main><dialog><button id="exit" aria-label="Close">×</button><p id="notice"></p></dialog>
+<section id="connect" aria-labelledby="reach-title"><div class="wrap"></div></section><footer><div class="wrap"></div></footer></main><dialog><button id="exit" aria-label="Close">×</button><p id="notice"></p></dialog>
 <noscript>Enable JavaScript to view this interactive portfolio. <span lang="fr">Activez JavaScript pour consulter ce portfolio interactif.</span></noscript>
 <button type="button" id="replay" hidden><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M28 21.8a2 2 0 0 0-3 1.75v24.9a2 2 0 0 0 3 1.75L50.5 37.7a1.97 1.97 0 0 0 0-3.4Z" fill="currentColor"/></svg><span></span></button>
 <div id="dream-control" hidden>
  <span id="dream-status" role="status"></span>
  <progress aria-label="Loading" max="1"></progress>
  <button id="play-film" type="button" hidden></button>
- <a hidden id="go-auto"></a><button id="continue-text" type="button" hidden></button>
+ <button id="continue-text" type="button" hidden></button>
 </div>
 <script src="content.js?v=kelvin-may28"></script>
 <script>
@@ -1502,8 +1472,7 @@ function render(){
   number.textContent=String(index+1).padStart(2,'0')
   label.prepend(number,document.createTextNode(' '))
  })
- $('#closing').innerHTML=`<span class="meta">${E(g.footer)}</span>
- <div class="return">
+ $('footer .wrap').innerHTML=`<div class="return">
   <button id="dive" disabled type="button">
    <span class="beam" aria-hidden="true"></span>
    <svg class="film-play" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M5 4.4a1.6 1.6 0 0 1 2.42-1.36l12.8 7.6a1.58 1.58 0 0 1 0 2.72l-12.8 7.6A1.6 1.6 0 0 1 5 19.6Z"/></svg>
@@ -1580,7 +1549,6 @@ let source='',serial=0,manual=false,offline=false,monitor=0,rvfc=0,waitTimer=0,b
 function notice(text,action='',callback=null,allowRead=false){
  control.hidden=!text
  control.classList.toggle('action',!!action)
- autoLink.hidden=true
  note.textContent=text
  meter.hidden=!!action
  playButton.hidden=!action
@@ -1619,7 +1587,8 @@ function seek(){
  if(!atFrame(pendingFrame)){
   if(priming&&manual&&!blobURL)return
   const ranges=movie.seekable
-  if(!manual&&/^\d+$/.test(source)&&(!ranges.length||ranges.end(ranges.length-1)===0)){
+  if(!manual&&(!ranges.length||ranges.end(ranges.length-1)===0)){
+   if(source==='ultra'||source==='master'){lower();return}
    load(source,true)
    return
   }
@@ -1832,10 +1801,10 @@ function resetOpening(){
  stopWatch()
  clearTimeout(waitTimer);clearTimeout(slowTimer)
  resume=false;blocked=false;landing=null;sampleFrames=null
- startAt=0;tries=0;pendingFrame=WATER;active=-1
+ startAt=0;pendingFrame=WATER;active=-1
  movie.muted=movie.defaultMuted=true
  movie.playbackRate=1
- hideControl();closeOptions()
+ hideControl()
  lock('intro')
  window.scrollTo({top:0,behavior:'instant'})
  content.style.setProperty('--passed','0px')
@@ -1902,7 +1871,7 @@ function playFilm(){
  movie.play().catch(error=>{
   if(id!==serial||movie.error||document.hidden||phase==='replay')return
   if(phase==='tour'){takeControl();return}
-  if(error.name==='NotSupportedError')failed(true)
+  if(error.name==='NotSupportedError')failed()
   else needTap()
  })
 }
@@ -1912,10 +1881,9 @@ function stalled(){
  if(phase==='tour'||phase==='replay'||priming)return
  waitTimer=setTimeout(()=>{
   if(id!==serial||phase==='tour'||movie.paused||movie.readyState>=3)return
-  if(selected==='auto'&&lower(true))return
+  if(lower(true))return
   meter.removeAttribute('value')
   notice(say('Reconnecting…','Reconnexion…'))
-  qualityMessage()
  },1200)
 }
 movie.addEventListener('waiting',stalled)
@@ -1951,114 +1919,121 @@ $('footer').addEventListener('click',event=>{
  lock('outro')
  playFilm()
 })
-// Byte-range streaming for secure hosts. Direct Blob assembly also works without service workers.
+// The large MP4s are stored in verified chunks. Only use them when the
+// worker can serve ranges immediately, including seeks during the tour.
 async function streaming(){
  if(!navigator.serviceWorker)return false
  try{
   const sw=navigator.serviceWorker
   const wanted=new URL('flow-sw.js',location.href).href
+  if(sw.controller?.scriptURL===wanted)return true
   const ready=async()=>{
    await sw.register('./flow-sw.js',{updateViaCache:'none'})
    await sw.ready
    if(sw.controller?.scriptURL!==wanted)await new Promise(ok=>sw.addEventListener('controllerchange',ok,{once:true}))
    return sw.controller?.scriptURL===wanted
   }
-  return await Promise.race([ready(),new Promise(ok=>setTimeout(()=>ok(false),2000))])
+  return await Promise.race([ready(),limit(950)])
  }catch{return false}
 }
-async function assemble(name,id){
- const file=dreamFiles[name],parts=new Array(file.parts.length)
- let cursor=0,received=0
- async function worker(){
-  while(cursor<parts.length&&id===serial){
-   const i=cursor++
-   parts[i]=await piece(name,i)
-   if(id===serial)meter.value=(received+=parts[i].size)/file.size
-  }
- }
- await Promise.all(Array.from({length:4},worker))
- if(id!==serial)return ''
- const blob=new Blob(parts,{type:'video/mp4'})
- if(blob.size!==file.size)throw Error('Incomplete file')
- return URL.createObjectURL(blob)
-}
-// Auto uses regular, fast-start MP4s on the critical path. The larger streams
-// are only requested when a visitor explicitly chooses them.
-const autoLink=$('#go-auto')
-const hevc=!!(movie.canPlayType('video/mp4; codecs="hvc1.2.4.H183.90"')||movie.canPlayType('video/mp4; codecs="hvc1"'))
-const requested=new URL(location.href).searchParams.get('quality')
-let selected=['1080p','4k','8k'].includes(requested)?requested:'auto'
 const limit=n=>new Promise(ok=>setTimeout(()=>ok(null),n))
-const ladder=['360','480','720','1080','ultra','master']
-let estimate=0,startedAt=0,metadataAt=0,priming=false,startAt=0,tries=0,slowTimer,streamLib,blocked=false
-function qualityText(){return source==='ultra'?'4K':source==='master'?'8K':source?source+'p':''}
-function qualityURL(q){
- const u=new URL(location.href)
- u.hash=''
- if(q==='auto')u.searchParams.delete('quality')
- else u.searchParams.set('quality',q)
- return u.href
-}
+let startedAt=0,metadataAt=0,priming=false,startAt=0,slowTimer,blocked=false
+let ladder=['360','480','720']
 function prepareArtwork(){
  $('#faces').media='all'
  const pic=$('img[data-cover]')
  if(pic&&!pic.getAttribute('src'))pic.src=pic.dataset.cover
 }
-async function connection(){
+// Source dimensions, codec and peak one-second bitrate at 24 fps.
+// The default choice uses the viewport in physical pixels, including Retina.
+const formats=[
+ {key:'360', width:640, height:360,codec:'avc1.64001E',peak:.37},
+ {key:'480', width:854, height:480,codec:'avc1.64001E',peak:.81},
+ {key:'720', width:1280,height:720,codec:'avc1.64001F',peak:2},
+ {key:'1080',width:1920,height:1080,codec:'avc1.640028',peak:3.9},
+ {key:'ultra',width:3840,height:2160,codec:'avc1.640033',peak:13.2},
+ {key:'master',width:7680,height:4320,codec:'hvc1.2.4.H183.90',peak:261}
+]
+async function bandwidth(){
  const net=navigator.connection||{}
- if(net.saveData||/2g/.test(net.effectiveType||''))return .35
- // Use transfer time, not total load time. DNS, latency, a cached response
- // or an expensive first layout are not measurements of available bandwidth.
+ if(net.saveData||matchMedia('(prefers-reduced-data: reduce)').matches||/2g/.test(net.effectiveType||''))return .35
+ // Ignore cache hits, DNS and handshake time. Small transfers can burst
+ // faster than a connection can sustain, so honor slow network hints too.
  function sample(){
   const nav=performance.getEntriesByType?.('navigation')?.[0]
-  const pic=performance.getEntriesByName?.(movie.poster)?.slice(-1)[0]
-  const rate=r=>{
-   if(!r||r.transferSize<=12000||!r.encodedBodySize||r.responseEnd<=r.responseStart)return 0
-   return r.encodedBodySize*.008/Math.max(1,r.responseEnd-r.responseStart)
+  const poster=performance.getEntriesByName?.(movie.poster)?.slice(-1)[0]
+  for(const r of [nav,poster]){
+   if(!r||!(r.transferSize>12000&&r.encodedBodySize&&r.responseEnd>r.responseStart))continue
+   const rate=r.encodedBodySize*.008/Math.max(1,r.responseEnd-r.responseStart)
+   return r.encodedBodySize>=28000?rate:Math.min(rate,10)
   }
-  const doc=rate(nav),poster=rate(pic)
-  if(doc&&doc<1)return doc
-  // The small image and HTML may have shared one response window.
-  if(poster&&doc&&pic.responseStart<nav.responseEnd&&nav.responseStart<pic.responseEnd){
-   return (nav.encodedBodySize+pic.encodedBodySize)*.008/
-    (Math.max(nav.responseEnd,pic.responseEnd)-Math.min(nav.responseStart,pic.responseStart))
-  }
-  return doc||poster
+  return 0
  }
- let observed=sample()
- if(!observed){await limit(55);observed=sample()}
+ let rate=sample()
+ if(!rate){await limit(55);rate=sample()}
  const hint=Number(net.downlink)||0
- if(observed)return observed
- // A cold connection sometimes has neither signal. Let the real media
- // buffer confirm that Full HD is sustainable before playback.
- return hint||5
+ let budget=rate||hint||5
+ if(hint&&hint<10)budget=Math.min(budget,hint)
+ if(net.effectiveType==='3g')budget=Math.min(budget,1.8)
+ if(net.type==='cellular')budget=Math.min(budget,10)
+ return budget
 }
-// 1080p High Level 4.0, 24 fps. The busiest measured second is 3.89 Mbit.
-// 4K and original 8K stay opt-in. No extra speed-test downloads.
-async function canDecodeHD(){
- const type='video/mp4; codecs="avc1.640028"'
- const fallback=()=>!!movie.canPlayType(type)&&!(navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2)
+async function playable(f){
+ const contentType='video/mp4; codecs="'+f.codec+'"'
+ const upper=f.height>1080
+ const fallback=()=>!upper&&!!movie.canPlayType(contentType)
  if(!navigator.mediaCapabilities?.decodingInfo)return fallback()
  try{
-  const check=await Promise.race([navigator.mediaCapabilities.decodingInfo({
-   type:'file',video:{contentType:type,width:1920,height:1080,bitrate:3900000,framerate:24}
-  }),limit(100)])
-  return check?check.supported&&check.smooth:fallback()
+  const result=await Promise.race([navigator.mediaCapabilities.decodingInfo({
+   type:'file',video:{contentType,width:f.width,height:f.height,bitrate:Math.ceil(f.peak*1e6),framerate:FPS}
+  }),limit(120)])
+  if(!result)return fallback()
+  return result.supported&&result.smooth&&(!upper||result.powerEfficient)
  }catch{return fallback()}
 }
+function candidates(mbps){
+ const ratio=devicePixelRatio||1
+ const w=innerWidth*ratio,h=innerHeight*ratio
+ const edge=still.matches?Math.min(w,h*16/9):Math.max(w,h)
+ const small=navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2
+ const constrained=navigator.deviceMemory<=4||navigator.hardwareConcurrency<=4
+ return formats.filter(f=>{
+  if(f.height===360)return true
+  if(mbps<f.peak*1.2)return false
+  if(f.height===480)return edge>640
+  if(f.height===720)return edge>854
+  if(f.height===1080)return edge>1280&&!small
+  if(constrained||!navigator.serviceWorker)return false
+  if(f.height===2160)return edge>=2400&&w*h>=3500000&&mbps>=24
+  return w>=7000&&h>=3900&&mbps>=350
+ })
+}
+// Confirm actual range throughput before committing to the 500 MB master.
+// The worker reuses this first 6 MB piece. No separate speed test asset.
+async function confirmMaster(){
+ const controller=new AbortController()
+ const timer=setTimeout(()=>controller.abort(),150)
+ try{
+  const result=await fetch('media/dream/master.mp4',{headers:{Range:'bytes=0-5999999'},signal:controller.signal})
+  return result.status===206&&(await result.arrayBuffer()).byteLength===6000000
+ }catch{return false}
+ finally{clearTimeout(timer)}
+}
 async function chooseQuality(){
- estimate=await connection()
- const width=Math.max(innerWidth,innerHeight)*Math.min(2,devicePixelRatio||1)
- if(estimate<.99)return '360'
- if(estimate<2.2||width<=800)return '480'
- if(estimate<5||width<=1280)return '720'
- return await canDecodeHD()?'1080':'720'
+ const options=candidates(await bandwidth())
+ const ok=await Promise.all(options.map(f=>f.height===360||playable(f)))
+ ladder=options.filter((f,i)=>ok[i]).map(f=>f.key)
+ if(options.some((f,i)=>ok[i]&&f.height>1080)){
+  if(!await streaming())ladder=ladder.filter(key=>key!=='ultra'&&key!=='master')
+  else if(ladder.includes('master')&&!await confirmMaster())ladder.pop()
+ }
+ return ladder[ladder.length-1]
 }
 // Correct an optimistic decoder report only after two sustained windows.
 // Measure normal playback, never manual seeks or background-tab throttling.
 let sampleFrames=null
 function checkDecode(){
- if(phase!=='intro'||selected!=='auto'||source!=='1080'||document.hidden||movie.paused||movie.seeking||movie.readyState<3||movie.currentTime>6){
+ if(phase!=='intro'||source==='360'||document.hidden||movie.paused||movie.seeking||movie.readyState<3||movie.currentTime>6){
   sampleFrames=null
   return
  }
@@ -2071,29 +2046,9 @@ function checkDecode(){
  if(bad&&prev.bad){sampleFrames=null;lower()}
 }
 movie.addEventListener('timeupdate',checkDecode)
-function loadScript(file){
- return new Promise((resolve,reject)=>{
-  const s=document.createElement('script')
-  s.onload=resolve;s.onerror=reject;s.src=file;document.head.append(s)
- })
-}
-async function upperURL(name,id){
- streamLib??=Promise.all([loadScript('flow-data.js'),loadScript('flow-bytes.js')])
- await streamLib
- if(!manual&&await streaming())return 'media/dream/'+name+'.mp4'
- if(id!==serial)return ''
- manual=true
- return assemble(name,id)
-}
-function qualityMessage(){
- autoLink.href=qualityURL('auto')
- autoLink.textContent=say('Switch to Auto','Passer en mode Auto')
- autoLink.hidden=selected==='auto'
-}
 function waitingForMedia(){
  if(phase==='tour'||phase==='replay'||offline||!movie.paused||blocked)return
- notice(say('Loading','Chargement')+' · '+qualityText())
- qualityMessage()
+ notice(say('Loading','Chargement'))
 }
 function prime(id){
  if(id!==serial||offline||movie.error||!priming||blocked)return
@@ -2109,11 +2064,11 @@ function prime(id){
  const left=(still.matches?WATER:WATER+16)/FPS-t
  // Start with a short cushion when bytes are arriving quickly. On a slow
  // connection, build just enough lead to reach the pond without stopping.
- let cushion=source==='master'?left+.08:Math.min(left+.08,Math.max(.48,left*(1-Math.min(1,ahead/elapsed*.68))+.3))
- if(selected==='auto'&&source!=='360'&&elapsed>1.65&&ahead<elapsed*.62&&movie.networkState===2){
+ const cushion=Math.min(left+.08,Math.max(.48,left*(1-Math.min(1,ahead/elapsed*.68))+.3))
+ if(source!=='360'&&elapsed>1.65&&ahead<elapsed*.62&&movie.networkState===2){
   lower(true);return
  }
- if(ahead>=cushion||ahead>=left||(elapsed>2.3&&movie.networkState===1)||(elapsed>5&&source!=='master')){
+ if(ahead>=cushion||ahead>=left||(elapsed>2.3&&movie.networkState===1)||elapsed>5){
   begin(id);return
  }
  if(!control.hidden)meter.value=clamp(ahead/Math.max(.1,cushion))
@@ -2131,24 +2086,22 @@ function begin(id){
 function lower(urgent=false){
  const level=ladder.indexOf(source)
  if(level<=0)return false
- if(selected!=='auto')selected='auto'
- const next=urgent?Math.min(level-1,level>3?2:level===3?1:0):level-1
+ const next=urgent?Math.max(0,level-2):level-1
  load(ladder[next])
  return true
 }
-function failed(codec=false){
+function failed(){
  if(offline)return
  stopGuide();replay.hidden=true
  stopWatch()
  clearTimeout(waitTimer);clearTimeout(slowTimer)
- if(!manual&&!codec&&selected!=='auto'&&tries<2){load(source,true);return}
  if(!manual&&source==='360'){load('360',true);return}
  if(lower())return
  priming=false
- notice(say('The video could not load.','Lecture de la vidéo impossible.'),say('Try again','Réessayer'),()=>{tries=0;load('360')},true)
+ notice(say('The video could not load.','Lecture de la vidéo impossible.'),say('Try again','Réessayer'),()=>load('360'),true)
 }
 movie.addEventListener('error',()=>{
- if(movie.error&&!offline)failed(movie.error.code===3||movie.error.code===4)
+ if(movie.error&&!offline)failed()
 })
 browse.onclick=()=>{
  offline=true
@@ -2163,18 +2116,16 @@ async function load(variant,asBlob=false){
  const id=++serial
  sampleFrames=null;lastSeek=-1
  clearTimeout(slowTimer);clearTimeout(waitTimer);stopWatch()
- priming=true;blocked=false;manual=asBlob;source=variant;tries++
- prefs()
+ priming=true;blocked=false;manual=asBlob;source=variant
  if(phase==='replay')startAt=0
  else if(phase==='tour')startAt=pendingFrame/FPS
  else if(phase==='outro')startAt=Math.max(movie.currentTime,POOL/FPS)
  else if(movie.currentTime<WATER/FPS)startAt=Math.max(0,movie.currentTime)
  meter.removeAttribute('value')
  metadataAt=0;startedAt=performance.now()
- if(selected!=='auto')waitingForMedia()
- else setTimeout(()=>{if(id===serial&&priming)waitingForMedia()},700)
+ setTimeout(()=>{if(id===serial&&priming)waitingForMedia()},700)
  const upper=variant==='ultra'||variant==='master'
- if(selected==='auto'&&variant!=='360'){
+ if(variant!=='360'){
   slowTimer=setTimeout(()=>{
    if(id!==serial||!priming||document.hidden||phase!=='intro'||blocked)return
    if(!metadataAt||performance.now()-metadataAt>1550)lower(true)
@@ -2182,10 +2133,10 @@ async function load(variant,asBlob=false){
  }
  try{
   const path='media/flow/'+variant+'.mp4'
-  const url=upper?await upperURL(variant,id):asBlob?await seekableFile(path,id):path
+  const url=upper?'media/dream/'+variant+'.mp4':asBlob?await seekableFile(path,id):path
   if(id!==serial)return
   if(blobURL)URL.revokeObjectURL(blobURL)
-  blobURL=asBlob||manual?url:''
+  blobURL=asBlob?url:''
   movie.onloadedmetadata=()=>{
    if(id!==serial)return
    metadataAt=performance.now()
@@ -2209,9 +2160,8 @@ async function load(variant,asBlob=false){
 }
 async function initSource(){
  resetOpening()
- if(selected==='8k'&&!hevc)selected='auto'
  let variant
- try{variant=selected==='1080p'?'1080':selected==='4k'?'ultra':selected==='8k'?'master':await chooseQuality()}catch{variant='720'}
+ try{variant=await chooseQuality()}catch{variant='720'}
  load(variant)
 }
 // Give the opening scene first use of a constrained connection.
@@ -2258,41 +2208,6 @@ function mountArt(){
  },{rootMargin:'850px 450px'})
  cells.forEach(el=>imageWatch.observe(el))
 }
-const opts=$('#quality-menu'),toggle=$('#quality-button')
-function closeOptions(){opts.hidden=true;toggle.setAttribute('aria-expanded','false')}
-function prefs(){
- const name=say('Video quality','Qualité vidéo')
- toggle.title=name+' · '+qualityText()
- toggle.setAttribute('aria-label',name)
- toggle.querySelector('span').textContent=name
- const choices=[['auto','Auto',qualityText()],['1080p','1080p · Full HD','8.7 MB'],['4k','4K','32 MB'],['8k',say('Original 8K','8K originale'),hevc?'500 MB':say('Unsupported','Non prise en charge')]]
- opts.innerHTML='<strong>'+name+'</strong>'
- for(const [key,label,size] of choices){
-  const item=document.createElement('a')
-  item.innerHTML=label+'<span>'+(fr?size.replace(' MB',' Mo').replace('8.7','8,7'):size)+'</span>'
-  if(key===selected)item.setAttribute('aria-current','true')
-  if(key==='8k'&&!hevc)item.setAttribute('aria-disabled','true')
-  else item.href=qualityURL(key)
-  opts.append(item)
- }
- const hint=document.createElement('small')
- hint.textContent=say('Changing quality restarts the tour.','Changer la qualité relance la visite.')
- opts.append(hint)
-}
-toggle.onclick=()=>{
- if(!opts.hidden){closeOptions();return}
- prefs()
- opts.hidden=false
- toggle.setAttribute('aria-expanded','true')
-}
-document.addEventListener('click',e=>{
- if(!opts.contains(e.target)&&!toggle.contains(e.target))closeOptions()
-})
-document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&!opts.hidden){closeOptions();toggle.focus()}
-})
-document.addEventListener('focusin',e=>{if(!opts.contains(e.target)&&!toggle.contains(e.target))closeOptions()})
-
 let visible
 function observeReveals(changed=false){
  visible?.disconnect()
@@ -2330,7 +2245,7 @@ $('.language').addEventListener('click',event=>{
  galleryObserver?.disconnect()
  selectLanguage(value)
  render()
- prepareArtwork();mountArt();prefs()
+ prepareArtwork();mountArt()
  syncDive()
  projectNavigation(offset)
  observeReveals(true)
