@@ -16,9 +16,10 @@ window.PORTFOLIO = {
     "kicker": "About me",
     "greeting": "I'm",
     "firstName": "Kelvin.",
-    "before": "Hey! I study at",
+    "before": "I’ll graduate from",
     "emphasis": "Concordia University",
-    "after": "in Montréal. I love figuring things out with other people, from tutoring classmates in programming to building a CRM assistant with the team at FPT Software.",
+    "after": "in May 2028.",
+    "goal": "I love figuring out how search works, and I’m looking for a software or AI internship.",
     "artwork": "content/hero.webp",
     "artAlt": "A gold probability bell curve with a network of sapphire and ivory nodes."
   },
