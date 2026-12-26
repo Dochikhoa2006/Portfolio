@@ -899,19 +899,16 @@ header .reach-link svg{width:19px;height:19px}
  #dream-control progress{height:4px;max-width:75vw;width:225px;accent-color:#ffdfad;border:none;background:#ffffff4a;border-radius:3px;overflow:hidden}
  #dream-control progress::-webkit-progress-bar{background:#ffffff4a}
  #dream-control progress::-webkit-progress-value{background:#ffdfad}
- #dream-control button,#dive{
+ #dream-control button{
   display:inline-flex;align-items:center;justify-content:center;gap:13px;border-radius:80px;
   background:#ffe3b8;color:#101926;border:1px solid #fff2d7;padding:14px 25px;
   box-shadow:0 4px 22px #01071575;font:700 clamp(17px,1.4vw,21px)/1.25 DM,Arial,sans-serif;
   letter-spacing:-.02em;cursor:pointer;text-shadow:none;transition:background .2s,transform .2s
  }
- #dream-control button:hover,#dive:enabled:hover{background:#fff2d8;transform:translateY(-2px)}
- #dream-control button:focus-visible,#dive:focus-visible{outline:3px solid #fff;outline-offset:5px}
+ #dream-control button:hover{background:#fff2d8;transform:translateY(-2px)}
+ #dream-control button:focus-visible{outline:3px solid #fff;outline-offset:5px}
  #dream-control #continue-text{background:#0a1425ed;color:#fff;font-size:15px}
- #dive svg{width:28px;height:28px}
- #dive:disabled{opacity:.75;cursor:progress}
  #home footer .wrap{position:relative;justify-content:center;padding:16px 0 max(32px,env(safe-area-inset-bottom));min-height:142px}
- #home footer .return{display:grid;justify-items:center;text-align:center;gap:11px}
  #home footer .return[hidden]{display:none}
  #home .cue{height:clamp(12px,3.4svh,44px)}
  #home .cue:first-child{height:0}
@@ -982,7 +979,7 @@ header .reach-link svg{width:19px;height:19px}
  #replay{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:18;
   border:0;border-radius:50%;padding:0;color:#fff1d6;background:transparent;
   width:clamp(78px,10vmin,108px);aspect-ratio:1;cursor:pointer;
-  font:700 clamp(16px,2.3vmin,21px)/1.25 DM,Arial,sans-serif;animation:arrival .45s ease-out both}
+  font:700 clamp(16px,2.3vmin,21px)/1.25 DM,Arial,sans-serif;animation:arrival .26s ease-out both}
  #replay[hidden]{display:none}
  #replay svg{display:block;width:100%;height:100%;background:#071524d9;border:1.5px solid #ffebc8e0;
   box-shadow:0 6px 32px #020a16a3,inset 0 0 0 5px #ffebc80d;
@@ -1056,26 +1053,38 @@ header .reach-link svg{width:19px;height:19px}
  #connect .social .out{display:block;flex:none}
  #connect .social:is(:hover,:focus-visible) .out{transform:translate(1px,-1px)}
  #home footer .wrap{display:grid;grid-template-columns:minmax(0,1fr);place-items:center}
- /* Gold light catches the play button as the camera reaches the pool. */
- #home footer .return{position:relative;justify-self:center;max-width:100%;isolation:isolate}
- #dive{
-  position:relative;overflow:hidden;isolation:isolate;min-height:64px;
-  padding:14px 26px;gap:14px;color:#0a1019;
-  background:linear-gradient(108deg,#fff1d3 0%,#ffcf83 65%,#ffe2ab);
-  border:1px solid #fff1cf;
-  font-size:clamp(18px,1.45vw,22px);line-height:1.2;
-  box-shadow:inset 0 1px 0 #fff9,0 0 0 4px #ffcf8021,0 4px 19px #080911b3,0 0 32px #ffc06b55
+ /* Keep the two actions in one steady, fixed-width pill as the seconds change. */
+ #home footer .return{
+  display:inline-flex;align-items:stretch;gap:0;justify-self:center;isolation:isolate;
+  position:relative;max-width:100%;border-radius:44px;border:1.5px solid #ffda9d;
+  background:#05111ff5;color:#fffaf2;text-shadow:none;
+  box-shadow:0 5px 24px #030a16a6,inset 0 0 0 1px #ffcf8824
  }
- #dive .film-play{width:20px;height:20px}
- #dive .arrow{width:23px;height:23px}
- #dive .beam{position:absolute;inset:-8px;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 32%,#fff7d9a8 48%,#fff8d642 54%,transparent 65%);transform:translateX(-100%)}
- .return .echo{position:absolute;inset:-7px;pointer-events:none;border-radius:100px;border:1px solid #ffdb9f;opacity:.55}
- .return .guide-light{position:absolute;top:calc(50% - 15px);width:40px;height:30px;pointer-events:none;color:#ffda9c;filter:drop-shadow(0 1px 3px #090c14)}
- .guide-light.left{right:calc(100% + 17px);--from:-7px;--to:5px}
- .guide-light.right{left:calc(100% + 17px);--from:7px;--to:-5px}
- #dive:disabled~:is(.echo,.guide-light){opacity:0}
- #dive:enabled:is(:hover,:focus-visible){background:linear-gradient(105deg,#fff4d9,#ffdb96);box-shadow:0 0 0 5px #ffe4b236,0 7px 28px #01091899,0 0 38px #ffba6170;transform:scale(1.035)}
- #dive:enabled:active{transform:scale(.98)}
+ #dive,#dive-timer{
+  display:inline-flex;justify-content:center;align-items:center;gap:14px;
+  min-height:62px;margin:0;padding:12px 22px;min-width:0;
+  font:700 clamp(18px,1.4vw,22px)/1.24 DM,Arial,sans-serif;letter-spacing:-.015em;
+  color:inherit;background:transparent;box-shadow:none;border:0;
+  border-radius:44px 0 0 44px;cursor:pointer;text-shadow:none
+ }
+ #dive .film-play{width:1.15em;height:1.15em;flex:none;color:#ffda9d}
+ #dive-timer{
+  flex:none;position:relative;gap:7px;padding-inline:17px 20px;border-radius:0 44px 44px 0;
+  color:#ffda9d;font:600 clamp(14px,1.1vw,17px)/1.1 DM,Arial,sans-serif;
+  letter-spacing:.01em;font-variant-numeric:tabular-nums
+ }
+ #dive-timer::before{content:"";position:absolute;left:0;height:44%;border-left:1px solid #ffd39966}
+ #dive-time{min-width:2ch;text-align:center}
+ #dive-timer svg{width:13px;height:14px;fill:currentColor;flex:none}
+ #dive-timer .resume-clock,#dive-timer.paused .pause-clock{display:none}
+ #dive-timer.paused .resume-clock{display:block}
+ #dive-timer.paused{background:#ffdc9d1c}
+ #dive-note{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ #dive:enabled:hover,#dive-timer:enabled:hover{background:#ffdb9c22;transform:none}
+ #dive:focus-visible,#dive-timer:focus-visible{outline:3px solid white;outline-offset:3px}
+ #dive:disabled,#dive-timer:disabled{opacity:.76;cursor:default}
+ #dive:enabled:active,#dive-timer:enabled:active{background:#ffdb9c36}
+ html[data-dream="outro"] #dive-timer svg{visibility:hidden}
 }
 @media screen and (max-width:1000px){
  #home header nav{gap:clamp(12px,1.9vw,20px)}
@@ -1092,10 +1101,8 @@ header .reach-link svg{width:19px;height:19px}
  #home #about .contact{gap:10px}
  #home footer .wrap{min-height:116px;padding:20px 0 max(24px,env(safe-area-inset-bottom))}
  #home #connect>.wrap{min-height:calc(var(--screen) - 116px)}
- #dive{min-height:55px;padding:12px 20px;gap:10px;font-size:17px}
- .return .guide-light{width:28px}
- .guide-light.left{right:calc(100% + 11px)}
- .guide-light.right{left:calc(100% + 11px)}
+ #dive{min-height:53px;padding:12px 17px;gap:10px;font-size:17px}
+ #dive-timer{min-height:53px;padding-inline:13px 16px;gap:6px}
  #connect .social{padding:7px 9px}
 }
 @media screen and (max-width:440px){
@@ -1104,7 +1111,6 @@ header .reach-link svg{width:19px;height:19px}
  #connect .social .out{width:13px;height:13px}
  #dive{padding-inline:16px;gap:9px;font-size:16px}
  #dive .film-play{width:17px;height:17px}
- #dive .arrow{width:19px;height:19px}
 }
 @media screen and (max-width:375px){
  #home header .preferences{gap:7px}
@@ -1113,28 +1119,17 @@ header .reach-link svg{width:19px;height:19px}
  #home #about .contact .out{width:15px}
  #connect .social{padding-inline:4px;font-size:12px;gap:2px}
  #connect .social .out{width:12px}
- .return .guide-light{width:22px}
  #dive{padding-inline:11px;gap:6px;font-size:15px}
+ #dive-timer{padding-inline:10px 13px;gap:5px}
 }
 @media screen and (prefers-reduced-motion:no-preference){
- #dive:enabled~.guide-light{animation:point-in 1.53s ease-in-out 3}
- #dive:enabled~.echo{animation:echo-light 2.25s ease-out 2}
- #dive:enabled .beam{animation:gold-light 2.25s ease-in-out 2}
- #dive:enabled:is(:hover,:focus-visible) .arrow{transform:translateX(3px)}
- #dive .arrow,#connect .social .out{transition:transform .22s ease}
- @keyframes point-in{0%,95%,100%{transform:translateX(0)}25%{transform:translateX(var(--from));opacity:.72}56%{transform:translateX(var(--to));opacity:1}}
- @keyframes echo-light{0%,100%{opacity:.55}12%{opacity:.85}60%{opacity:0;transform:scale(1.12,1.48)}61%{opacity:0;transform:scale(1)}}
- @keyframes gold-light{0%,20%{transform:translateX(-100%)}76%,100%{transform:translateX(100%)}}
-}
-@media screen and (prefers-reduced-motion:reduce){
- #dive:enabled:is(:hover,:focus-visible,:active){transform:none}
+ #connect .social .out{transition:transform .22s ease}
+ #home footer .return:has(#dive:enabled):not(:hover,:focus-within){animation:pool-light 1.35s ease-out 1}
+ @keyframes pool-light{36%{border-color:#fff3ce;box-shadow:0 0 0 2px #ffce8359,0 0 26px #ffbe645c}}
+ html[data-dream="outro"] :is(header,main){transition:opacity .16s ease-out,visibility 0s .16s}
 }
 @media screen and (max-width:365px){
  html:lang(fr) #connect .social-row{grid-template-columns:1fr .96fr 1.19fr}
- #home footer .return{--flare:19px}
- #home .return .guide-light{width:var(--flare)}
- .guide-light.left{right:calc(100% + 8px);--from:-3px;--to:3px}
- .guide-light.right{left:calc(100% + 8px);--from:3px;--to:-3px}
 }
 @media screen and (max-width:359px){
  #dive{padding-inline:9px;font-size:14px}
@@ -1167,7 +1162,7 @@ header .reach-link svg{width:19px;height:19px}
 <main><div class="cue" data-for="about" aria-hidden="true"></div><section id="about"><div class="wrap"></div><div class="strip"><span id="watch"></span><span id="explore"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></div></section><section id="capabilities" aria-labelledby="can-title"><div class="wrap"></div></section><div class="cue" data-for="work" aria-hidden="true"></div><section id="work"><div class="wrap"></div></section><div class="cue" data-for="lead" aria-hidden="true"></div><section id="lead"><div class="wrap"></div></section><div class="cue" data-for="projects" aria-hidden="true"></div><section id="projects"><div class="wrap"></div></section><div class="cue" data-for="skills" aria-hidden="true"></div><section id="skills"><div class="wrap"></div></section>
 <section id="connect" aria-labelledby="reach-title"><div class="wrap"></div></section><footer><div class="wrap"></div></footer></main><dialog><button id="exit" aria-label="Close">×</button><p id="notice"></p></dialog>
 <noscript>Enable JavaScript to view this interactive portfolio. <span lang="fr">Activez JavaScript pour consulter ce portfolio interactif.</span></noscript>
-<button type="button" id="replay" hidden><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M28 21.8a2 2 0 0 0-3 1.75v24.9a2 2 0 0 0 3 1.75L50.5 37.7a1.97 1.97 0 0 0 0-3.4Z" fill="currentColor"/></svg><span></span></button>
+<button type="button" id="replay" hidden><svg viewBox="0 0 72 72" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v13h13M20 34a16.5 16.5 0 1 1 4.3 13.4"/></svg><span></span></button>
 <div id="dream-control" hidden>
  <span id="dream-status" role="status"></span>
  <progress aria-label="Loading" max="1"></progress>
@@ -1473,15 +1468,15 @@ function render(){
   label.prepend(number,document.createTextNode(' '))
  })
  $('footer .wrap').innerHTML=`<div class="return">
-  <button id="dive" disabled type="button">
-   <span class="beam" aria-hidden="true"></span>
+  <button id="dive" disabled type="button" aria-describedby="dive-note">
    <svg class="film-play" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M5 4.4a1.6 1.6 0 0 1 2.42-1.36l12.8 7.6a1.58 1.58 0 0 1 0 2.72l-12.8 7.6A1.6 1.6 0 0 1 5 19.6Z"/></svg>
    <span>${fr?'Voir la fin secrète':'Watch the secret ending'}</span>
-   <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
   </button>
-  <span class="echo" aria-hidden="true"></span>
-  <svg class="guide-light left" aria-hidden="true" viewBox="0 0 44 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path opacity=".4" d="m8 6 10 10L8 26"/><path d="m22 6 10 10-10 10"/></svg>
-  <svg class="guide-light right" aria-hidden="true" viewBox="0 0 44 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path opacity=".4" d="M36 6 26 16l10 10"/><path d="M22 6 12 16l10 10"/></svg>
+  <button id="dive-timer" type="button" disabled>
+   <span id="dive-time" aria-hidden="true">5s</span>
+   <svg viewBox="0 0 16 16" aria-hidden="true"><path class="pause-clock" d="M3 2h3.5v12H3zm6.5 0H13v12H9.5z"/><path class="resume-clock" d="M3 1.5 14 8 3 14.5Z"/></svg>
+  </button>
+  <span id="dive-note" role="status"></span>
  </div>`
  $('#watch').textContent=g.film
  $('#explore').textContent=g.scroll
@@ -1559,6 +1554,7 @@ function notice(text,action='',callback=null,allowRead=false){
 }
 function hideControl(){control.hidden=true;clearTimeout(waitTimer)}
 function lock(next){
+ cancelDiveClock()
  lastSeek=-1
  phase=next
  root.dataset.dream=next
@@ -1576,11 +1572,85 @@ function atFrame(n){
  return currentFrame()===n
 }
 function currentFrame(){return Math.floor(movie.currentTime*FPS+.0001)}
+// The timer runs only on the settled pool frame. Never let a stale
+// timeout advance the film after a scroll, a seek, a replay or a tab switch.
+const DIVE_MS=5000
+let poolEdge=Infinity,diveTimeout=null,diveEnd=0,diveLeft=DIVE_MS,divePaused=false
+function poolReady(){
+ return phase==='tour'&&!offline&&!guide&&!movie.error&&!movie.seeking&&movie.readyState>=2&&
+  pendingFrame===POOL&&scrollY>=poolEdge&&atFrame(POOL)
+}
+function clockVisible(){
+ if(document.hidden)return false
+ const rect=$('#dive-timer').getBoundingClientRect()
+ return rect.width>0&&rect.top>=bar&&rect.bottom<=innerHeight+1
+}
+function paintClock(){
+ const clock=$('#dive-timer')
+ const value=Math.ceil(diveLeft/1000)+(fr?' s':'s')
+ const label=divePaused?say('Resume countdown','Reprendre le compte à rebours'):say('Pause countdown','Mettre le compte à rebours en pause')
+ if($('#dive-time').textContent!==value)$('#dive-time').textContent=value
+ clock.classList.toggle('paused',divePaused)
+ if(clock.title!==label){
+  clock.title=label
+  clock.setAttribute('aria-label',label)
+ }
+}
+function cancelDiveClock(){
+ clearTimeout(diveTimeout)
+ diveTimeout=null
+ diveEnd=0
+}
+function resetDive(){
+ cancelDiveClock()
+ diveLeft=DIVE_MS
+ divePaused=false
+ $('#dive-note').textContent=''
+ paintClock()
+}
+function beginDive(){
+ if(!poolReady()||document.hidden)return
+ cancelDiveClock()
+ diveLeft=0
+ paintClock()
+ lock('outro')
+ playFilm()
+}
+function clockTick(){
+ if(!poolReady()||!clockVisible()||divePaused){syncDive();return}
+ diveLeft=Math.max(0,diveEnd-performance.now())
+ if(!diveLeft){beginDive();return}
+ paintClock()
+ diveTimeout=setTimeout(clockTick,diveLeft%1000||1000)
+}
+function pauseDive(){
+ if(!poolReady()||divePaused)return
+ if(diveEnd)diveLeft=Math.max(1,diveEnd-performance.now())
+ cancelDiveClock()
+ divePaused=true
+ paintClock()
+ $('#dive-note').textContent=say('Countdown paused.','Compte à rebours en pause.')
+}
 function syncDive(){
- const dive=$('#dive')
+ const dive=$('#dive'),clock=$('#dive-timer')
  dive.parentElement.hidden=offline
- const unavailable=offline||phase!=='tour'||pendingFrame!==POOL||movie.seeking||!atFrame(POOL)||movie.readyState<2
- if(dive.disabled!==unavailable)dive.disabled=unavailable
+ const ready=poolReady()
+ if(dive.disabled!==!ready)dive.disabled=!ready
+ if(clock.disabled!==!ready)clock.disabled=!ready
+ if(!ready){
+  if(diveEnd||divePaused||diveLeft!==DIVE_MS||!clock.title)resetDive()
+  return
+ }
+ if(divePaused)return
+ if(!clockVisible()){
+  if(diveEnd)resetDive()
+  return
+ }
+ if(diveEnd)return
+ diveEnd=performance.now()+diveLeft
+ const n=Math.ceil(diveLeft/1000)
+ $('#dive-note').textContent=fr?`Lecture automatique dans ${n} s. Échap pour suspendre.`:`Plays automatically in ${n} seconds. Press Escape to pause.`
+ clockTick()
 }
 function seek(){
  if(guide||phase!=='tour'||offline||movie.readyState<1||movie.seeking||movie.error)return
@@ -1605,6 +1675,7 @@ function measure(defer){
  coords=tops.map((top,i)=>i===0?0:Math.min(extent-1,Math.max(0,
    (top-innerHeight+tops[i-1]+blocks[i-1].offsetHeight-bar)/2)))
  coords.push(extent)
+ poolEdge=extent-Math.min(68,(extent-coords[blocks.length-1])*.2)
  // Work and leadership share the atrium. Measure rendered rows, including future roles.
  const share=blocks[2].offsetHeight/(blocks[2].offsetHeight+blocks[3].offsetHeight)
  sceneStart=[WATER,226,258,258+Math.round(84*share),342,426,465,POOL]
@@ -1618,8 +1689,7 @@ function update(){
  content.style.setProperty('--passed',y+'px')
  let i=0
  while(i<blocks.length-1&&y>=coords[i+1])i++
- const nearingPool=i===blocks.length-1&&y>=extent-Math.min(68,(extent-coords[i])*.2)
- pendingFrame=guide?Math.max(WATER,currentFrame()):nearingPool?POOL:frameAt(y,i)
+ pendingFrame=guide?Math.max(WATER,currentFrame()):frameAt(y,i)
  if(i!==active){
   active=i
   const navIndex=[0,0,1,2,3,4,5][i]
@@ -1667,7 +1737,16 @@ function buildTrack(){
 }
 function positionAt(seg,t){return seg.y+t*(seg.a+t*(seg.b+t*seg.c))}
 function frameAt(y,i){
- if(y>=extent-1)return POOL
+ if(y>=poolEdge)return POOL
+ // Finish at the actual hold boundary. Match the incoming velocity, then
+ // ease to rest in frame space so a single pixel cannot skip the reflection.
+ if(i===track.length-1){
+  const seg=track[i],span=poolEdge-seg.y
+  const t=clamp((y-seg.y)/span)
+  const slope=seg.a>0?Math.min(3,span/seg.a):0
+  const gain=t*(slope+t*(3-2*slope+t*(slope-2)))
+  return Math.min(POOL-1,Math.round(seg.start+gain*seg.frames))
+ }
  const f=frameOnTrack(y,i)
  if(!landing)return f
  // Preserve the frame the browser actually paused on. If a slow paint
@@ -1802,6 +1881,7 @@ function resetOpening(){
  clearTimeout(waitTimer);clearTimeout(slowTimer)
  resume=false;blocked=false;landing=null;sampleFrames=null
  startAt=0;pendingFrame=WATER;active=-1
+ resetDive()
  movie.muted=movie.defaultMuted=true
  movie.playbackRate=1
  hideControl()
@@ -1815,7 +1895,7 @@ function resetOpening(){
 }
 function showReplay(){
  if(phase!=='replay'||movie.seeking||movie.readyState<2||movie.currentTime>=1/FPS||!replay.hidden)return
- replay.querySelector('span').textContent=say('Start tour again','Revoir la visite')
+ replay.querySelector('span').textContent=say('Replay the tour','Revoir la visite')
  replay.hidden=false
  replay.focus({preventScroll:true})
 }
@@ -1907,6 +1987,7 @@ document.addEventListener('visibilitychange',()=>{
  if(phase==='replay')return
  if(phase==='tour'){
   if(document.hidden)takeControl()
+  syncDive()
   return
  }
  if(document.hidden){resume=!movie.paused;movie.pause()}
@@ -1914,10 +1995,19 @@ document.addEventListener('visibilitychange',()=>{
  else if(!priming&&movie.paused&&control.hidden)needTap()
 })
 $('footer').addEventListener('click',event=>{
- if(!event.target.closest('#dive')||$('#dive').disabled||phase!=='tour')return
- stopGuide()
- lock('outro')
- playFilm()
+ if(!poolReady())return
+ if(event.target.closest('#dive'))beginDive()
+ else if(event.target.closest('#dive-timer')){
+  if(!divePaused)pauseDive()
+  else{divePaused=false;syncDive()}
+ }
+})
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&!event.repeat&&diveEnd)pauseDive()
+})
+// Give visitors time to use an email address or contact link.
+for(const event of ['focusin','click'])$('#connect').addEventListener(event,e=>{
+ if(e.target.closest('a,button'))pauseDive()
 })
 // The large MP4s are stored in verified chunks. Only use them when the
 // worker can serve ranges immediately, including seeks during the tour.
@@ -2243,10 +2333,11 @@ $('.language').addEventListener('click',event=>{
  const fraction=clamp((scrollY-coords[scene])/Math.max(1,coords[scene+1]-coords[scene]))
  const offset=$('#project-gallery')?.scrollLeft||0
  galleryObserver?.disconnect()
+ resetDive()
  selectLanguage(value)
  render()
  prepareArtwork();mountArt()
- syncDive()
+ resetDive()
  projectNavigation(offset)
  observeReveals(true)
  measure(true)
