@@ -155,77 +155,162 @@ window.PORTFOLIO = {
     "nav": "Projects",
     "kicker": "Selected builds",
     "heading": "Projects",
-    "linkLabel": "View GitHub",
     "items": [
       {
-        "name": "Multi-Tenant Advanced RAG System",
-        "description": "I built a RAG system that answers policy questions while keeping each tenant’s data separate.",
-        "tools": "FastAPI, Weaviate, SGLang, Modal",
+        "name": "Client search",
+        "description": "I designed the search to select a user’s collections first, then rank passages from those collections.",
+        "tools": "Weaviate, BM25, BGE, ONNX Runtime",
         "image": "content/projects0.webp",
         "imageAlt": "Multi-Tenant RAG Application",
         "link": "https://github.com/Dochikhoa2006/Multi-tenant-RAG-Application",
         "slug": "project-client-search",
-        "legacy": 0
+        "legacy": 0,
+        "problem": "When clients ask similar policy questions, unrelated documents can crowd out useful results.",
+        "decision": "Choose the user’s conversation, knowledge or policy collection first. Run hybrid search there, then rerank candidates with a BGE cross-encoder.",
+        "evidence": "The backend specification describes this retrieval scope. It does not establish a security guarantee.",
+        "fr": {
+          "name": "Recherche par client",
+          "description": "La recherche cible les collections du client sélectionné avant le classement des passages.",
+          "problem": "Quand plusieurs clients posent des questions similaires, des documents hors sujet peuvent écarter les bons résultats.",
+          "decision": "Choisir une collection de conversations, de connaissances ou de politiques pour ce client. Y lancer une recherche hybride, puis reclasser les passages avec BGE.",
+          "evidence": "La spécification décrit la portée de la recherche. Elle ne garantit pas la sécurité des données."
+        },
+        "tag": "RAG",
+        "source": "https://github.com/Dochikhoa2006/Multi-tenant-RAG-Application/blob/2bd820d7b72ac17763e419a061563a220a993a2c/docs/BACKEND.md"
       },
       {
-        "name": "Hybrid Medical Graph-RAG Assistant",
-        "description": "I paired hybrid search with a knowledge graph to answer questions about symptoms.",
-        "tools": "BM25, FAISS, Neo4j, Ollama",
-        "image": "content/projects1.webp",
-        "imageAlt": "SympScan Medical Graph-RAG System",
-        "link": "https://github.com/Dochikhoa2006/Hybrid-Medical-Graph-RAG-Assistant",
-        "slug": "project-sympscan",
-        "legacy": 1
-      },
-      {
-        "name": "RLHF-Aligned Chatbot",
-        "description": "I trained a chatbot with RLHF. It beat the baseline in about 91% of response comparisons.",
-        "tools": "GPT-2, RoBERTa reward model, PPO",
+        "name": "Chatbot alignment",
+        "description": "An automated judge preferred PPO to SFT in 546 of 599 valid comparisons.",
+        "tools": "GPT-2, PPO, SFT",
         "image": "content/projects2.webp",
         "imageAlt": "RLHF Language Model",
         "link": "https://github.com/Dochikhoa2006/Reinforcement-Learning-Human-Feedback-Chatbot",
         "slug": "project-chatbot-alignment",
-        "legacy": 2
+        "legacy": 2,
+        "problem": "Did further training change which GPT-2 replies a judge preferred?",
+        "decision": "Compare a supervised model (SFT) with a version tuned using reinforcement learning (PPO) on the same prompts.",
+        "evidence": "The automated judge chose PPO 546 times and SFT 53 times. These results apply to this run and do not measure human preference.",
+        "fr": {
+          "name": "Alignement du chatbot",
+          "description": "Un juge automatisé a préféré PPO à SFT dans 546 des 599 comparaisons valides.",
+          "problem": "Un entraînement supplémentaire a-t-il changé les préférences du juge pour les réponses de GPT-2 ?",
+          "decision": "Comparer un modèle supervisé (SFT) à une version ajustée par renforcement (PPO) sur les mêmes questions.",
+          "evidence": "Le juge automatisé a choisi PPO 546 fois et SFT 53 fois. Cette évaluation ne mesure pas les préférences humaines."
+        },
+        "tag": "RLHF",
+        "source": "https://github.com/Dochikhoa2006/Reinforcement-Learning-Human-Feedback-Chatbot/blob/52a34712e6fdf7b74185863e8d7975516ee5a4da/docs/results.md"
       },
       {
-        "name": "Hybrid Quora Duplicate-Question Detection",
-        "description": "My duplicate-question detector scored 0.82 ROC-AUC on over 404,000 Quora question pairs.",
-        "tools": "SBERT, LoRA, LightGBM",
+        "name": "SympScan retrieval",
+        "description": "My retrieval prototype combines keyword and vector search with context from a graph.",
+        "tools": "BM25, FAISS, Neo4j",
+        "image": "content/projects1.webp",
+        "imageAlt": "SympScan Medical Graph-RAG System",
+        "link": "https://github.com/Dochikhoa2006/Hybrid-Medical-Graph-RAG-Assistant",
+        "slug": "project-sympscan",
+        "legacy": 1,
+        "problem": "Different words can refer to related entries in a public symptom dataset.",
+        "decision": "Combine BM25 and FAISS candidates, rerank the passages, then look up one-hop Neo4j relationships and rerank the graph context.",
+        "evidence": "Example source path: Retrieval.py → Knowledge_Graph.py. The README documents an educational prototype with no clinical validation.",
+        "fr": {
+          "name": "Recherche SympScan",
+          "description": "Ce prototype combine la recherche par mots-clés et par vecteurs avec le contexte d’un graphe.",
+          "problem": "Des mots différents peuvent désigner des entrées liées dans un jeu de données public sur les symptômes.",
+          "decision": "Combiner les résultats de BM25 et de FAISS, reclasser les passages, puis explorer les voisins directs dans Neo4j et reclasser ce contexte.",
+          "evidence": "Exemple de parcours dans le code : Retrieval.py → Knowledge_Graph.py. Le README décrit un prototype pédagogique sans validation clinique."
+        },
+        "tag": "Graph-RAG",
+        "source": "https://github.com/Dochikhoa2006/Hybrid-Medical-Graph-RAG-Assistant/blob/73365a85d814362b9988bec722461fc8426871a9/README.md"
+      },
+      {
+        "name": "Duplicate questions",
+        "description": "The lexical baseline scored 0.7905 ROC-AUC on 60,644 held-out question pairs.",
+        "tools": "TF-IDF, Logistic regression",
         "image": "content/projects3.webp",
         "imageAlt": "Quora Question Matching",
         "link": "https://github.com/Dochikhoa2006/Quora-Question-Pairs-Duplicate-Detection",
         "slug": "project-quora",
-        "legacy": 3
+        "legacy": 3,
+        "problem": "Can word and character patterns help identify questions that ask the same thing?",
+        "decision": "Train a logistic model using lexical features and character n-grams. Split the 404,290 labeled pairs into training, validation and test sets.",
+        "evidence": "The test ROC-AUC was 0.7905. The split was by pair, so individual questions could recur across sets.",
+        "fr": {
+          "name": "Questions en double",
+          "description": "Le modèle lexical a obtenu une aire sous la courbe ROC de 0,7905 sur 60 644 paires de test.",
+          "problem": "Les mots et les suites de caractères permettent-ils de repérer deux formulations de la même question ?",
+          "decision": "Utiliser une régression logistique avec des indices lexicaux et des n-grammes. Répartir les 404 290 paires entre entraînement, validation et test.",
+          "evidence": "Le score ROC-AUC de test atteint 0,7905. Une même question peut apparaître dans plusieurs ensembles puisque la séparation porte sur les paires.",
+          "tools": "TF-IDF, Régression logistique"
+        },
+        "tag": "Quora",
+        "source": "https://github.com/Dochikhoa2006/Quora-Question-Pairs-Duplicate-Detection/blob/f61c30fc761b1b5980d69a5083d0aae8e6b6b982/reports/lexical-v2-pair-stratified.json"
       },
       {
-        "name": "Five-Class Amazon Appstore Sentiment Analysis",
-        "description": "I classified Amazon Appstore reviews into five sentiment categories with 83.1% accuracy.",
+        "name": "App review ratings",
+        "description": "I predicted one to five stars. Five-star reviews made up 77.75% of the data, so accuracy alone can mislead.",
         "tools": "BiGRU, BiLSTM, FastText",
         "image": "content/projects4.webp",
         "imageAlt": "Neural Sentiment Analysis",
         "link": "https://github.com/Dochikhoa2006/Sentiment-Analysis-Extended-RNNs",
         "slug": "project-app-reviews",
-        "legacy": 4
+        "legacy": 4,
+        "problem": "Predict the star rating from review text despite the large majority of five-star ratings.",
+        "decision": "Compare bidirectional GRU and LSTM models with FastText vectors. Check the distribution before interpreting accuracy.",
+        "evidence": "Of 197,595 reviews, 153,634 had five stars. Always guessing five would already get 77.75% right. Only a plot survives for the old model scores.",
+        "fr": {
+          "name": "Notes des applications",
+          "description": "J’ai prédit des notes de 1 à 5 étoiles. Avec 77,75 % de notes à 5 étoiles, le taux de réussite seul peut tromper.",
+          "problem": "Prédire la note à partir du texte malgré la forte majorité de notes à cinq étoiles.",
+          "decision": "Comparer des réseaux GRU et LSTM bidirectionnels avec des vecteurs FastText. Examiner la répartition des notes avant le taux de réussite.",
+          "evidence": "Sur 197 595 avis, 153 634 donnent cinq étoiles. Toujours prédire cinq donne déjà 77,75 % de bonnes réponses. Seul un graphique conserve les anciens scores."
+        },
+        "tag": "NLP",
+        "source": "https://github.com/Dochikhoa2006/Sentiment-Analysis-Extended-RNNs/blob/7872bfe1f2d18b84a1bb5a01b6c244645a03bb75/docs/MODEL_CARD.md"
       },
       {
-        "name": "Deep RL for 10×10 GridWorld Navigation",
-        "description": "I compared how fast three RL methods converged and how well they navigated three 10×10 maps.",
-        "tools": "DQN, DDQN, Expected SARSA",
+        "name": "GridWorld actions",
+        "description": "A simple counting rule matched 41.63% of logged moves, ahead of all four methods on average.",
+        "tools": "DQN, Double DQN, Expected SARSA, CQL",
         "image": "content/projects5.webp",
         "imageAlt": "Deep Reinforcement Learning GridWorld",
         "link": "https://github.com/Dochikhoa2006/GridWorld-Deep-Reinforcement-Learning",
         "slug": "project-gridworld",
-        "legacy": 5
+        "legacy": 5,
+        "problem": "How often can an offline agent reproduce a recorded move from the grid state?",
+        "decision": "Compare DQN, Double DQN, Expected SARSA and CQL across five seeds with the most frequent training action for each state.",
+        "evidence": "On 5,544 evaluation rows, CQL averaged 41.38% agreement. The counting rule reached 41.63%. Most transitions also appeared in training, so this cannot show navigation on new maps.",
+        "fr": {
+          "name": "Actions dans GridWorld",
+          "description": "Une règle de comptage a retrouvé 41,63 % des actions enregistrées, devant les moyennes des quatre méthodes.",
+          "problem": "À quelle fréquence un agent hors ligne retrouve-t-il le mouvement enregistré à partir de sa position ?",
+          "decision": "Sur cinq initialisations, comparer DQN, Double DQN, Expected SARSA et CQL à l’action la plus fréquente par état dans les données d’entraînement.",
+          "evidence": "Sur 5 544 lignes, CQL obtient 41,38 % d’accord en moyenne contre 41,63 % pour la règle. La plupart des transitions figuraient déjà dans l’entraînement. Ce test ne mesure pas la navigation sur de nouvelles cartes."
+        },
+        "tag": "GridWorld",
+        "source": "https://github.com/Dochikhoa2006/GridWorld-Deep-Reinforcement-Learning/blob/f2b151b33f08ba2fe020e1ebb92dd49b7dfd1c19/docs/results/BENCHMARK.md"
       },
       {
-        "name": "Sleep Disorder Multi-Class Prediction",
-        "description": "My model classified sleep disorders from physiological data with a macro F1 of 0.88.",
-        "tools": "Softmax Regression, SVM, Gradient Boosting",
+        "name": "Sleep data classification",
+        "description": "A support vector machine reached 0.88 macro F1 on 75 held-out rows across three labels.",
+        "tools": "SVM, Macro F1",
         "image": "content/projects6.webp",
         "imageAlt": "Sleep Disorder Multi-Class Prediction",
         "link": "https://github.com/Dochikhoa2006/Sleeping-Disorder-Multi-Classification",
         "slug": "project-sleep-model",
-        "legacy": 6
+        "legacy": 6,
+        "problem": "How well does a model reproduce three labels in a sleep dataset?",
+        "decision": "Train on 299 rows and average the three class F1 scores equally so the largest class does not dominate.",
+        "evidence": "Holdout F1 by dataset label: Healthy 0.97 (44 rows), Insomnia 0.88 (16), Sleep Apnea 0.80 (15). These are dataset scores only.",
+        "fr": {
+          "name": "Données sur le sommeil",
+          "description": "Un modèle SVM a obtenu un score F1 macro de 0,88 sur 75 lignes de test réparties en trois classes.",
+          "problem": "Dans quelle mesure le modèle retrouve-t-il les trois étiquettes du jeu de données ?",
+          "decision": "Entraîner le modèle sur 299 lignes et donner le même poids au score F1 de chaque classe.",
+          "evidence": "F1 par classe de test : sans trouble 0,97 (44 lignes), insomnie 0,88 (16), apnée du sommeil 0,80 (15). Ces scores se limitent à ce jeu de données.",
+          "tools": "SVM, F1 macro"
+        },
+        "tag": "SVM",
+        "source": "https://github.com/Dochikhoa2006/Sleeping-Disorder-Multi-Classification/blob/41fa1c7579551b6c742d70de6e15e0793f1e10fc/reports/holdout_evaluation.json"
       }
     ]
   },

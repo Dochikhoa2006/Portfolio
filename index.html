@@ -1,7 +1,7 @@
 <!doctype html><html lang="en" data-dream="intro"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>I'm Kelvin.</title><meta name="theme-color" content="#070b14">
 <link rel="preload" as="image" href="media/flow/table.webp">
-<link rel="preload" as="script" href="content.js?v=villa-chapters">
+<link rel="preload" as="script" href="content.js?v=villa-cases">
 <script>
 if ('scrollRestoration' in history) history.scrollRestoration='manual'
 
@@ -1173,8 +1173,10 @@ header .reach-link svg{width:19px;height:19px}
  <button id="play-film" type="button" hidden></button>
  <button id="continue-text" type="button" hidden></button>
 </div>
-<script src="content.js?v=villa-chapters"></script>
+<script src="content.js?v=villa-cases"></script>
+<dialog id="project-case" aria-labelledby="case-title"></dialog>
 <script src="navigation.js"></script>
+<script src="projects.js"></script>
 <script>
 const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s))
 const icon=(d,fill='none',stroke='currentColor')=>`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="${fill}" stroke="${stroke}" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">${d}</svg>`
@@ -1276,15 +1278,6 @@ function frenchVersion(base){
   const [title,description]=labels[i]
   return {...item,title,description,imageAlt:item.name+' · '+title}
  })
- const projects=[
-  ['Système RAG multiclient','J’ai conçu un système RAG qui répond aux questions sur les politiques tout en isolant les données de chaque client.'],
-  ['SympScan · Assistant médical Graph-RAG','J’ai combiné la recherche hybride et un graphe de connaissances pour répondre aux questions sur les symptômes.'],
-  ['Agent conversationnel entraîné par RLHF','Mon agent entraîné par RLHF a battu le modèle de référence dans environ 91 % des comparaisons.'],
-  ['Détection des questions en double sur Quora','Sur plus de 404 000 paires de questions Quora, mon détecteur de doublons a obtenu un score ROC-AUC de 0,82.'],
-  ['Analyse des sentiments en cinq catégories sur Amazon Appstore','J’ai classé les avis de l’Amazon Appstore en cinq catégories de sentiment avec un taux de réussite de 83,1 %.'],
-  ['Apprentissage par renforcement profond dans GridWorld','J’ai comparé la convergence et la navigation de trois agents sur trois grilles de 10 × 10.'],
-  ['Classification des troubles du sommeil','À partir de données physiologiques, mon modèle a classé les troubles du sommeil avec un score F1 macro de 0,88.']
- ]
  const groups=['Langages','IA et apprentissage automatique','Développement côté serveur','Infonuagique et DevOps','Systèmes d’apprentissage automatique']
  return {...base,
   general:{...base.general,pageTitle:'Je suis Kelvin.',back:'Haut de page ↑',scroll:'Faites défiler pour explorer',film:'Visite du portfolio',missing:'Ce lien n’est pas encore disponible.'},
@@ -1302,12 +1295,8 @@ function frenchVersion(base){
    ['Bénévole aux portes ouvertes','Accueil et orientation des visiteurs et gestion des inscriptions aux portes ouvertes'],
    ['Formateur communautaire','Participation à des activités de nettoyage organisées par des étudiants']
   ])},
-  projects:{...base.projects,nav:'Projets',kicker:'Réalisations',heading:'Projets',linkLabel:'Voir sur GitHub',items:base.projects.items.map((item,i)=>{
-   if(!projects[i])return item
-   const [name,description]=projects[i]
-   const tools=item.tools.replace('RoBERTa reward model','Modèle de récompense RoBERTa').replace('Softmax Regression','Régression softmax')
-   return {...item,name,description,tools,imageAlt:name}
-  })},
+  projects:{...base.projects,nav:'Projets',kicker:'Réalisations',heading:'Projets',
+   items:base.projects.items.map(item=>({...item,...item.fr,imageAlt:item.fr.name}))},
   skills:{...base.skills,nav:'Compétences',kicker:'Outils',heading:'Compétences techniques',items:base.skills.items.map((s,i)=>({...s,name:groups[i]||s.name}))},
   details:{...base.details,month:'mois',months:'mois',ofExperience:'d’expérience',monthHint:'Chaque mois compte une seule fois, jusqu’au mois en cours inclus.',present:'aujourd’hui'}
  }
@@ -1392,10 +1381,10 @@ function renderNewSections(){
   kicker:'Expertise',title:'Ce que j’apporte',end:'à votre équipe',
   cards:[
    ['Automatiser les tâches CRM','Chez FPT Software, j’ai contribué à un assistant CRM multiagent.','FPT Software'],
-   ['Protéger les données clients','Mon moteur de recherche isole les documents de chaque client.','RAG multiclient'],
-   ['Améliorer les réponses de l’IA','Mon agent a battu le modèle de référence dans environ <strong>91 %</strong> des comparaisons.','Agent entraîné par RLHF'],
-   ['Repérer les doublons','Mon modèle repère les questions équivalentes formulées différemment.','Quora · plus de 404 000 paires'],
-   ['Analyser les avis clients','Mon modèle a classé les avis en cinq catégories avec <strong>83,1 %</strong> de réussite.','Amazon Appstore'],
+   ['Cibler les documents du client','Ma recherche cible les collections du client avant de classer les passages.','RAG multiclient'],
+   ['Comparer les réponses de l’IA','Un juge automatisé a préféré PPO à SFT dans <strong>546 des 599</strong> comparaisons valides.','Agent entraîné par RLHF'],
+   ['Repérer les doublons','Mon modèle repère les questions équivalentes formulées différemment.','Quora · 60 644 paires de test'],
+   ['Analyser les avis clients','J’ai prédit les notes de 1 à 5 étoiles et examiné l’effet de la majorité de notes à 5 étoiles sur le taux de réussite.','Avis sur les applications'],
    ['Expliquer les concepts','J’ai guidé mes pairs en programmation et en maths, étape par étape.','Tutorat · Google Developer Groups']
   ],
   invite:'Contact',hello:'Gardons le',last:'contact',line:'Vous recrutez en développement logiciel ou en IA ?',collab:'Envie de travailler ensemble sur un projet ? Parlons-en !',
@@ -1404,10 +1393,10 @@ function renderNewSections(){
   kicker:'Capabilities',title:'What I bring to',end:'your team',
   cards:[
    ['Automate CRM tasks','At FPT Software, I helped build a multi-agent assistant for CRM workflows.','FPT Software'],
-   ['Keep client data separate','I built a policy search tool that isolates each client’s documents.','Multi-tenant RAG'],
-   ['Improve chatbot replies','My chatbot beat the baseline in about <strong>91%</strong> of response comparisons.','RLHF chatbot'],
-   ['Spot repeat questions','My model detects when people ask the same question in different words.','Quora · 404K+ question pairs'],
-   ['Analyze customer feedback','I classified reviews into five sentiment categories with <strong>83.1% accuracy</strong>.','Amazon Appstore'],
+   ['Scope a client search','My search design selects the client’s collections before ranking passages.','Multi-tenant RAG'],
+   ['Compare chatbot replies','An automated judge preferred PPO to SFT in <strong>546 of 599</strong> valid comparisons.','RLHF chatbot'],
+   ['Spot repeat questions','My model detects when people ask the same question in different words.','Quora · 60,644 test pairs'],
+   ['Analyze customer feedback','I predicted one to five stars and examined how the majority of five-star ratings affects accuracy.','App reviews'],
    ['Explain technical ideas','I coached peers through programming and math problems step by step.','Peer tutor · Google Developer Groups']
   ],
   invite:'Contact',hello:'Feel free to',last:'connect',line:'Hiring for a software development or AI team?',collab:'Want to build a project together? Let’s talk!',
@@ -1439,7 +1428,6 @@ function renderNewSections(){
   if(!success){const range=document.createRange();range.selectNodeContents($('.mail-address span'));window.getSelection().removeAllRanges();window.getSelection().addRange(range)}
   clearTimeout(timeout);timeout=setTimeout(()=>status.textContent='',2400)
  }
- all('.project').forEach((node,i)=>node.id=cfg.projects.items[i].slug)
 }
 
 function render(){
@@ -1461,7 +1449,7 @@ function render(){
  $('#about .wrap').innerHTML=`<div><div class="kicker">${E(a.kicker)}</div><h1>${E(a.greeting)} <i>${E(a.firstName)}</i></h1><p class="intro promise">${E(a.promise)}</p><p class="intro details"><span>${E(a.education)}</span><span>${E(a.year)}</span><span>${E(a.goal)}</span></p><div class="contact">${buttons}</div></div>`+(artURL(a.artwork)?`<img decoding="async" class="portrait" width="600" height="422" data-cover="${E(a.artwork)}" alt="${E(a.artAlt)}">`:'')
  for(let k of ['work','lead'])$('#'+k+' .wrap').innerHTML=timeline(k)
  const projects=cfg.projects,skills=cfg.skills
- $('#projects .wrap').innerHTML=heading(projects)+'<div class="projects">'+projects.items.map((p,i)=>anchor(p.link,p.name+' · '+p.tools+' · GitHub','project',artwork(artURL(p.image)||(p.name===['Index','Pulse'][i]?mockSVG(i):fallback({name:p.name,i:6})),E(p.imageAlt||p.name))+`<div class="prose"><p class="desc">${E(p.description)}</p><ul class="tools">${(p.tools||'').split(',').map(t=>t.trim()).filter(Boolean).map(t=>'<li>'+E(t)+'</li>').join('')}</ul><div class="labels"><span class="btn">${github} ${E(projects.linkLabel)} ${arrow}</span></div></div>`)).join('')+'</div>'
+ renderProjects(projects)
  $('#skills .wrap').innerHTML=heading(skills)+'<div id="skills-grid"></div>'
  skillsGrid($('#skills-grid'),skills.items)
  renderNewSections()
