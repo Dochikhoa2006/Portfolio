@@ -1,3 +1,18 @@
+/* Only the brackets spin. The white arrow tip is (16,14) in this viewBox. */
+#villa-pointer {
+ position:fixed;left:-16px;top:-14px;width:48px;height:48px;z-index:2147483647;
+ display:none;overflow:visible;pointer-events:none;user-select:none;
+}
+@media screen and (any-hover:hover) and (any-pointer:fine) and (forced-colors:none) {
+ html[data-villa-pointer],html[data-villa-pointer] *,html[data-villa-pointer] dialog::backdrop {cursor:none!important}
+ html[data-villa-pointer] #villa-pointer {display:block}
+ #villa-pointer .brackets {transform-origin:24px 24px;transform-box:view-box}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+ #villa-pointer .brackets {animation:villa-turn 8s linear infinite}
+}
+@keyframes villa-turn {to {transform:rotate(360deg)}}
+
 /* A compact chapter index shares the existing fixed header. */
 #home header nav {gap:clamp(16px,2.1vw,34px)}
 #home header nav a {display:flex;align-items:center;min-height:38px}

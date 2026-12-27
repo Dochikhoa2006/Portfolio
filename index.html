@@ -1157,7 +1157,7 @@ header .reach-link svg{width:19px;height:19px}
  #home header{position:fixed;inset:0 0 auto}
 }
 
-</style><link rel="stylesheet" href="tour.css?v=labels"><body id="home"><header><div class="wrap"><a class="brand" href="#home"><svg viewBox="0 0 38 36" fill="currentColor"><path d="M1 3h8v30H1zM11 17 22 3h10L20 17l13 16H22L11 19Z"/><circle cx="33" cy="17" r="4"/></svg>Kelvin Do</a><nav><a href="#about" class="on">About</a><a href="#work">Work</a><a href="#lead">Leadership</a><a href="#projects">Projects</a><a href="#skills">Skills</a></nav><div class="preferences"><a class="reach-link" href="#connect" aria-label="Contact"></a><div class="language" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-label="English" title="English" aria-pressed="true">EN</button><button type="button" data-lang="fr" lang="fr" aria-label="Français" title="Français" aria-pressed="false">FR</button></div></div><button class="pill" id="setup">Sample data <svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" fill="white" stroke-width="1.5"><path d="M1 5h14M1 11h14"/><circle cx="5" cy="5" r="2"/><circle cx="11" cy="11" r="2"/></svg></button></div></header>
+</style><link rel="stylesheet" href="tour.css?v=brackets"><body id="home"><header><div class="wrap"><a class="brand" href="#home"><svg viewBox="0 0 38 36" fill="currentColor"><path d="M1 3h8v30H1zM11 17 22 3h10L20 17l13 16H22L11 19Z"/><circle cx="33" cy="17" r="4"/></svg>Kelvin Do</a><nav><a href="#about" class="on">About</a><a href="#work">Work</a><a href="#lead">Leadership</a><a href="#projects">Projects</a><a href="#skills">Skills</a></nav><div class="preferences"><a class="reach-link" href="#connect" aria-label="Contact"></a><div class="language" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-label="English" title="English" aria-pressed="true">EN</button><button type="button" data-lang="fr" lang="fr" aria-label="Français" title="Français" aria-pressed="false">FR</button></div></div><button class="pill" id="setup">Sample data <svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" fill="white" stroke-width="1.5"><path d="M1 5h14M1 11h14"/><circle cx="5" cy="5" r="2"/><circle cx="11" cy="11" r="2"/></svg></button></div></header>
 
 <div id="stage"><div id="aperture"><video id="film" muted playsinline preload="auto" poster="media/flow/table.webp" disableremoteplayback aria-hidden="true" disablepictureinpicture></video><canvas hidden id="film-still" aria-hidden="true"></canvas></div>
 </div>
@@ -1171,6 +1171,26 @@ header .reach-link svg{width:19px;height:19px}
  <button id="play-film" type="button" hidden></button>
  <button id="continue-text" type="button" hidden></button>
 </div>
+<svg id="villa-pointer" display="none" viewBox="0 0 48 48" aria-hidden="true" focusable="false" width="48" height="48"
+ stroke="#06111f" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke fill" style="pointer-events:none">
+ <defs>
+  <path id="villa-corner" d="M4 19V8L8 4H19L15.5 7.5H9.5L7.5 9.5V15.5Z"/>
+  <linearGradient id="villa-ice" y1="1" x2="1" y2="0">
+   <stop stop-color="#96eef9"/><stop offset="1" stop-color="#78b7ff"/>
+  </linearGradient>
+  <linearGradient id="villa-gold" y1="1" x2="1" y2="0">
+   <stop stop-color="#ffe4b9"/><stop offset="1" stop-color="#ffbc74"/>
+  </linearGradient>
+ </defs>
+ <g class="brackets" stroke-linejoin="bevel">
+  <use href="#villa-corner" fill="url(#villa-ice)"/>
+  <use href="#villa-corner" fill="url(#villa-gold)" transform="rotate(90 24 24)"/>
+  <use href="#villa-corner" fill="url(#villa-ice)" transform="rotate(180 24 24)"/>
+  <use href="#villa-corner" fill="url(#villa-gold)" transform="rotate(270 24 24)"/>
+ </g>
+ <path fill="#fff" d="M16 14L32 26L25.1 26.2L28.4 32.3L24.9 34L21.6 27.7L16 32Z"/>
+</svg>
+<script src="cursor.js" defer></script>
 <script src="content.js?v=work-spring"></script>
 <dialog id="project-case" aria-labelledby="case-title"></dialog>
 <script src="navigation.js?v=labels"></script>
