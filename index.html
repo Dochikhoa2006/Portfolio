@@ -1827,9 +1827,10 @@ function update(){
  // Reduced motion uses one still. Prepare the real pool frame behind it for the dive.
  const target=still.matches?(y>=poolEdge?POOL:WATER):
    guide?Math.max(WATER,currentFrame()):frameAt(y,i)
- if(i!==active){
-  active=i
-  highlightChapter(i)
+ const chapter=chapterAt(y,i)
+ if(chapter!==active){
+  active=chapter
+  highlightChapter(chapter)
  }
  if(guide)pendingFrame=target
  else present(target)
@@ -2426,7 +2427,7 @@ async function initSource(){
   placeDestination(entry)
   const y=scrollY
   await Promise.race([document.fonts.ready,limit(450)])
-  if(phase==='tour'&&location.hash===hash&&scrollY===y)
+  if(phase==='tour'&&location.hash===hash&&Math.abs(scrollY-y)<=14)
    placeDestination(destination(hash),null,false)
  }else resetOpening()
  let variant
@@ -2532,10 +2533,14 @@ $('.language').addEventListener('click',event=>{
  if(!button||button.getAttribute('aria-pressed')==='true')return
  const value=button.dataset.lang
  measure()
- const {chapter:scene,fraction,card}=chapterPosition()
+ const {chapter:scene,fraction,card,target}=chapterPosition()
  renderLanguage(value,card)
- window.scrollTo({top:coords[scene]+fraction*(coords[scene+1]-coords[scene]),behavior:'instant'})
- update()
+ const anchor=document.getElementById(target)
+ if(anchor)placeDestination(anchor.matches('.project')?document.getElementById(card):anchor,null,false)
+ else{
+  window.scrollTo({top:coords[scene]+fraction*(coords[scene+1]-coords[scene]),behavior:'instant'})
+  update()
+ }
  try{localStorage.setItem(langKey,value)}catch{}
  try{
   const url=new URL(location.href)

@@ -32,10 +32,19 @@ function destination(hash){
  if(project)return document.getElementById(project.slug)
  return /^(work|lead)-role-\d+$/.test(id)?document.getElementById(id):null
 }
+// The camera follows the viewport centre. On a tall screen that can already
+// be in the next room when the visitor lands on a chapter's last article.
+let arrival=null
+function chapterAt(y,scene){
+ // Font substitution and scroll anchoring can move the page by a few pixels.
+ if(arrival&&Math.abs(arrival.y-y)>14)arrival=null
+ return arrival?.chapter??scene
+}
 function chapterPosition(){
  const i=Math.max(0,active)
  return {chapter:i,fraction:clamp((scrollY-coords[i])/Math.max(1,coords[i+1]-coords[i])),
   y:scrollY,width:innerWidth,height:innerHeight,lang:document.documentElement.lang,
+  target:arrival?.target,
   card:document.querySelector('.project[data-selected]')?.id}
 }
 function restoredY(place){
@@ -48,7 +57,7 @@ function placeDestination(node,place,focus=true){
  takeControl()
  measure(true)
  const section=place?blocks[place.chapter]:node.closest('main>section')
- const target=place?section:node
+ const target=place?document.getElementById(place.target)||section:node
  for(const e of all('.destination'))e.classList.remove('destination')
  section.classList.add('destination')
  section.querySelectorAll('.wait').forEach(e=>e.classList.remove('wait'))
@@ -56,6 +65,7 @@ function placeDestination(node,place,focus=true){
  if(card)gallery.select(card.id)
  const top=place?restoredY(place):node===blocks[0]?0:node.getBoundingClientRect().top+scrollY-bar-(node===section?0:14)
  window.scrollTo({top,behavior:'instant'})
+ arrival={y:scrollY,chapter:blocks.indexOf(section),target:place?place.target:node.id}
  update()
  if(focus){
   target.tabIndex=-1
