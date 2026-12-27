@@ -75,8 +75,12 @@ function projectNavigation(initial){
   if(!item)return
   select(item.dataset.slug)
   directory.open=false
-  // Use the real card action as the return point, even if the list is now closed.
-  const opener=cards[index].querySelector('.result')
+  // Closing the list can leave Skills at the viewport centre. Restore the chosen
+  // card, keeping its actions visible even when enlarged text makes it taller.
+  const card=cards[index]
+  const block=card.offsetHeight+bar+24<=innerHeight?'center':'end'
+  card.scrollIntoView({block,inline:'center',behavior:'instant'})
+  const opener=card.querySelector('.result')
   opener.focus({preventScroll:true})
   openCase(opener)
  })
