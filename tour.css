@@ -168,6 +168,13 @@ html:has(#project-case[open]) {overflow:hidden}
  #projects .project .case-actions>* {gap:5px;padding-inline:7px}
 }
 
+/* Leave room for the focus outline when a project link opens on a short phone. */
+@media(max-width:400px) and (max-height:680px) {
+ #projects .project .desc {margin-block:8px}
+ #projects .project .tools {row-gap:4px;margin-bottom:10px}
+ #projects .tools li {padding-block:3px}
+}
+
 /* Let enlarged text take another line without changing the normal contact artwork. */
 #capabilities .new-heading {max-width:100%}
 #home :is(#capabilities,#connect) h2 i {white-space:normal}
