@@ -66,7 +66,7 @@ function placeDestination(node,place,focus=true){
  const top=place?restoredY(place):node===blocks[0]?0:node.getBoundingClientRect().top+scrollY-bar-(node===section?0:14)
  window.scrollTo({top,behavior:'instant'})
  arrival={y:scrollY,chapter:blocks.indexOf(section),target:place?place.target:node.id}
- update()
+ update(true)
  if(focus){
   target.tabIndex=-1
   target.focus({preventScroll:true})

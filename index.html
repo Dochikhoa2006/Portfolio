@@ -1528,7 +1528,7 @@ const DIVE_MS=5000
 let poolEdge=Infinity,diveTimeout=null,diveEnd=0,diveLeft=DIVE_MS,divePaused=false
 function poolReady(){
  return phase==='tour'&&!offline&&!guide&&!movie.error&&!movie.seeking&&movie.readyState>=2&&
-  pendingFrame===POOL&&scrollY>=poolEdge&&atFrame(POOL)
+  pendingFrame===POOL&&settled&&scrollY>=poolEdge&&atFrame(POOL)
 }
 function clockVisible(){
  if(document.hidden)return false
@@ -1607,8 +1607,8 @@ function syncDive(){
 const surface=$('#film-still')
 let painter,worker,frameGroups,decoding=-1,decodeTimer,settleTimer,workerTimer
 let pageFrame=WATER,painted=-1,direction=1,compact=false,usedWorker=false
-let slowDecodes=0,queuedAt=0,waitingSince=0
-let drawRAF=0,playhead=WATER,paintTime=0,settled=true
+let slowDecodes=0,queuedAt=0,preview=false
+let drawRAF=0,settled=true,seekStarted=0,seekCost=16,lastDraw=0,lastInput=0
 const cache=new Map()
 function releaseFrames(){
  for(const list of cache.values())for(const f of list)f.close()
@@ -1624,14 +1624,18 @@ function releaseTrack(){
  worker=null
  frameGroups=null
  releaseFrames()
- slowDecodes=waitingSince=0
+ slowDecodes=0
+ lastDraw=0
+ preview=false
  decoding=painted=-1
  settled=true
  surface.hidden=true
  surface.width=surface.height=1
 }
 function nativeOnly(){
+ const resume=phase==='tour'&&!settled
  releaseTrack()
+ if(resume){moveCamera();return}
  if(phase==='tour'&&!guide)seek()
 }
 function pump(){
@@ -1656,23 +1660,15 @@ function pump(){
  decodeTimer=setTimeout(nativeOnly,700)
  worker.postMessage({id:next})
 }
-function paint(n){
- const index=frameGroups.findIndex(g=>g.from<=n&&g.to>n)
- const f=cache.get(index)?.[n-frameGroups[index].from]
- if(!f){
-  // When a jump outruns the prefetch window, give the native decoder
-  // the destination immediately. Never freeze behind an old canvas.
-  waitingSince||=performance.now()
-  const incoming=frameGroups[decoding]
-  const catchingUp=incoming&&n>=incoming.from-6&&n<incoming.to+6
-  if((!catchingUp&&Math.abs(n-painted)>12)||performance.now()-waitingSince>165){
-   settled=true
-   seek()
-  }
-  return
+function cachedFrame(n){
+ for(const [id,group] of cache){
+  const index=n-frameGroups[id].from
+  if(index>=0&&index<group.length)return group[index]
  }
- waitingSince=0
- if(n===painted)return
+}
+function paint(n){
+ const f=cachedFrame(n)
+ if(!f||n===painted)return
  try{
   painter??=surface.getContext('2d',{alpha:false})
   if(surface.width!==f.displayWidth||surface.height!==f.displayHeight){
@@ -1687,27 +1683,75 @@ function paint(n){
 function schedulePaint(){
  if(!drawRAF)drawRAF=requestAnimationFrame(paintTick)
 }
-function paintTick(now){
+// Follow the last frame we could actually show. A missed decode must not
+// advance an invisible playhead and then skip an entire group on arrival.
+function paintTick(){
  drawRAF=0
- if(!frameGroups||phase!=='tour'||guide||document.hidden)return
- const delta=pendingFrame-playhead
- // Filter coarse wheel ticks without modifying page scroll. A direct
- // jump goes straight to the destination, discarding stale requests.
- if(painted<0||Math.abs(delta)>16||Math.abs(delta)<1.25||still.matches||pendingFrame===POOL)playhead=pendingFrame
- else{
-  const dt=Math.max(1,Math.min(32,now-paintTime))
-  playhead+=delta*(1-Math.exp(-dt/24))
+ if(phase!=='tour'||guide||document.hidden||still.matches||offline)return
+ if(settled){
+  if(frameGroups&&!preview&&atFrame(pendingFrame))paint(pendingFrame)
+  return
  }
- paintTime=now
- pageFrame=Math.round(playhead)
+ if(!frameGroups&&movie.seeking)return
+ const from=surface.hidden?currentFrame():painted
+ const distance=pendingFrame-from
+ if(!distance){
+  if(pendingFrame===POOL)finishCamera()
+  return
+ }
+ direction=Math.sign(distance)
+ // One source frame per refresh at walking speed. Allow a bounded catch-up
+ // for fast wheels. On the native path account for the measured seek cost.
+ const dt=frameGroups?Math.max(16,Math.min(34,performance.now()-lastDraw)):seekCost
+ const stride=Math.max(2,Math.min(5,105/dt))
+ const step=Math.max(1,Math.round(Math.abs(distance)/stride))
+ pageFrame=from+direction*step
+ if(!frameGroups){seek();return}
+ // Use the best intermediate already in the window before evicting it.
+ // A fast reversal can put the ideal next frame in a still-decoding group.
+ let next=pageFrame
+ while(next!==from&&!cachedFrame(next))next-=direction
+ if(next!==from)paint(next)
+ if(!frameGroups)return
  pump()
- paint(pageFrame)
- if(frameGroups&&(pageFrame!==pendingFrame||(!settled&&waitingSince)))schedulePaint()
+ if(next!==from&&painted===next){
+  lastDraw=performance.now()
+  if(painted!==pendingFrame)schedulePaint()
+  else if(painted===POOL)finishCamera()
+ }
+ // Otherwise a cache miss will wake us via the worker.
 }
-function readFrames(url,large){
+function finishCamera(){
+ clearTimeout(settleTimer)
+ settled=true
+ pageFrame=pendingFrame
+ pump()
+ seek()
+}
+function settleCamera(){
+ // A wheel can pause briefly between detents. Don't discard work in flight
+ // or wake a second decoder while the preview is still making progress.
+ const now=performance.now()
+ if(frameGroups&&painted!==pendingFrame&&now-lastDraw<250&&now-lastInput<360){
+  settleTimer=setTimeout(settleCamera,45)
+  return
+ }
+ finishCamera()
+}
+function moveCamera(){
+ lastInput=performance.now()
+ settled=false
+ clearTimeout(settleTimer)
+ // Reconcile the full-resolution native clock when input stops, including
+ // when a busy or suspended worker could not satisfy the last request.
+ settleTimer=setTimeout(settleCamera,preview?300:180)
+ schedulePaint()
+}
+function readFrames(url){
  try{
-  worker=new Worker('film-frames.js?v=1')
-  compact=large||navigator.deviceMemory<=4||!navigator.deviceMemory||innerWidth<760
+  worker=new Worker('film-frames.js?v=2')
+  preview=movie.videoHeight>1080
+  compact=navigator.deviceMemory<=4||!navigator.deviceMemory||innerWidth<760
   workerTimer=setTimeout(nativeOnly,12500)
   worker.onerror=nativeOnly
   worker.onmessage=({data,target})=>{
@@ -1716,7 +1760,7 @@ function readFrames(url,large){
    if(data.groups){
     clearTimeout(workerTimer)
     frameGroups=data.groups
-    pageFrame=playhead=phase==='tour'?pendingFrame:WATER
+    pageFrame=phase==='tour'?pendingFrame:WATER
    }else{
     clearTimeout(decodeTimer)
     decoding=-1
@@ -1726,29 +1770,34 @@ function readFrames(url,large){
     if(document.hidden){data.output.forEach(f=>f.close());return}
     cache.set(data.id,data.output)
    }
-   if(phase==='tour'&&!guide&&data.output){
-    const {from,to}=frameGroups[data.id]
-    // Present the closest newly available frame only if it still lies
-    // between the last displayed frame and the latest scroll target.
-    const nearest=Math.max(from,Math.min(pageFrame,to-1))
-    if(nearest===pageFrame||(painted>=0&&(nearest-painted)*(pageFrame-nearest)>0&&Math.abs(pageFrame-nearest)<9))paint(nearest)
-   }
    pump()
-   if(phase==='tour'&&!guide&&(pageFrame!==pendingFrame||painted!==pendingFrame))schedulePaint()
+   if(phase==='tour'&&!guide&&(!settled||painted!==pendingFrame))schedulePaint()
   }
   worker.postMessage({url})
  }catch{nativeOnly()}
 }
 function startBuffer(){
- if(still.matches||usedWorker||offline||source==='master'||!movie.videoWidth||document.hidden||
+ if(still.matches||usedWorker||offline||!movie.videoWidth||document.hidden||
     (phase!=='intro'&&phase!=='tour')||!window.Worker||!window.VideoDecoder||!window.VideoFrame)return
  const net=navigator.connection||{}
- if(saveData()||net.effectiveType==='3g'||source==='360'||navigator.deviceMemory<=2)return
+ if(saveData()||net.effectiveType==='3g'||navigator.deviceMemory<=2)return
  let until=0
  for(let i=0;i<movie.buffered.length;i++)if(movie.buffered.start(i)<.1)until=movie.buffered.end(i)
  // Never race the first shot for bandwidth. Real buffer progress can
  // correct a pessimistic network estimate before reaching the water.
- if(until<POOL/FPS+.1||movie.currentTime<1)return
+ if(movie.currentTime<1)return
+ // The UHD files use virtual ranges and the master uses HEVC. Reuse the
+ // time-aligned AVC film for moving previews, then show the selected native
+ // source at rest. Never download the UHD movie again to populate a cache.
+ if(source==='ultra'||source==='master'){
+  if(phase!=='tour'&&until<POOL/FPS+.1)return
+  usedWorker=true
+  readFrames('media/flow/1080.mp4')
+  return
+ }
+ // A deep link can buffer a range starting in the middle of the movie.
+ // Once that shot is ready, the worker can request just the tour range.
+ if(until<POOL/FPS+.1&&(phase!=='tour'||movie.readyState<2||net.type==='cellular'))return
  usedWorker=true
  const enoughTime=movie.currentTime<5&&net.type!=='cellular'
  const boost=movie.videoHeight<1080&&displayEdge()>1280&&enoughTime&&navigator.hardwareConcurrency>2
@@ -1756,35 +1805,36 @@ function startBuffer(){
  if(boost){
   playable(formats[3]).then(ok=>{
    if(id===serial&&usedWorker&&!still.matches&&(phase==='intro'||phase==='tour'))
-    readFrames(ok?'media/flow/1080.mp4':movie.currentSrc,false)
+    readFrames(ok?'media/flow/1080.mp4':movie.currentSrc)
   })
- }else readFrames(movie.currentSrc,source==='ultra')
+ }else readFrames(movie.currentSrc)
 }
 movie.addEventListener('progress',startBuffer)
 movie.addEventListener('timeupdate',startBuffer)
-function present(n){
- if(n!==pendingFrame){
-  direction=n>pendingFrame?1:-1
+function present(n,direct=false){
+ if(n!==pendingFrame||direct){
+  const jump=Math.abs(n-pendingFrame)
+  direction=Math.sign(n-pendingFrame)||direction
   pendingFrame=n
-  if(frameGroups&&!document.hidden){
-   settled=false
-   clearTimeout(settleTimer)
-   if(n===POOL||Math.abs(n-pageFrame)>22)settled=true
-   else settleTimer=setTimeout(()=>{
-    settled=true
-    seek()
-   },200)
-   schedulePaint()
-  }
- }
- // Always verify the native frame before starting the pool countdown.
- if(settled||!frameGroups)seek()
- if(movie.seeking||offline||(!settled&&(diveEnd||divePaused)))syncDive()
+  // Chapter links and page-sized document jumps seek exactly once.
+  if(direct||jump>96||still.matches||offline||document.hidden||priming||movie.readyState<1){
+   finishCamera()
+  }else moveCamera()
+ }else if(settled)seek()
+ if(movie.seeking||offline||(!settled&&(diveEnd||divePaused||!$('#dive').disabled)))syncDive()
 }
-function seek(){
- if(frameGroups&&!settled)return
+function seek(event){
  if(guide||phase!=='tour'||offline||movie.readyState<1||movie.seeking||movie.error)return
- if(!atFrame(pendingFrame)){
+ if(event?.type==='seeked'&&seekStarted){
+  seekCost=Math.max(16,performance.now()-seekStarted)
+  seekStarted=0
+ }
+ if(!settled){
+  if(!frameGroups&&event?.type==='seeked')schedulePaint()
+  if(frameGroups||event)return
+ }
+ const target=settled?pendingFrame:pageFrame
+ if(!atFrame(target)){
   if(priming&&manual&&!blobURL)return
   const ranges=movie.seekable
   if(!manual&&(!ranges.length||ranges.end(ranges.length-1)===0)){
@@ -1792,14 +1842,15 @@ function seek(){
    load(source,true)
    return
   }
-  lastSeek=pendingFrame
-  movie.currentTime=(pendingFrame+.08)/FPS
- }else if(!surface.hidden&&painted!==pendingFrame&&movie.readyState>=2){
-  // A settled native frame wins over any stale decoded preview.
-  surface.hidden=true
-  painted=-1
-  pageFrame=playhead=pendingFrame
-  waitingSince=0
+  lastSeek=target
+  seekStarted=performance.now()
+  movie.currentTime=(target+.08)/FPS
+ }else if(settled&&movie.readyState>=2){
+  if(!surface.hidden&&(preview||painted!==pendingFrame)){
+   surface.hidden=true
+   painted=-1
+  }
+  if(frameGroups&&!preview&&painted!==pendingFrame)schedulePaint()
  }
  syncDive()
 }
@@ -1818,7 +1869,7 @@ function measure(defer){
  buildTrack()
  if(defer!==true)update()
 }
-function update(){
+function update(direct=false){
  scheduled=false
  if(phase!=='tour')return
  const y=Math.min(extent,Math.max(0,scrollY))
@@ -1834,7 +1885,7 @@ function update(){
   highlightChapter(chapter)
  }
  if(guide)pendingFrame=target
- else present(target)
+ else present(target,direct)
 }
 let scrollSampleY=0,scrollSampleTime=0,fastTimer
 function requestUpdate(){
@@ -1851,7 +1902,12 @@ function requestUpdate(){
   if(Math.abs(scrollY)>1)takeControl()
   return
  }
- if(!scheduled){scheduled=true;requestAnimationFrame(()=>update())}
+ // Scroll events are already delivered at the rendering opportunity. Update
+ // the target now so this refresh can draw it without a second RAF of delay.
+ if(!scheduled){
+  scheduled=true
+  update()
+ }
 }
 function stopWatch(){
  cancelAnimationFrame(monitor)
@@ -2006,7 +2062,7 @@ function openTour(){
  const automatic=!offline&&!still.matches&&!document.hidden&&!movie.paused&&typeof blocks[0].animate==='function'
  lock('tour')
  prepareArtwork()
- pendingFrame=pageFrame=playhead=WATER
+ pendingFrame=pageFrame=WATER
  direction=1
  measure(true)
  let running=false
@@ -2313,7 +2369,7 @@ function waitingForMedia(){
 function prime(id){
  if(id!==serial||offline||movie.error||!priming||blocked)return
  if(phase==='replay'){priming=false;hideControl();showReplay();return}
- if(phase==='tour'){priming=false;hideControl();seek();return}
+ if(phase==='tour'){priming=false;hideControl();startBuffer();seek();return}
  if(phase!=='intro'||manual){begin(id);return}
  const now=performance.now(),t=movie.currentTime
  const elapsed=Math.max(.1,(now-(metadataAt||startedAt))/1000)
@@ -2377,7 +2433,7 @@ browse.onclick=()=>{
 async function load(variant,asBlob=false){
  const id=++serial
  releaseTrack();usedWorker=false
- sampleFrames=null;lastSeek=-1
+ sampleFrames=null;lastSeek=-1;seekStarted=0;seekCost=16
  clearTimeout(slowTimer);clearTimeout(waitTimer);stopWatch()
  priming=true;blocked=false;manual=asBlob;source=variant
  if(phase==='replay')startAt=0

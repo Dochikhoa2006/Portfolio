@@ -41,6 +41,14 @@ function indexFile(buffer){
  const indices=Array.from({length:u(keys+8)},(_,i)=>u(keys+12+4*i)-1)
  groups=indices.map((from,i)=>({from,to:indices[i+1]??n})).filter(g=>g.to>low&&g.from<=high)
  assert(groups[0].from===low&&groups.at(-1).to>high)
+ // The last 360p keyframe also starts the long dive. Decode only its
+ // independent prefix through the pool, including reordered B-frames.
+ const tail=groups.at(-1)
+ if(tail.to-tail.from>12){
+  let end=tail.from
+  for(let i=tail.from;i<tail.to;i++)if(frames[i].num<=high)end=i+1
+  tail.to=end
+ }
  for(const {from,to} of groups){
   assert(to>from&&to-from<=12)
   for(let i=from;i<to;i++)assert(frames[i].num>=from&&frames[i].num<to)
