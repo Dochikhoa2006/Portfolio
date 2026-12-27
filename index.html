@@ -2418,13 +2418,16 @@ async function load(variant,asBlob=false){
  }catch{if(id===serial)failed()}
 }
 async function initSource(){
- const entry=destination(location.hash)
+ const hash=location.hash,entry=destination(hash)
  if(entry){
   openDestination()
-  // Keep the requested element aligned as the web fonts replace the fallback.
-  measure(true)
-  await Promise.race([document.fonts.ready,limit(450)])
+  // Make the initial target usable while fonts load. Translation replaces the
+  // article nodes, and a subsequent click or scroll owns the new position.
   placeDestination(entry)
+  const y=scrollY
+  await Promise.race([document.fonts.ready,limit(450)])
+  if(phase==='tour'&&location.hash===hash&&scrollY===y)
+   placeDestination(destination(hash),null,false)
  }else resetOpening()
  let variant
  try{variant=await chooseQuality()}catch{variant='720'}
