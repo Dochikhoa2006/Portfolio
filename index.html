@@ -1077,7 +1077,10 @@ header .reach-link svg{width:19px;height:19px}
   letter-spacing:.01em;font-variant-numeric:tabular-nums
  }
  #dive-timer::before{content:"";position:absolute;left:0;height:44%;border-left:1px solid #ffd39966}
- #dive-time{min-width:2ch;text-align:center}
+ #dive-time{min-width:3.3ch;text-align:center}
+ #dive .dive-copy{display:grid;gap:3px;min-width:0;text-align:center;overflow-wrap:anywhere}
+ #dive small{font-size:clamp(10px,.78vw,12px);line-height:1.2;letter-spacing:.14em;text-transform:uppercase;color:#ffda9d}
+ #dive .touch-cue{display:none}
  #dive-timer svg{width:13px;height:14px;fill:currentColor;flex:none}
  #dive-timer .resume-clock,#dive-timer.paused .pause-clock{display:none}
  #dive-timer.paused .resume-clock{display:block}
@@ -1088,6 +1091,10 @@ header .reach-link svg{width:19px;height:19px}
  #dive:disabled,#dive-timer:disabled{opacity:.76;cursor:default}
  #dive:enabled:active,#dive-timer:enabled:active{background:#ffdb9c36}
  html[data-dream="outro"] #dive-timer svg{visibility:hidden}
+}
+@media screen and (pointer:coarse){
+ #dive .touch-cue{display:block}
+ #dive .click-cue{display:none}
 }
 @media screen and (max-width:1000px){
  #home header nav{gap:clamp(12px,1.9vw,20px)}
@@ -1448,6 +1455,8 @@ function renderNewSections(){
  }
 }
 
+const DIVE_MS=15000
+function diveTime(ms){return Math.ceil(ms/1000)+(fr?' s':'s')}
 function render(){
  document.title=g.pageTitle
  const brand=$('.brand')
@@ -1479,10 +1488,14 @@ function render(){
  })
  $('footer .wrap').innerHTML=`<div class="return">
   <button id="dive" disabled type="button" aria-describedby="dive-note">
-   <span>${fr?'Voir la fin secrète':'Watch the secret ending'}</span>
+   <span class="dive-copy">
+    <small>${fr?'Scène spéciale':'Special scene'}</small>
+    <span class="click-cue">${fr?'Cliquez pour plonger':'Click to dive now'}</span>
+    <span class="touch-cue">${fr?'Touchez pour plonger':'Tap to dive now'}</span>
+   </span>
   </button>
   <button id="dive-timer" type="button" disabled>
-   <span id="dive-time" aria-hidden="true">5s</span>
+   <span id="dive-time" aria-hidden="true">${diveTime(DIVE_MS)}</span>
    <svg viewBox="0 0 16 16" aria-hidden="true"><path class="pause-clock" d="M3 2h3.5v12H3zm6.5 0H13v12H9.5z"/><path class="resume-clock" d="M3 1.5 14 8 3 14.5Z"/></svg>
   </button>
   <span id="dive-note" role="status"></span>
@@ -1544,7 +1557,6 @@ function atFrame(n){
 function currentFrame(){return Math.floor(movie.currentTime*FPS+.0001)}
 // The timer runs only on the settled pool frame. Never let a stale
 // timeout advance the film after a scroll, a seek, a replay or a tab switch.
-const DIVE_MS=5000
 let poolEdge=Infinity,diveTimeout=null,diveEnd=0,diveLeft=DIVE_MS,divePaused=false
 function poolReady(){
  return phase==='tour'&&!offline&&!guide&&!movie.error&&!movie.seeking&&movie.readyState>=2&&
@@ -1557,7 +1569,7 @@ function clockVisible(){
 }
 function paintClock(){
  const clock=$('#dive-timer')
- const value=Math.ceil(diveLeft/1000)+(fr?' s':'s')
+ const value=diveTime(diveLeft)
  const label=divePaused?say('Resume countdown','Reprendre le compte à rebours'):say('Pause countdown','Mettre le compte à rebours en pause')
  if($('#dive-time').textContent!==value)$('#dive-time').textContent=value
  clock.classList.toggle('paused',divePaused)
