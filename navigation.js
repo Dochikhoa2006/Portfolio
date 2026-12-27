@@ -79,10 +79,20 @@ function installNavigation(){
   visit(a.hash)
  })
  addEventListener('popstate',e=>{
-  const node=destination(location.hash)
-  if(!node&&!e.state?.place)return
+  const place=e.state?.place
+  if(!place&&!destination(location.hash))return
+  // A history traversal owns both the focus and the scroll position. An
+  // ordinary dialog close would asynchronously return them to the old card.
+  const modal=$('#project-case')
+  if(modal.open){
+   modal.onclose=null
+   modal.close()
+  }
+  const query=new URL(location.href).searchParams.get('lang')
+  const lang=query==='fr'||query==='en'?query:place?.lang?.split('-')[0]||initialLanguage()
+  if(lang!==(fr?'fr':'en'))renderLanguage(lang,place?.card||gallery.selected)
   if(phase!=='tour')openDestination()
-  placeDestination(node,e.state?.place)
+  placeDestination(destination(location.hash),place)
  })
 }
 function openDestination(){

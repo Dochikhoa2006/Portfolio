@@ -2513,15 +2513,8 @@ document.fonts?.ready.then(measure)
 measure()
 installNavigation()
 initSource()
-// Keep the visitor in the same film scene and on the same mobile project.
-$('.language').addEventListener('click',event=>{
- const button=event.target.closest('[data-lang]')
- if(!button||button.getAttribute('aria-pressed')==='true')return
- const value=button.dataset.lang
- landing=null;measure()
- const scene=active
- const fraction=clamp((scrollY-coords[scene])/Math.max(1,coords[scene+1]-coords[scene]))
- const selected=gallery.selected
+function renderLanguage(value,selected){
+ landing=null
  gallery.destroy()
  resetDive()
  selectLanguage(value)
@@ -2532,13 +2525,22 @@ $('.language').addEventListener('click',event=>{
  observeReveals(true)
  measure(true)
  active=-1
+}
+// Keep the visitor in the same film scene and on the same mobile project.
+$('.language').addEventListener('click',event=>{
+ const button=event.target.closest('[data-lang]')
+ if(!button||button.getAttribute('aria-pressed')==='true')return
+ const value=button.dataset.lang
+ measure()
+ const {chapter:scene,fraction,card}=chapterPosition()
+ renderLanguage(value,card)
  window.scrollTo({top:coords[scene]+fraction*(coords[scene+1]-coords[scene]),behavior:'instant'})
  update()
  try{localStorage.setItem(langKey,value)}catch{}
  try{
   const url=new URL(location.href)
   url.searchParams.set('lang',value)
-  history.replaceState(history.state,'',url)
+  history.replaceState(history.state?.place?{place:chapterPosition()}:null,'',url)
  }catch{}
 })
 
