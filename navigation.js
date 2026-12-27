@@ -54,7 +54,6 @@ function restoredY(place){
 function placeDestination(node,place,focus=true){
  if(!node&&!place)return
  takeControl()
- measure(true)
  const section=place?blocks[place.chapter]:node.closest('main>section')
  const target=place?document.getElementById(place.target)||section:node
  for(const e of all('.destination'))e.classList.remove('destination')
@@ -62,6 +61,8 @@ function placeDestination(node,place,focus=true){
  section.querySelectorAll('.wait').forEach(e=>e.classList.remove('wait'))
  const card=place?document.getElementById(place.card):node.closest('.project')
  if(card)gallery.select(card.id)
+ // A phone card sets the gallery height. Measure its final layout before the only seek.
+ measure(true)
  const top=place?restoredY(place):node===blocks[0]?0:node.getBoundingClientRect().top+scrollY-bar-(node===section?0:14)
  window.scrollTo({top,behavior:'instant'})
  arrival={y:scrollY,chapter:blocks.indexOf(section),target:place?place.target:node.id}

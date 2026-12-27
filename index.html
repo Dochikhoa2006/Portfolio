@@ -555,8 +555,7 @@ dialog .primary{margin-top:14px}
 #projects>.wrap{max-width:1250px;width:91%}
 #projects .projects{display:flex;align-items:stretch;flex-flow:row wrap;justify-content:center;--gap:clamp(16px,1.65vw,24px);gap:var(--gap);--card:calc((100% - 2 * var(--gap)) / 3);margin-top:0}
 #projects .projects .project{width:var(--card);flex:0 0 var(--card);min-width:0;justify-self:auto;border-radius:19px}
-#projects .projects .artwork{aspect-ratio:1.022;background:#090f1e;box-shadow:none;position:relative}
-#projects .projects .project:nth-child(-n+3) .artwork{aspect-ratio:1.311}
+#projects .projects .artwork{align-self:start;background:transparent;box-shadow:none;position:relative}
 #projects .projects .artwork img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
 #projects .prose{padding:20px 21px 21px}
 #projects .desc{margin:0 0 19px;line-height:1.56;text-wrap:pretty}
@@ -1164,7 +1163,7 @@ header .reach-link svg{width:19px;height:19px}
  #home header{position:fixed;inset:0 0 auto}
 }
 
-</style><link rel="stylesheet" href="tour.css?v=brackets"><body id="home"><header><div class="wrap"><a class="brand" href="#home"><svg viewBox="0 0 38 36" fill="currentColor"><path d="M1 3h8v30H1zM11 17 22 3h10L20 17l13 16H22L11 19Z"/><circle cx="33" cy="17" r="4"/></svg>Kelvin Do</a><nav><a href="#about" class="on">About</a><a href="#work">Work</a><a href="#lead">Leadership</a><a href="#projects">Projects</a><a href="#skills">Skills</a></nav><div class="preferences"><a class="reach-link" href="#connect" aria-label="Contact"></a><div class="language" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-label="English" title="English" aria-pressed="true">EN</button><button type="button" data-lang="fr" lang="fr" aria-label="Français" title="Français" aria-pressed="false">FR</button></div></div><button class="pill" id="setup">Sample data <svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" fill="white" stroke-width="1.5"><path d="M1 5h14M1 11h14"/><circle cx="5" cy="5" r="2"/><circle cx="11" cy="11" r="2"/></svg></button></div></header>
+</style><link rel="stylesheet" href="tour.css?v=project-covers"><body id="home"><header><div class="wrap"><a class="brand" href="#home"><svg viewBox="0 0 38 36" fill="currentColor"><path d="M1 3h8v30H1zM11 17 22 3h10L20 17l13 16H22L11 19Z"/><circle cx="33" cy="17" r="4"/></svg>Kelvin Do</a><nav><a href="#about" class="on">About</a><a href="#work">Work</a><a href="#lead">Leadership</a><a href="#projects">Projects</a><a href="#skills">Skills</a></nav><div class="preferences"><a class="reach-link" href="#connect" aria-label="Contact"></a><div class="language" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-label="English" title="English" aria-pressed="true">EN</button><button type="button" data-lang="fr" lang="fr" aria-label="Français" title="Français" aria-pressed="false">FR</button></div></div><button class="pill" id="setup">Sample data <svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" fill="white" stroke-width="1.5"><path d="M1 5h14M1 11h14"/><circle cx="5" cy="5" r="2"/><circle cx="11" cy="11" r="2"/></svg></button></div></header>
 
 <div id="stage"><div id="aperture"><video id="film" muted playsinline preload="auto" poster="media/flow/table.webp" disableremoteplayback aria-hidden="true" disablepictureinpicture></video><canvas hidden id="film-still" aria-hidden="true"></canvas></div>
 </div>
@@ -1198,10 +1197,10 @@ header .reach-link svg{width:19px;height:19px}
  <path fill="#fff" d="M16 14L32 26L25.1 26.2L28.4 32.3L24.9 34L21.6 27.7L16 32Z"/>
 </svg>
 <script src="cursor.js" defer></script>
-<script src="content.js?v=work-spring"></script>
+<script src="content.js?v=project-covers"></script>
 <dialog id="project-case" aria-labelledby="case-title"></dialog>
-<script src="navigation.js?v=labels"></script>
-<script src="projects.js"></script>
+<script src="navigation.js?v=project-covers"></script>
+<script src="projects.js?v=project-covers"></script>
 <script>
 const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s))
 const icon=(d,fill='none',stroke='currentColor')=>`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="${fill}" stroke="${stroke}" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">${d}</svg>`
@@ -1240,9 +1239,11 @@ function organize(items){
 function uriArtwork(svg){
  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
 }
-function artwork(src,alt){
+function artwork(src,alt,size){
+ // Reserve the exact shape before lazy loading so the scroll track stays put.
+ const ratio=size?' style="aspect-ratio:'+size.join('/')+'"':''
  const attr=src.startsWith('content/')?'data-file':'src'
- return '<div class="artwork"><img decoding="async" '+attr+'="'+src+'" alt="'+alt+'"></div>'
+ return '<div class="artwork"'+ratio+'><img decoding="async" '+attr+'="'+src+'" alt="'+alt+'"></div>'
 }
 function sampleMark(j){
  const [color,graphic]=marks[j.i%marks.length]

@@ -1,14 +1,14 @@
 function renderProjects(projects){
  const label=fr?'Lire le résultat':'Read the result'
- const cards=projects.items.map((p,i)=>{
+ const stackLabel=fr?'Technologies du projet':'Project technologies'
+ const cards=projects.items.map(p=>{
   const tags=p.tools.split(', ').map(t=>'<li>'+E(t)+'</li>').join('')
   const titleId=p.slug+'-title'
   return `<article class="project" id="${p.slug}" tabindex="-1" aria-labelledby="${titleId}">
-    ${artwork(artURL(p.image),'')}
-    <span class="discipline">${String(i+1).padStart(2,'0')} &nbsp; / &nbsp; ${E(p.tag)}</span>
-    <h3 id="${titleId}">${E(p.name)}</h3>
+    ${artwork(artURL(p.image),'',p.imageSize)}
+    <h3 class="spoken" id="${titleId}">${E(p.name)}</h3>
     <p class="desc">${E(p.description)}</p>
-    <ul class="tools">${tags}</ul>
+    <ul class="tools" aria-label="${stackLabel}">${tags}</ul>
     <div class="case-actions">
       <button type="button" class="result" aria-label="${label} · ${E(p.name)}" aria-haspopup="dialog" aria-controls="project-case">${label}</button>
       ${anchor(p.link,'GitHub · '+p.name,'repository',github+' GitHub '+arrow)}
@@ -16,8 +16,17 @@ function renderProjects(projects){
    </article>`
  }).join('')
  $('#projects .wrap').innerHTML=heading(projects)+'<div class="projects">'+cards+'</div>'
+ // A missing cover should still leave a named project in the same space.
+ for(const img of all('.project .artwork img')){
+  img.addEventListener('error',()=>{
+   const title=img.closest('.project').querySelector('h3')
+   title.classList.remove('spoken')
+   img.replaceWith(title)
+  },{once:true})
+ }
 }
 function openCase(opener){
+ const origin=document.activeElement
  const id=opener.closest('.project').id
  const project=cfg.projects.items.find(item=>item.slug===id)
  const modal=$('#project-case')
@@ -33,6 +42,9 @@ function openCase(opener){
   </div>`
  modal.querySelector('button').onclick=()=>modal.close()
  modal.onclose=()=>{
+  // A queued close must not steal focus from the next project or chapter.
+  if(modal.open||gallery.selected!==id)return
+  if(![origin,opener,document.body].includes(document.activeElement))return
   const trigger=opener.isConnected?opener:document.getElementById(id)?.querySelector('.result')
   if(!trigger)return
   gallery.select(id)
@@ -135,6 +147,11 @@ function projectNavigation(initial){
   const inCard=list.contains(focus)
   select(cards[index+dir].id)
   if(inCard)cards[index].querySelector(action).focus({preventScroll:true})
+  else {
+   // A taller cover may push the same pager button past the viewport edge.
+   const control=pager.contains(focus)?focus:(dir<0?prev:next)
+   control.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'})
+  }
  }
  prev.onclick=()=>step(-1)
  next.onclick=()=>step(1)

@@ -159,8 +159,9 @@ window.PORTFOLIO = {
       {
         "name": "Client search",
         "description": "I designed the search to select a user’s collections first, then rank passages from those collections.",
-        "tools": "Weaviate, BM25, BGE, ONNX Runtime",
+        "tools": "FastAPI, Weaviate, SGLang, Modal",
         "image": "content/projects0.webp",
+        "imageSize": [580, 443],
         "imageAlt": "Multi-Tenant RAG Application",
         "link": "https://github.com/Dochikhoa2006/Multi-tenant-RAG-Application",
         "slug": "project-client-search",
@@ -181,8 +182,9 @@ window.PORTFOLIO = {
       {
         "name": "Chatbot alignment",
         "description": "An automated judge preferred PPO to SFT in 546 of 599 valid comparisons.",
-        "tools": "GPT-2, PPO, SFT",
+        "tools": "GPT-2 Backbone, RoBERTa Reward Modeling, PPO",
         "image": "content/projects2.webp",
+        "imageSize": [582, 443],
         "imageAlt": "RLHF Language Model",
         "link": "https://github.com/Dochikhoa2006/Reinforcement-Learning-Human-Feedback-Chatbot",
         "slug": "project-chatbot-alignment",
@@ -203,8 +205,9 @@ window.PORTFOLIO = {
       {
         "name": "SympScan retrieval",
         "description": "My retrieval prototype combines keyword and vector search with context from a graph.",
-        "tools": "BM25, FAISS, Neo4j",
+        "tools": "BM25, FAISS, Neo4j, Ollama",
         "image": "content/projects1.webp",
+        "imageSize": [581, 443],
         "imageAlt": "SympScan Medical Graph-RAG System",
         "link": "https://github.com/Dochikhoa2006/Hybrid-Medical-Graph-RAG-Assistant",
         "slug": "project-sympscan",
@@ -225,8 +228,9 @@ window.PORTFOLIO = {
       {
         "name": "Duplicate questions",
         "description": "The lexical baseline scored 0.7905 ROC-AUC on 60,644 held-out question pairs.",
-        "tools": "TF-IDF, Logistic regression",
+        "tools": "SBERT, LoRA, LightGBM",
         "image": "content/projects3.webp",
+        "imageSize": [440, 425],
         "imageAlt": "Quora Question Matching",
         "link": "https://github.com/Dochikhoa2006/Quora-Question-Pairs-Duplicate-Detection",
         "slug": "project-quora",
@@ -239,8 +243,7 @@ window.PORTFOLIO = {
           "description": "Le modèle lexical a obtenu une aire sous la courbe ROC de 0,7905 sur 60 644 paires de test.",
           "problem": "Les mots et les suites de caractères permettent-ils de repérer deux formulations de la même question ?",
           "decision": "Utiliser une régression logistique avec des indices lexicaux et des n-grammes. Répartir les 404 290 paires entre entraînement, validation et test.",
-          "evidence": "Le score ROC-AUC de test atteint 0,7905. Une même question peut apparaître dans plusieurs ensembles puisque la séparation porte sur les paires.",
-          "tools": "TF-IDF, Régression logistique"
+          "evidence": "Le score ROC-AUC de test atteint 0,7905. Une même question peut apparaître dans plusieurs ensembles puisque la séparation porte sur les paires."
         },
         "tag": "Quora",
         "source": "https://github.com/Dochikhoa2006/Quora-Question-Pairs-Duplicate-Detection/blob/f61c30fc761b1b5980d69a5083d0aae8e6b6b982/reports/lexical-v2-pair-stratified.json"
@@ -250,6 +253,7 @@ window.PORTFOLIO = {
         "description": "I predicted one to five stars. Five-star reviews made up 77.75% of the data, so accuracy alone can mislead.",
         "tools": "BiGRU, BiLSTM, FastText",
         "image": "content/projects4.webp",
+        "imageSize": [436, 425],
         "imageAlt": "Neural Sentiment Analysis",
         "link": "https://github.com/Dochikhoa2006/Sentiment-Analysis-Extended-RNNs",
         "slug": "project-app-reviews",
@@ -270,8 +274,9 @@ window.PORTFOLIO = {
       {
         "name": "GridWorld actions",
         "description": "A simple counting rule matched 41.63% of logged moves, ahead of all four methods on average.",
-        "tools": "DQN, Double DQN, Expected SARSA, CQL",
+        "tools": "DQN, DDQN, Expected SARSA",
         "image": "content/projects5.webp",
+        "imageSize": [434, 425],
         "imageAlt": "Deep Reinforcement Learning GridWorld",
         "link": "https://github.com/Dochikhoa2006/GridWorld-Deep-Reinforcement-Learning",
         "slug": "project-gridworld",
@@ -292,8 +297,9 @@ window.PORTFOLIO = {
       {
         "name": "Sleep data classification",
         "description": "A support vector machine reached 0.88 macro F1 on 75 held-out rows across three labels.",
-        "tools": "SVM, Macro F1",
+        "tools": "Softmax Regression, SVM, Gradient Boosting",
         "image": "content/projects6.webp",
+        "imageSize": [431, 425],
         "imageAlt": "Sleep Disorder Multi-Class Prediction",
         "link": "https://github.com/Dochikhoa2006/Sleeping-Disorder-Multi-Classification",
         "slug": "project-sleep-model",
@@ -306,8 +312,7 @@ window.PORTFOLIO = {
           "description": "Un modèle SVM a obtenu un score F1 macro de 0,88 sur 75 lignes de test réparties en trois classes.",
           "problem": "Dans quelle mesure le modèle retrouve-t-il les trois étiquettes du jeu de données ?",
           "decision": "Entraîner le modèle sur 299 lignes et donner le même poids au score F1 de chaque classe.",
-          "evidence": "F1 par classe de test : sans trouble 0,97 (44 lignes), insomnie 0,88 (16), apnée du sommeil 0,80 (15). Ces scores se limitent à ce jeu de données.",
-          "tools": "SVM, F1 macro"
+          "evidence": "F1 par classe de test : sans trouble 0,97 (44 lignes), insomnie 0,88 (16), apnée du sommeil 0,80 (15). Ces scores se limitent à ce jeu de données."
         },
         "tag": "SVM",
         "source": "https://github.com/Dochikhoa2006/Sleeping-Disorder-Multi-Classification/blob/41fa1c7579551b6c742d70de6e15e0793f1e10fc/reports/holdout_evaluation.json"
