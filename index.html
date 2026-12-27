@@ -1181,20 +1181,15 @@ header .reach-link svg{width:19px;height:19px}
  stroke="#06111f" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke fill" style="pointer-events:none">
  <defs>
   <path id="villa-corner" d="M4 19V8L8 4H19L15.5 7.5H9.5L7.5 9.5V15.5Z"/>
-  <linearGradient id="villa-ice" y1="1" x2="1" y2="0">
-   <stop stop-color="#96eef9"/><stop offset="1" stop-color="#78b7ff"/>
-  </linearGradient>
-  <linearGradient id="villa-gold" y1="1" x2="1" y2="0">
-   <stop stop-color="#ffe4b9"/><stop offset="1" stop-color="#ffbc74"/>
-  </linearGradient>
  </defs>
- <g class="brackets" stroke-linejoin="bevel">
-  <use href="#villa-corner" fill="url(#villa-ice)"/>
-  <use href="#villa-corner" fill="url(#villa-gold)" transform="rotate(90 24 24)"/>
-  <use href="#villa-corner" fill="url(#villa-ice)" transform="rotate(180 24 24)"/>
-  <use href="#villa-corner" fill="url(#villa-gold)" transform="rotate(270 24 24)"/>
+ <g class="brackets" fill="#68c890" stroke-linejoin="bevel">
+  <use href="#villa-corner"/>
+  <use href="#villa-corner" transform="rotate(90 24 24)"/>
+  <use href="#villa-corner" transform="rotate(180 24 24)"/>
+  <use href="#villa-corner" transform="rotate(270 24 24)"/>
  </g>
- <path fill="#fff" d="M16 14L32 26L25.1 26.2L28.4 32.3L24.9 34L21.6 27.7L16 32Z"/>
+ <!-- Bounds and filled area both center on (24,24). Keep (16,14) at the click point. -->
+ <path fill="#fff" d="M16 14L32 22.61L27.38 24.55L32 31.23L28.58 34L23.96 27.32L21.1 31.44Z"/>
 </svg>
 <script src="cursor.js" defer></script>
 <script src="content.js?v=project-covers"></script>
