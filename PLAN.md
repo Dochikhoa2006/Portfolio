@@ -1,6 +1,20 @@
 # Villa portfolio review
 
-Branch `review/villa-access-and-evidence` starts at `5e4a518`. No merge or deployment. Page references are the printed footer numbers on the nine supplied pages.
+Branch `review/villa-access-and-evidence` started at `5e4a518`. With approval, main advanced to `274525e` and then to the separately approved phone fix `d7ac899`. Pages runs 52039562828 and 52040365862 succeeded. Page references are the printed footer numbers on the nine supplied pages.
+
+## Follow-up audit on audit/continuous-scroll
+
+The original ticket notes and walkthroughs below are the pre-publication record. The checks here supersede their release, navigation, phone and playback conclusions. This branch starts at `d7ac899` and is awaiting review. No audit deployment.
+
+| Status | Page and scope | Verified behavior, change and acceptance |
+| --- | --- | --- |
+| Done | 03, 13 · startup and history | Early translation could abort startup. Back could leave a stale dialog or locale. Recheck rapid Contact and language actions during loading, Back and Forward across languages and Back inside a case. The current DOM and history entry control navigation in index.html and navigation.js. |
+| Done | 03, 13 · chapter index | Tall screens and later roles could highlight the next chapter. Keep the requested chapter until scrolling resumes. All 432 open, reload and Back outcomes pass in Chromium. |
+| Done | 10 · pool gate | An interrupted native seek at 496 could open the dive. Require 497 in index.html. In both languages and directions the largest single-pixel target step is one. Check 641 modeled spans, interrupted seeks, fast reversals and playback to 623. |
+| Done | 06, 07, 12–14 · projects and rotation | Rechecked all seven evidence links, localized cases, full list, motion, keyboard, doubled text and both languages. The approved phone return preserved the selection but rotation could hide its action. projects.js now relocates the selected card or action on resize. Repeat portrait to landscape and back from a link and an open case at all five phone widths. |
+| Done | 10, 12, 14 · scroll scheduling | Large gaps appeared between drawn samples. index.html and film-frames.js now pace updates from the displayed frame and reuse nearby decoded frames. All 300 tour targets reached on each of five supported tiers. With suitable decoding support, UHD motion can use the aligned 1080p tour range before the native image returns at rest. The automatic source, art and dive stay intact. |
+| Blocked | 12, 14 · uninterrupted delivery | Even with smaller steps, fast input can still skip source frames or trail scrolling. Confirm the tradeoff on physical devices and an HEVC-capable browser before release. The test environment cannot prove display cadence, real tab suspension, six LinkedIn destinations or visitor behavior. |
+| Skipped | 01–03, 07, 12–14 · exclusions | The original exclusions below still apply. The bell curve stays in place. No new analytics, controls, end screen or content changes. |
 
 ## Study and baseline
 
