@@ -1517,8 +1517,9 @@ function lock(next){
 }
 let lastSeek=-1
 function atFrame(n){
- if(lastSeek===n&&!movie.seeking&&Math.abs(movie.currentTime-n/FPS)<.101)return true
- return currentFrame()===n
+ // A seek can be interrupted after we requested n. The old 101 ms
+ // tolerance could accept either of the two preceding source frames.
+ return !movie.seeking&&currentFrame()===n
 }
 function currentFrame(){return Math.floor(movie.currentTime*FPS+.0001)}
 // The timer runs only on the settled pool frame. Never let a stale
@@ -2127,6 +2128,9 @@ movie.addEventListener('pause',()=>{
  if(!priming&&(phase==='intro'||phase==='outro')&&!movie.ended&&!movie.error&&!document.hidden&&movie.readyState>=2&&movie.paused&&control.hidden)needTap()
 })
 movie.addEventListener('ended',parkFilm)
+movie.addEventListener('seeking',()=>{
+ if(phase==='tour'&&(diveEnd||divePaused||!$('#dive').disabled))syncDive()
+})
 movie.addEventListener('seeked',seek)
 movie.addEventListener('loadeddata',seek)
 movie.addEventListener('timeupdate',()=>{if(phase==='intro'&&!movie.paused&&movie.currentTime>=WATER/FPS)openTour()})
