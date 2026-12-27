@@ -1510,6 +1510,9 @@ let gallery=projectNavigation()
 const movie=$('#film'),root=document.documentElement,content=$('main')
 const FPS=24,WATER=198,POOL=497,blocks=chapters.map(k=>$('#'+k))
 const still=matchMedia('(prefers-reduced-motion:reduce)')
+// Keep the frame loop and decoder on the same preference until the change
+// handler can switch both together, even during a seek.
+let reducedMotion=still.matches
 const clamp=v=>Math.max(0,Math.min(1,v))
 const control=$('#dream-control'),note=$('#dream-status'),meter=$('#dream-control progress'),playButton=$('#play-film'),browse=$('#continue-text')
 const say=(en,frText)=>fr?frText:en
@@ -1715,7 +1718,7 @@ function schedulePaint(){
 // advance an invisible playhead and then skip an entire group on arrival.
 function paintTick(){
  drawRAF=0
- if(phase!=='tour'||guide||document.hidden||still.matches||offline)return
+ if(phase!=='tour'||guide||document.hidden||reducedMotion||offline)return
  if(settled){
   if(frameGroups&&!preview&&atFrame(pendingFrame))paint(pendingFrame)
   return
@@ -1805,7 +1808,7 @@ function readFrames(url){
  }catch{nativeOnly()}
 }
 function startBuffer(){
- if(still.matches||usedWorker||offline||!movie.videoWidth||document.hidden||
+ if(reducedMotion||usedWorker||offline||!movie.videoWidth||document.hidden||
     (phase!=='intro'&&phase!=='tour')||!window.Worker||!window.VideoDecoder||!window.VideoFrame)return
  const net=navigator.connection||{}
  if(saveData()||net.effectiveType==='3g'||navigator.deviceMemory<=2)return
@@ -1832,7 +1835,7 @@ function startBuffer(){
  const id=serial
  if(boost){
   playable(formats[3]).then(ok=>{
-   if(id===serial&&usedWorker&&!still.matches&&(phase==='intro'||phase==='tour'))
+   if(id===serial&&usedWorker&&!reducedMotion&&(phase==='intro'||phase==='tour'))
     readFrames(ok?'media/flow/1080.mp4':movie.currentSrc)
   })
  }else readFrames(movie.currentSrc)
@@ -1845,7 +1848,7 @@ function present(n,direct=false){
   direction=Math.sign(n-pendingFrame)||direction
   pendingFrame=n
   // Chapter links and page-sized document jumps seek exactly once.
-  if(direct||jump>96||still.matches||offline||document.hidden||priming||movie.readyState<1){
+  if(direct||jump>96||reducedMotion||offline||document.hidden||priming||movie.readyState<1){
    finishCamera()
   }else moveCamera()
  }else if(settled)seek()
@@ -1905,7 +1908,7 @@ function update(direct=false){
  let i=0
  while(i<blocks.length-1&&y>=coords[i+1])i++
  // Reduced motion uses one still. Prepare the real pool frame behind it for the dive.
- const target=still.matches?(y>=poolEdge?POOL:WATER):
+ const target=reducedMotion?(y>=poolEdge?POOL:WATER):
    guide?Math.max(WATER,currentFrame()):frameAt(y,i)
  const chapter=chapterAt(y,i)
  if(chapter!==active){
@@ -2087,7 +2090,7 @@ function openTour(){
  stopWatch()
  hideControl()
  window.scrollTo({top:0,behavior:'instant'})
- const automatic=!offline&&!still.matches&&!document.hidden&&!movie.paused&&typeof blocks[0].animate==='function'
+ const automatic=!offline&&!reducedMotion&&!document.hidden&&!movie.paused&&typeof blocks[0].animate==='function'
  lock('tour')
  prepareArtwork()
  pendingFrame=pageFrame=WATER
@@ -2293,7 +2296,7 @@ function saveData(){
 function displayEdge(){
  const ratio=devicePixelRatio||1
  // The villa fills a 16:9 rectangle even when a phone crops the sides.
- return (still.matches?Math.min(innerWidth,innerHeight*16/9):Math.max(innerWidth,innerHeight*16/9))*ratio
+ return (reducedMotion?Math.min(innerWidth,innerHeight*16/9):Math.max(innerWidth,innerHeight*16/9))*ratio
 }
 async function bandwidth(){
  const net=navigator.connection||{}
@@ -2405,7 +2408,7 @@ function prime(id){
  for(let i=0;i<movie.buffered.length;i++){
   if(movie.buffered.start(i)<=t+.05&&movie.buffered.end(i)>t)ahead=movie.buffered.end(i)-t
  }
- const left=(still.matches?WATER:WATER+16)/FPS-t
+ const left=(reducedMotion?WATER:WATER+16)/FPS-t
  // Start with a short cushion when bytes are arriving quickly. On a slow
  // connection, build just enough lead to reach the pond without stopping.
  const cushion=Math.min(left+.08,Math.max(.48,left*(1-Math.min(1,ahead/elapsed*.68))+.3))
@@ -2570,7 +2573,7 @@ let visible
 function observeReveals(changed=false){
  visible?.disconnect()
  const revealElements=all('.heading,.position,.project,.region,.new-heading,.example,.invitation,footer .wrap')
-if('IntersectionObserver' in window&&!still.matches){
+if('IntersectionObserver' in window&&!reducedMotion){
  visible=new IntersectionObserver(entries=>{
   for(const entry of entries)if(entry.isIntersecting){
    entry.target.classList.remove('wait');visible.unobserve(entry.target)
@@ -2588,15 +2591,18 @@ for(const el of [...blocks,$('header'),$('footer')])resize.observe(el)
 addEventListener('resize',()=>{takeControl();measure()},{passive:true})
 addEventListener('scroll',requestUpdate,{passive:true})
 addEventListener('pageshow',measure)
-still.addEventListener('change',()=>{
+still.addEventListener('change',event=>{
+ reducedMotion=event.matches
  takeControl()
- if(still.matches){
+ if(reducedMotion){
   releaseTrack()
   usedWorker=false
   visible?.disconnect()
   all('.wait').forEach(node=>node.classList.remove('wait'))
  }else startBuffer()
- measure()
+ // A preference switch has no scroll velocity. Show its destination directly.
+ measure(true)
+ update(true)
 })
 document.fonts?.ready.then(measure)
 measure()
