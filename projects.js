@@ -155,6 +155,32 @@ function projectNavigation(initial){
   if(card&&card!==cards[index])select(card.id)
  }
  let width=list.clientWidth
+ let viewport=innerWidth,restore=0
+ function rotate(){
+  if(viewport===innerWidth)return
+  viewport=innerWidth
+  const modal=$('#project-case').open
+  if(!modal&&active!==chapters.indexOf('projects'))return
+  const focused=document.activeElement
+  const action=modal||list.contains(focused)&&focused.matches('a,button')
+  const direct=arrival?.target===cards[index].id
+  if(!action&&!direct&&!mobile.matches&&!focused.closest('.project'))return
+  cancelAnimationFrame(restore)
+  restore=requestAnimationFrame(()=>{
+   measure(true)
+   const card=cards[index]
+   select(card.id)
+   if(action){
+    const control=modal?card.querySelector('.result'):focused
+    const fits=card.offsetHeight+bar+24<=innerHeight
+    const anchor=fits?card:control
+    anchor.scrollIntoView({block:'center',inline:'center',behavior:'instant'})
+    arrival={chapter:chapters.indexOf('projects'),y:scrollY}
+    update(true)
+   }else placeDestination(card,null,false)
+  })
+ }
+ window.addEventListener('resize',rotate,true)
  function resizeGallery(){
   width=list.clientWidth
   select(cards[index].id)
@@ -165,6 +191,8 @@ function projectNavigation(initial){
  select(cards[index].id)
  return {select,get selected(){return cards[index].id},destroy(){
   clearTimeout(timer)
+  cancelAnimationFrame(restore)
+  window.removeEventListener('resize',rotate,true)
   observer.disconnect()
   mobile.removeEventListener('change',resizeGallery)
  }}
