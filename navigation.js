@@ -3,15 +3,14 @@ const chapters=['about','capabilities','work','lead','projects','skills','connec
 function renderChapters(){
  const labels=[cfg.about.nav,fr?'Expertise':'Capabilities',cfg.work.nav,cfg.lead.nav,
    cfg.projects.nav,cfg.skills.nav,'Contact']
- const stops=chapters.map((id,i)=>({id,n:String(i+1).padStart(2,'0'),label:E(labels[i])}))
- const links=stops.slice(0,-1).map(s=>
-   `<a href="#${s.id}"><small aria-hidden="true">${s.n}</small>${s.label}</a>`).join('')
- const options=stops.map(s=>`<option value="${s.id}">${s.n} / ${s.label}</option>`).join('')
+ const stops=chapters.map((id,i)=>({id,label:E(labels[i])}))
+ const links=stops.slice(0,-1).map(s=>`<a href="#${s.id}">${s.label}</a>`).join('')
+ const options=stops.map(s=>`<option value="${s.id}">${s.label}</option>`).join('')
  $('nav').innerHTML=links+`<label class="chapter-picker">
    <b aria-hidden="true"></b><span aria-hidden="true" class="chapter-marks">${'<i></i>'.repeat(stops.length)}</span>
    <select aria-label="${fr?'Chapitres':'Chapters'}">${options}</select></label>`
  $('nav select').onchange=e=>visit('#'+e.target.value)
- $('.reach-link').innerHTML=messageIcon+'<span><small aria-hidden="true">07</small> Contact</span>'
+ $('.reach-link').innerHTML=messageIcon+'<span>Contact</span>'
 }
 function highlightChapter(i){
  all('nav a,.reach-link').forEach((a,k)=>{

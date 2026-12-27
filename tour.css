@@ -1,22 +1,17 @@
 /* A compact chapter index shares the existing fixed header. */
-#home header nav {gap:clamp(14px,1.55vw,26px)}
-#home header nav a {display:flex;align-items:center;gap:5px;min-height:38px}
-#home header nav small,.reach-link small {
-  color:#ffe2b8;font:700 10px/1 DM,Arial,sans-serif;letter-spacing:.04em;
-}
+#home header nav {gap:clamp(16px,2.1vw,34px)}
+#home header nav a {display:flex;align-items:center;min-height:38px}
 #home header .reach-link {margin:0}
 #home header .reach-link span {display:none}
-#home header .reach-link:is(.on,:hover,:focus-visible) small {color:inherit}
 @media(min-width:1024px) {
   #home header>.wrap {width:93%;max-width:1320px}
   #home header .reach-link {display:flex;gap:7px;width:auto;padding:0 13px;border-radius:32px}
-  #home header .reach-link span {display:inline-flex;gap:5px;align-items:center;font-size:14px;font-weight:700;text-shadow:none}
+  #home header .reach-link span {display:inline;font-size:14px;font-weight:700;text-shadow:none}
   #home header .reach-link svg {width:17px;height:17px}
 }
 @media(min-width:901px) and (max-width:1199px) {
   #home header>.wrap {width:96%;column-gap:9px}
-  #home header nav {gap:12px;font-size:13px}
-  #home header nav a {flex-direction:column;gap:4px;padding-block:5px}
+  #home header nav {gap:clamp(12px,1.5vw,18px);font-size:13px}
 }
 .chapter-picker {display:none}
 @media(max-width:900px) {
