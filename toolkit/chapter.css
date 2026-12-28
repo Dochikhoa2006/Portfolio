@@ -1,0 +1,134 @@
+@font-face {
+  font-family:ToolkitMono;
+  src:url('./mono.ttf') format('truetype');
+  font-display:swap;
+}
+/* The underlying villa is the only film. Feather the sky into both adjacent sections. */
+@media screen {
+  #home #skills[data-toolkit]:not([data-toolkit=fallback]) {
+    background:radial-gradient(ellipse at 71% 50%,#04205660,transparent 59%),
+      linear-gradient(180deg,transparent,#03091497 11%,#030914c7 47%,#030914c2 80%,transparent);
+  }
+  #home #skills[data-toolkit]:not([data-toolkit=fallback])>.wrap {
+    container-type:inline-size;
+    max-width:3840px;
+    width:min(100%,max(1040px,calc(var(--screen) * 1.77778)));
+    padding:0;
+  }
+  #home #skills[data-toolkit]:not([data-toolkit=fallback]) .heading {
+    position:relative;
+    z-index:1;
+    padding:1.55cqw 0 0;
+    margin:0;
+    min-height:8.9cqw;
+    align-items:start;
+    pointer-events:none;
+  }
+  #home #skills[data-toolkit]:not([data-toolkit=fallback]) .kicker {
+    margin-bottom:1cqw;
+    font-size:clamp(12px,.87cqw,30px);
+  }
+  #home #skills[data-toolkit]:not([data-toolkit=fallback]) h2 {
+    font-size:clamp(32px,3.45cqw,132px);
+    line-height:1.07;
+    margin:0;
+  }
+  #home #skills[data-toolkit]:not([data-toolkit=fallback]) h2:lang(fr) {
+    font-size:clamp(20px,2.9cqw,112px);
+  }
+  #home #skills[data-toolkit]:not([data-toolkit=fallback]) #skills-grid {
+    position:relative;
+    margin-top:-8.9cqw;
+    aspect-ratio:16/9;
+    background:radial-gradient(ellipse at 28% 48%,#050d1db0,transparent 43%);
+  }
+  #skills[data-toolkit]:not([data-toolkit=fallback]) .skillMount {display:none}
+  #skills-grid .toolkit-scene {position:absolute;inset:0}
+  #skills-grid canvas {
+    display:block;
+    width:100%;
+    height:100%;
+    touch-action:pan-y pinch-zoom;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+  #skills-grid :is(.tk-tree,.tk-world) {
+    position:absolute;
+    pointer-events:none;
+    border-radius:1.5rem;
+    scroll-margin-block:20px;
+  }
+  #skills-grid .tk-tree {top:8.3%;left:9.58%;width:36.25%;height:86%}
+  #skills-grid .tk-world {left:51%;top:17%;width:39%;height:70%;border-radius:50%}
+  #skills-grid .tk-sr {position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;top:0}
+  #skills-grid .tk-controls {
+    position:absolute;
+    inset:auto 1.55% 2%;
+    display:flex;
+    gap:8px;
+    align-items:center;
+    pointer-events:none;
+  }
+  #skills-grid .tk-directory {margin-left:auto}
+  #skills-grid .tk-controls button,#toolkit-detail button {
+    display:inline-grid;
+    place-items:center;
+    pointer-events:auto;
+    color:#fff;
+    min-width:44px;
+    min-height:44px;
+    font:700 clamp(14px,1vw,16px)/1.25 DM,Arial,sans-serif;
+    border:1px solid #fae9ca66;
+    border-radius:30px;
+    background:#091424e0;
+    box-shadow:0 2px 10px #01081238;
+  }
+  #skills-grid .tk-controls button:hover,#toolkit-detail button:hover {color:#101c2d;background:#ffdcaa}
+  #skills-grid .tk-controls svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  #skills-grid .tk-play[data-paused=true] path:first-child,
+  #skills-grid .tk-play[data-paused=false] path:last-child {display:none}
+  #skills-grid button:focus-visible,#toolkit-detail button:focus-visible {outline:2px solid #8edbff;outline-offset:2px}
+  #skills-grid .tk-controls .tk-directory,#toolkit-detail .tk-actions button {padding:0 16px}
+}
+@media screen and (max-width:900px) and (orientation:portrait),screen and (max-width:680px) {
+  #home #skills[data-toolkit]:not([data-toolkit=fallback])>.wrap {
+    width:min(100%,650px);
+    padding:24px 0 78px;
+  }
+  #home #skills[data-toolkit]:not([data-toolkit=fallback]) .kicker {margin-bottom:12px}
+  #home #skills[data-toolkit]:not([data-toolkit=fallback]) h2:is(:lang(en),:lang(fr)) {font-size:clamp(28px,8cqw,48px)}
+  #home #skills[data-toolkit]:not([data-toolkit=fallback]) #skills-grid {
+    margin:0;
+    aspect-ratio:720/1770;
+    background:radial-gradient(ellipse at 50% 36%,#050d1d9c,transparent 69%);
+  }
+  #skills-grid .tk-tree {inset:2% 3% auto;width:auto;height:51%}
+  #skills-grid .tk-world {inset:63% 9% auto;width:auto;height:32%}
+  #skills-grid .tk-controls {inset:auto 4% -52px}
+}
+#toolkit-detail {
+  width:min(650px,94vw);
+  max-height:86svh;
+  padding:clamp(20px,4vw,38px);
+  overscroll-behavior:contain;
+  color:#edf4ff;
+  background:linear-gradient(156deg,#10233d,#050e1d 75%);
+  border:1px solid #a6c5ef59;
+  border-radius:22px;
+  box-shadow:0 24px 100px #0008;
+  text-align:left;
+}
+#toolkit-detail::backdrop {background:#010918b5;backdrop-filter:blur(6px)}
+#toolkit-detail .tk-close {float:right;position:sticky;top:0;margin:-6px -6px 0 10px;font-size:24px}
+#toolkit-detail .tk-caption {color:#9fdbff;font:13px/1.6 ToolkitMono,monospace;text-transform:uppercase;letter-spacing:.08em}
+#toolkit-detail h2 {color:white;font-size:clamp(25px,4vw,40px);margin:14px 0 20px}
+#toolkit-detail h3 {color:#ffdcaa;font-size:17px;margin:18px 0 6px;line-height:1.25}
+#toolkit-detail p {color:#d2e2f6;font-size:16px;line-height:1.6}
+#toolkit-detail ul {display:flex;gap:4px 20px;flex-wrap:wrap;list-style:none;margin:0;padding:0;font-size:16px;line-height:1.5}
+#toolkit-detail li {overflow-wrap:anywhere}
+#toolkit-detail ol {padding-left:24px;font:14px/1.8 ToolkitMono,monospace}
+#toolkit-detail li::marker,#toolkit-detail code {color:#8edbff}
+#toolkit-detail [aria-current] {color:#ffdcaa}
+#toolkit-detail .tk-actions {display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+#toolkit-detail .tk-logo {display:block;width:72px;height:72px;background-image:url('./logos.png');background-size:600% 500%;margin:18px 0}
+@media print {#skills-grid .toolkit-scene,#toolkit-detail{display:none!important}}

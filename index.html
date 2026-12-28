@@ -1163,7 +1163,8 @@ header .reach-link svg{width:19px;height:19px}
  #home header{position:fixed;inset:0 0 auto}
 }
 
-</style><link rel="stylesheet" href="tour.css?v=project-summaries"><body id="home"><header><div class="wrap"><a class="brand" href="#home"><svg viewBox="0 0 38 36" fill="currentColor"><path d="M1 3h8v30H1zM11 17 22 3h10L20 17l13 16H22L11 19Z"/><circle cx="33" cy="17" r="4"/></svg>Kelvin Do</a><nav><a href="#about" class="on">About</a><a href="#work">Work</a><a href="#lead">Leadership</a><a href="#projects">Projects</a><a href="#skills">Skills</a></nav><div class="preferences"><a class="reach-link" href="#connect" aria-label="Contact"></a><div class="language" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-label="English" title="English" aria-pressed="true">EN</button><button type="button" data-lang="fr" lang="fr" aria-label="Français" title="Français" aria-pressed="false">FR</button></div></div><button class="pill" id="setup">Sample data <svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" fill="white" stroke-width="1.5"><path d="M1 5h14M1 11h14"/><circle cx="5" cy="5" r="2"/><circle cx="11" cy="11" r="2"/></svg></button></div></header>
+</style><link rel="stylesheet" href="tour.css?v=project-summaries">
+<link rel="stylesheet" href="toolkit/chapter.css"><body id="home"><header><div class="wrap"><a class="brand" href="#home"><svg viewBox="0 0 38 36" fill="currentColor"><path d="M1 3h8v30H1zM11 17 22 3h10L20 17l13 16H22L11 19Z"/><circle cx="33" cy="17" r="4"/></svg>Kelvin Do</a><nav><a href="#about" class="on">About</a><a href="#work">Work</a><a href="#lead">Leadership</a><a href="#projects">Projects</a><a href="#skills">Skills</a></nav><div class="preferences"><a class="reach-link" href="#connect" aria-label="Contact"></a><div class="language" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-label="English" title="English" aria-pressed="true">EN</button><button type="button" data-lang="fr" lang="fr" aria-label="Français" title="Français" aria-pressed="false">FR</button></div></div><button class="pill" id="setup">Sample data <svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" fill="white" stroke-width="1.5"><path d="M1 5h14M1 11h14"/><circle cx="5" cy="5" r="2"/><circle cx="11" cy="11" r="2"/></svg></button></div></header>
 
 <div id="stage"><div id="aperture"><video id="film" muted playsinline preload="auto" poster="media/flow/table.webp" disableremoteplayback aria-hidden="true" disablepictureinpicture></video><canvas hidden id="film-still" aria-hidden="true"></canvas></div>
 </div>
@@ -1193,6 +1194,7 @@ header .reach-link svg{width:19px;height:19px}
 </svg>
 <script src="cursor.js" defer></script>
 <script src="content.js?v=reported-results"></script>
+<dialog id="toolkit-detail" aria-labelledby="toolkit-title"></dialog>
 <dialog id="project-case" aria-labelledby="case-title"></dialog>
 <script src="navigation.js?v=project-covers"></script>
 <script src="projects.js?v=project-covers"></script>
@@ -1453,6 +1455,33 @@ function renderNewSections(){
 
 const DIVE_MS=15000
 function diveTime(ms){return Math.ceil(ms/1000)+(fr?' s':'s')}
+// Keep the canvas, rotation and clock alive when the visitor changes language.
+let toolkit
+function renderToolkit(skills){
+ const section=$('#skills')
+ if(!$('#skills-grid')){
+  $('#skills .wrap').innerHTML=heading(skills)+'<div id="skills-grid"><div class="skillMount"></div></div>'
+  section.dataset.toolkit='idle'
+ }else $('#skills .heading').outerHTML=heading(skills)
+ skillsGrid($('#skills-grid .skillMount'),skills.items)
+ toolkit?.translate()
+}
+async function prepareToolkit(mount){
+ const section=$('#skills')
+ if(section.dataset.toolkit!=='idle')return
+ section.dataset.toolkit='loading'
+ function fallback(){
+  toolkit?.destroy()
+  toolkit=null
+  section.dataset.toolkit='fallback'
+  mount.classList.add('near')
+ }
+ try{
+  const {mountToolkit}=await import('./toolkit/chapter.js')
+  toolkit=await mountToolkit(mount,$('#toolkit-detail'),()=>({skills:cfg.skills,fr,skillLabels}),fallback)
+  section.dataset.toolkit='ready'
+ }catch{fallback()}
+}
 function render(){
  document.title=g.pageTitle
  const brand=$('.brand')
@@ -1473,8 +1502,7 @@ function render(){
  for(let k of ['work','lead'])$('#'+k+' .wrap').innerHTML=timeline(k)
  const projects=cfg.projects,skills=cfg.skills
  renderProjects(projects)
- $('#skills .wrap').innerHTML=heading(skills)+'<div id="skills-grid"></div>'
- skillsGrid($('#skills-grid'),skills.items)
+ renderToolkit(skills)
  renderNewSections()
  // Number sections in the order they appear, in either language.
  all('main>section .kicker').forEach((label,index)=>{
@@ -2552,7 +2580,7 @@ function mountArt(){
  if(phase!=='tour')return
  imageWatch?.disconnect()
  function show(node){
-  if(node.id==='skills-grid')node.classList.add('near')
+  if(node.id==='skills-grid')prepareToolkit(node)
   else if(node.dataset.file){
    node.fetchPriority='low'
    node.src=node.dataset.file
