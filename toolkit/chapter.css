@@ -3,12 +3,8 @@
   src:url('./mono.ttf') format('truetype');
   font-display:swap;
 }
-/* The underlying villa is the only film. Feather the sky into both adjacent sections. */
+/* Leave the villa and pool visible. Contrast is local to the canvas lettering. */
 @media screen {
-  #home #skills[data-toolkit]:not([data-toolkit=fallback]) {
-    background:radial-gradient(ellipse at 71% 50%,#04205660,transparent 59%),
-      linear-gradient(180deg,transparent,#03091497 11%,#030914c7 47%,#030914c2 80%,transparent);
-  }
   #home #skills[data-toolkit]:not([data-toolkit=fallback])>.wrap {
     container-type:inline-size;
     max-width:3840px;
@@ -40,7 +36,6 @@
     position:relative;
     margin-top:-8.9cqw;
     aspect-ratio:16/9;
-    background:radial-gradient(ellipse at 28% 48%,#050d1db0,transparent 43%);
   }
   #skills[data-toolkit]:not([data-toolkit=fallback]) .skillMount {display:none}
   #skills-grid .toolkit-scene {position:absolute;inset:0}
@@ -61,16 +56,7 @@
   #skills-grid .tk-tree {top:8.3%;left:9.58%;width:36.25%;height:86%}
   #skills-grid .tk-world {left:51%;top:17%;width:39%;height:70%;border-radius:50%}
   #skills-grid .tk-sr {position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;top:0}
-  #skills-grid .tk-controls {
-    position:absolute;
-    inset:auto 1.55% 2%;
-    display:flex;
-    gap:8px;
-    align-items:center;
-    pointer-events:none;
-  }
-  #skills-grid .tk-directory {margin-left:auto}
-  #skills-grid .tk-controls button,#toolkit-detail button {
+  #toolkit-detail button {
     display:inline-grid;
     place-items:center;
     pointer-events:auto;
@@ -83,28 +69,23 @@
     background:#091424e0;
     box-shadow:0 2px 10px #01081238;
   }
-  #skills-grid .tk-controls button:hover,#toolkit-detail button:hover {color:#101c2d;background:#ffdcaa}
-  #skills-grid .tk-controls svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-  #skills-grid .tk-play[data-paused=true] path:first-child,
-  #skills-grid .tk-play[data-paused=false] path:last-child {display:none}
+  #toolkit-detail button:hover {color:#101c2d;background:#ffdcaa}
   #skills-grid button:focus-visible,#toolkit-detail button:focus-visible {outline:2px solid #8edbff;outline-offset:2px}
-  #skills-grid .tk-controls .tk-directory,#toolkit-detail .tk-actions button {padding:0 16px}
+  #toolkit-detail .tk-actions button {padding:0 16px}
 }
 @media screen and (max-width:900px) and (orientation:portrait),screen and (max-width:680px) {
   #home #skills[data-toolkit]:not([data-toolkit=fallback])>.wrap {
     width:min(100%,650px);
-    padding:24px 0 78px;
+    padding:24px 0;
   }
   #home #skills[data-toolkit]:not([data-toolkit=fallback]) .kicker {margin-bottom:12px}
   #home #skills[data-toolkit]:not([data-toolkit=fallback]) h2:is(:lang(en),:lang(fr)) {font-size:clamp(28px,8cqw,48px)}
   #home #skills[data-toolkit]:not([data-toolkit=fallback]) #skills-grid {
     margin:0;
     aspect-ratio:720/1770;
-    background:radial-gradient(ellipse at 50% 36%,#050d1d9c,transparent 69%);
   }
   #skills-grid .tk-tree {inset:2% 3% auto;width:auto;height:51%}
   #skills-grid .tk-world {inset:63% 9% auto;width:auto;height:32%}
-  #skills-grid .tk-controls {inset:auto 4% -52px}
 }
 #toolkit-detail {
   width:min(650px,94vw);

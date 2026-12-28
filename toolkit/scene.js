@@ -152,12 +152,26 @@ export function makeScene(M,canvas,create,logos){
    }
    g.restore()
  }
+ // Bake a tight shadow into the glyph sprites so moving reflections can pass
+ // between the letters without a full-width overlay on the film.
+ function treeText(str,x,size,col){
+   g.save()
+   g.font='400 '+size+'px ToolkitMono';g.textAlign='center';g.textBaseline='alphabetic'
+   g.lineWidth=3.4;g.strokeStyle='#020918e6';g.shadowColor='#010718';g.shadowBlur=9
+   g.strokeText(str,x,size*.34)
+   g.fillStyle=col;g.shadowColor=col;g.shadowBlur=5
+   g.fillText(str,x,size*.34)
+   g.shadowBlur=0;g.globalAlpha=.68;g.fillText(str,x,size*.34)
+   g.restore()
+ }
  function rowImage(i,color){
    return baked('r'+i+color,640,46,2.5,()=>{
     for(let [x,j,s] of rows[i].slice(1))if(typeof s==='string'){
       let c=color?pal[j]:white,sz=i===0?20.5:17.6
-      text(s,x-340,0,sz,c,'ToolkitMono',400,16)
-      g.globalAlpha=.53;text(s,x-340,0,sz,c,'ToolkitMono',400,6);g.globalAlpha=1
+      treeText(s,x-340,sz,c)
+    }else{
+      g.save();g.translate(x-340,0);g.scale(s===1||s===10?2.25:1.36,1)
+      aura(0,0,46,'#030914',.82);g.restore()
     }
    })
  }
@@ -255,7 +269,7 @@ export function makeScene(M,canvas,create,logos){
    if(t>6.35){
     let n=M.count(t),sz=20.5
     for(let i=0;i<n;i++){
-      let glyph=baked('glyph'+i,36,46,2,()=>text(expression[i],0,0,sz,i<5?pal[3]:i===5||i===20?white:pal[1],'ToolkitMono',400,9))
+      let glyph=baked('glyph'+i,36,46,2,()=>treeText(expression[i],0,sz,i<5?pal[3]:i===5||i===20?white:pal[1]))
       sprite(glyph,340+(i-10)*12.34,867,36,46)
     }
     g.save();g.globalAlpha=smooth(6.35,6.49,t)*(n<21?1:.14+.86*smooth(-.25,.24,cos(6*(t-8.95))))
@@ -430,8 +444,10 @@ export function makeScene(M,canvas,create,logos){
      g=root
    }
    g.clearRect(0,0,w,h)
+   g.globalAlpha=.42
    g.drawImage(backLayer,0,0,w,h)
    ambient(t,w,h,tier,2)
+   g.globalAlpha=1
  }
  function render(t,o={}){
    const mobile=!!o.mobile,w=mobile?720:1920,h=mobile?1770:1080
@@ -439,7 +455,7 @@ export function makeScene(M,canvas,create,logos){
    g.lineCap=g.lineJoin='round';g.globalAlpha=1
    backdrop(w,h,t,o.tier||1)
    for(let [x,y,v,k] of bits){
-     g.globalAlpha=.025+.09*k;text(v<.5?'0':'1',x*(mobile?w:910),y*(mobile?940:970)-6*sin(t*.36+v*6),10+5*k,k<.24?gold:'#8fcaff')
+     g.globalAlpha=.012+.036*k;text(v<.5?'0':'1',x*(mobile?w:910),y*(mobile?940:970)-6*sin(t*.36+v*6),10+5*k,k<.24?gold:'#8fcaff')
    }
    g.globalAlpha=1
    reflect(t,mobile?360:532,mobile?941:1018,1,mobile?.61:1,gold)

@@ -34,15 +34,10 @@ export async function mountToolkit(mount, dialog, content, fallback) {
     <button type="button" class="tk-tree" aria-describedby="tk-tree-help" aria-haspopup="dialog"></button>
     <button type="button" class="tk-world" aria-describedby="tk-world-help" aria-haspopup="dialog"></button>
     <span class="tk-sr" id="tk-tree-help"></span><span class="tk-sr" id="tk-world-help"></span>
-    <span class="tk-sr" role="status" aria-atomic="true"></span>
-    <div class="tk-controls">
-      <button type="button" class="tk-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/><path d="M6 4v16l13-8z"/></svg></button>
-      <button type="button" class="tk-replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
-      <button type="button" class="tk-directory" aria-haspopup="dialog"></button>
-    </div>`
+    <span class="tk-sr" role="status" aria-atomic="true"></span>`
   const local = selector => layer.querySelector(selector)
   const art=local('canvas'), tree=local('.tk-tree'), world=local('.tk-world')
-  const play=local('.tk-play'), replay=local('.tk-replay'), all=local('.tk-directory'), live=local('[role=status]')
+  const live=local('[role=status]')
   if(!art.getContext('2d')) throw Error('Canvas unavailable')
   const scene=makeScene(M,art,buffer,atlas)
   const close=element('button','×','tk-close'),body=element('div')
@@ -59,18 +54,14 @@ export async function mountToolkit(mount, dialog, content, fallback) {
   const label=name=>content().fr?content().skillLabels[name]||name:name
 
   function translate(){
-    const count=content().skills.items.reduce((sum,g)=>sum+g.tools.length,0)
-    all.textContent=L('All skills','Compétences')+' · '+count
-    play.dataset.paused=String(!playing)
     for (const [el,title] of [
-      [play,playing?L('Pause animation','Suspendre l’animation'):L('Play animation','Lire l’animation')],
-      [replay,L('Replay tree','Rejouer le sapin')],[close,L('Close','Fermer')],
+      [close,L('Close','Fermer')],
       [tree,L('Intelligence tree','Sapin de l’intelligence')],[world,L('Technology globe','Globe des technologies')]
     ]) {
       el.setAttribute('aria-label',title)
       el.title=title
     }
-    local('#tk-tree-help').textContent=L('Use arrow keys to read each row. Enter opens the transcript.','Utilisez les flèches pour lire les lignes. Entrée ouvre la transcription.')
+    local('#tk-tree-help').textContent=L('Use arrow keys to read each row. Enter opens the transcript, playback controls and skills directory.','Utilisez les flèches pour lire les lignes. Entrée donne accès à la transcription, aux commandes de lecture et au répertoire des compétences.')
     local('#tk-world-help').textContent=L('Drag to rotate, or use arrow keys to choose a technology. Enter opens details.','Faites glisser pour tourner ou utilisez les flèches pour choisir une technologie. Entrée ouvre les détails.')
   }
 
@@ -94,6 +85,13 @@ export async function mountToolkit(mount, dialog, content, fallback) {
     }
     return bar
   }
+  // Keep the film unobstructed. Only offer these actions inside the open dialog.
+  function detailActions(...options){
+    const playback=playing?L('Pause animation','Suspendre l’animation'):L('Play animation','Lire l’animation')
+    return actions(...options,
+      [L('Skills directory','Répertoire des compétences'),directory],
+      [playback,()=>{toggle(!playing);dialog.close()}])
+  }
   function directory(){
     const {skills}=content()
     const groups=skills.items.map(group=>{
@@ -113,15 +111,16 @@ export async function mountToolkit(mount, dialog, content, fallback) {
       if(k===index)li.setAttribute('aria-current','true')
       list.append(li)
     })
-    modal('Kelvin Do',tree.title,list,element('code',M.expression),actions([all.textContent,directory]))
+    const replay=[L('Replay tree','Rejouer le sapin'),()=>{tt=0;toggle(true);dialog.close()}]
+    modal('Kelvin Do',tree.title,list,element('code',M.expression),detailActions(replay))
   }
   function inspect(index,focus){
     const name=M.tech[index],entry=alias[name]||name
     const group=content().skills.items.find(g=>g.tools.includes(entry))
     const logo=element('span',null,'tk-logo')
     logo.style.backgroundPosition=index%6*20+'% '+Math.floor(index/6)*25+'%'
-    const bar=actions(['←',()=>inspect((index+M.tech.length-1)%M.tech.length,0),L('Previous','Précédent')],
-      ['→',()=>inspect((index+1)%M.tech.length,1),L('Next','Suivant')],[all.textContent,directory])
+    const bar=detailActions(['←',()=>inspect((index+M.tech.length-1)%M.tech.length,0),L('Previous','Précédent')],
+      ['→',()=>inspect((index+1)%M.tech.length,1),L('Next','Suivant')])
     modal(world.title+' / '+(index+1)+' · '+M.tech.length,name,logo,
       element('p',group?group.name+' · '+label(entry):L('Animation reference','Référence de l’animation')),bar)
     if(focus!=null)bar.children[focus].focus({preventScroll:true})
@@ -179,7 +178,6 @@ export async function mountToolkit(mount, dialog, content, fallback) {
     playing=running
     if(!playing){tier=1;slow=0;vx=vy=0}
     else started=true
-    translate()
     resize()
     sync()
   }
@@ -190,7 +188,8 @@ export async function mountToolkit(mount, dialog, content, fallback) {
     const near=items.slice().reverse().find(p=>Math.hypot(X-p.x,Y-p.y)<=p.r+3)
     const localY=(y-(m?12:90))/(m?1.03:696/680),localX=(x-(m?9.8:184))/(m?1.03:696/680)
     const k=M.rows.findIndex(([v])=>Math.abs(localY-v)<20&&Math.abs(localX-340)<32+(v-156)*.526&&M.phase(tt,v).vis>.3)
-    return {x:X,y:Y,onGlobe:Math.hypot(X,Y)<402,hit:near?.i??-1,k}
+    const plate=Math.abs(localX-340)<=134&&Math.abs(localY-789.5)<=37.5
+    return {x:X,y:Y,onGlobe:Math.hypot(X,Y)<402,hit:near?.i??-1,k,plate}
   }
   function select(k=-1,i=-1){
     if(row===k&&badge===i)return
@@ -201,12 +200,12 @@ export async function mountToolkit(mount, dialog, content, fallback) {
   function hover(e){
     const p=locate(e)
     select(p.k,p.hit)
-    art.style.cursor=row>=0||badge>=0?'pointer':p.onGlobe?'grab':'default'
+    art.style.cursor=row>=0||badge>=0||p.plate?'pointer':p.onGlobe?'grab':'default'
   }
   art.onpointerdown=e=>{
     if(!e.isPrimary||e.button!==0)return
     const p=locate(e)
-    if(!p.onGlobe&&p.k<0)return
+    if(!p.onGlobe&&p.k<0&&!p.plate)return
     drag={...p,px:e.clientX,py:e.clientY,at:e.timeStamp,id:e.pointerId,moved:false}
     art.setPointerCapture(e.pointerId)
     vx=vy=0
@@ -235,7 +234,7 @@ export async function mountToolkit(mount, dialog, content, fallback) {
     if(e.timeStamp-p.at>95||!playing)vx=vy=0
     if(!p.moved){
       if(p.hit>=0)inspect(p.hit)
-      else if(p.k>=0)transcript(p.k)
+      else if(p.k>=0||p.plate)transcript(p.k)
     }
     if(e.pointerType==='touch')select()
     else hover(e)
@@ -264,9 +263,6 @@ export async function mountToolkit(mount, dialog, content, fallback) {
       draw()
     }
   }
-  play.onclick=()=>toggle(!playing)
-  replay.onclick=()=>{tt=0;toggle(true)}
-  all.onclick=directory
   close.onclick=()=>dialog.close()
   listen(dialog,'click',e=>{
     if(e.target!==dialog)return

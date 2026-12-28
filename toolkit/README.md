@@ -2,6 +2,8 @@
 
 The host keeps its film, chapter numbering, navigation, language and skill records. Its existing artwork observer requests this module near Skills. The stage reserves the final aspect ratio before loading. A single transparent canvas draws the tree and globe over the active villa frame.
 
+The chapter has no background tint or permanent toolbar. Small shadows follow the tree lettering over the changing water and sky. Select a tree row or the Kelvin Do nameplate to read the transcript, replay the tree, pause or resume the animation, or open the skills directory. A globe medallion opens its details with playback and directory access. Keyboard users can tab to either subject and press Enter to open its dialog.
+
 - `chapter.js` manages controls, localization, modal content, visibility and a single animation clock. The scene is retained across language switches. A script, font, image or context failure reveals the existing grid. The original grid also prints.
 - `model.js` defines the illustrative tree text, time functions and 26 point perspective model. The on-demand directory reads the active content configuration. Grouped skills like C/C++ map to individual marks.
 - `scene.js` renders geometry, glass, reflections and cached labels. A reduced-motion preference starts with a stationary globe and completed tree. Replay is explicit.
