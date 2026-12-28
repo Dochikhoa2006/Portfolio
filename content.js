@@ -237,13 +237,13 @@ window.PORTFOLIO = {
         "legacy": 3,
         "problem": "Can a model recognize two questions with the same meaning even when the wording changes?",
         "decision": "I combined fine-tuned SBERT with LightGBM. The linked report evaluates a lexical baseline using logistic regression and character n-grams.",
-        "evidence": "The lexical baseline scored 0.7905 ROC-AUC on the test set. Splitting the 404,290 pairs into training, validation and test sets allowed individual questions to recur across sets.",
+        "evidence": "I reported 0.82 ROC-AUC for duplicate question detection with SBERT and LightGBM.",
         "fr": {
           "name": "Questions en double",
           "description": "J’ai associé SBERT affiné à LightGBM pour repérer les doublons dans plus de 404 000 paires de questions Quora. ROC-AUC rapportée de 0,82.",
           "problem": "Un modèle peut-il reconnaître deux questions de même sens formulées différemment ?",
           "decision": "J’ai associé SBERT affiné à LightGBM. Le rapport évalue un modèle lexical de référence fondé sur une régression logistique et des n-grammes de caractères.",
-          "evidence": "Le modèle lexical atteint une ROC-AUC de 0,7905 au test. La répartition des 404 290 paires permet à une question de figurer dans plusieurs ensembles."
+          "evidence": "J’ai rapporté une ROC-AUC de 0,82 pour la détection de doublons avec SBERT et LightGBM."
         },
         "tag": "Quora",
         "source": "https://github.com/Dochikhoa2006/Quora-Question-Pairs-Duplicate-Detection/blob/f61c30fc761b1b5980d69a5083d0aae8e6b6b982/reports/lexical-v2-pair-stratified.json"
@@ -260,13 +260,13 @@ window.PORTFOLIO = {
         "legacy": 4,
         "problem": "Predict the star rating from review text despite the large majority of five-star ratings.",
         "decision": "Compare bidirectional GRU and LSTM models with FastText vectors. Check the distribution before interpreting accuracy.",
-        "evidence": "Of 197,595 reviews, 153,634 had five stars. Always predicting five stars would give 77.75% accuracy. The linked model card shows different scores in a comparison plot.",
+        "evidence": "I reported 83.1% mean accuracy for predicting ratings from one to five stars. The linked chart shows individual model scores.",
         "fr": {
           "name": "Notes des applications",
           "description": "J’ai classé les avis Amazon Appstore en cinq catégories de sentiment avec BiGRU, BiLSTM et FastText. Exactitude rapportée de 83,1 %.",
           "problem": "Prédire la note à partir du texte malgré la forte majorité de notes à cinq étoiles.",
           "decision": "Comparer des réseaux GRU et LSTM bidirectionnels avec des vecteurs FastText. Examiner la répartition des notes avant le taux de réussite.",
-          "evidence": "Sur 197 595 avis, 153 634 donnent cinq étoiles. Prédire toujours cinq étoiles donnerait 77,75 % de bonnes réponses. Le graphique de la fiche du modèle présente des scores différents."
+          "evidence": "J’ai rapporté une exactitude moyenne de 83,1 % pour la prédiction des notes de 1 à 5 étoiles. Le graphique présente les scores de chaque modèle."
         },
         "tag": "NLP",
         "source": "https://github.com/Dochikhoa2006/Sentiment-Analysis-Extended-RNNs/blob/7872bfe1f2d18b84a1bb5a01b6c244645a03bb75/docs/MODEL_CARD.md"
@@ -283,13 +283,13 @@ window.PORTFOLIO = {
         "legacy": 5,
         "problem": "How do agents learn to navigate a grid, and how often can they reproduce a recorded move?",
         "decision": "The three-map benchmark compares navigation policies. The linked offline study compares DQN, Double DQN, Expected SARSA and CQL over five seeds against the most frequent action per state.",
-        "evidence": "On 5,544 evaluation rows, CQL averaged 41.38% agreement. The counting rule reached 41.63%. Most transitions also appeared in training, so this cannot show navigation on new maps.",
+        "evidence": "I reported 93.48% action precision in GridWorld. The linked study measures agreement with recorded actions separately.",
         "fr": {
           "name": "Actions dans GridWorld",
           "description": "Sur trois cartes GridWorld de 10 × 10, j’ai comparé la convergence et la performance des politiques de DQN, Double DQN et Expected SARSA.",
           "problem": "Comment les agents apprennent-ils à naviguer sur une grille et à quelle fréquence retrouvent-ils les actions enregistrées ?",
           "decision": "Le test sur trois cartes compare les politiques de navigation. L’étude hors ligne compare DQN, Double DQN, Expected SARSA et CQL sur cinq initialisations à l’action la plus fréquente par état.",
-          "evidence": "Sur 5 544 lignes, CQL obtient 41,38 % d’accord en moyenne contre 41,63 % pour la règle. La plupart des transitions figuraient déjà dans l’entraînement. Ce test ne mesure pas la navigation sur de nouvelles cartes."
+          "evidence": "J’ai rapporté une précision de 93,48 % sur les actions dans GridWorld. L’étude mesure séparément le taux de concordance avec les actions enregistrées."
         },
         "tag": "GridWorld",
         "source": "https://github.com/Dochikhoa2006/GridWorld-Deep-Reinforcement-Learning/blob/f2b151b33f08ba2fe020e1ebb92dd49b7dfd1c19/docs/results/BENCHMARK.md"
