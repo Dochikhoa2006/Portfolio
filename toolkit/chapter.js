@@ -202,8 +202,12 @@ export async function mountToolkit(mount, dialog, content, fallback) {
     select(p.k,p.hit)
     art.style.cursor=row>=0||badge>=0||p.plate?'pointer':p.onGlobe?'grab':'default'
   }
+  // A touch generates a click after pointerup. Open on that click so it
+  // cannot land on a button in the newly opened dialog.
+  let tap=null
   art.onpointerdown=e=>{
     if(!e.isPrimary||e.button!==0)return
+    tap=null
     const p=locate(e)
     if(!p.onGlobe&&p.k<0&&!p.plate)return
     drag={...p,px:e.clientX,py:e.clientY,at:e.timeStamp,id:e.pointerId,moved:false}
@@ -232,14 +236,18 @@ export async function mountToolkit(mount, dialog, content, fallback) {
     const p=drag
     drag=null
     if(e.timeStamp-p.at>95||!playing)vx=vy=0
-    if(!p.moved){
-      if(p.hit>=0)inspect(p.hit)
-      else if(p.k>=0||p.plate)transcript(p.k)
-    }
+    if(!p.moved)tap=p
     if(e.pointerType==='touch')select()
     else hover(e)
   }
-  art.onpointercancel=()=>{drag=null;vx=vy=0;select()}
+  art.onclick=()=>{
+    const p=tap
+    tap=null
+    if(!p)return
+    if(p.hit>=0)inspect(p.hit)
+    else if(p.k>=0||p.plate)transcript(p.k)
+  }
+  art.onpointercancel=()=>{drag=tap=null;vx=vy=0;select()}
   art.onpointerleave=()=>{if(!drag)select()}
   for(const zone of [tree,world]){
     zone.onblur=()=>select()
